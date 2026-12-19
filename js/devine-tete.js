@@ -3,7 +3,7 @@
 /* ---------- devine-tête ---------- */
 let dtTick=null,mot=null,armed=true,calib=null,hasMotion=false;
 function dtTeams(){const ps=shuffle(P().map((_,i)=>i)),t=[];for(let k=0;k+1<ps.length;k+=2)t.push([ps[k],ps[k+1]]);if(ps.length%2)t.length?t[t.length-1].push(ps[ps.length-1]):t.push([ps[0]]);return t}
-function dtSetup(){const o=S.dt||{};S.dt={ph:"setup",kind:o.kind||"mix",dur:o.dur||60,laps:o.laps||2,teams:(o.teams&&o.teams.flat().length===P().length&&Math.max(...o.teams.flat())<P().length)?o.teams:dtTeams()}}
+function dtSetup(){const o=S.dt||{};S.dt={ph:"setup",inv:o.inv??LS.get("dq-dt-inv",false),kind:o.kind||"mix",dur:o.dur||60,laps:o.laps||2,teams:(o.teams&&o.teams.flat().length===P().length&&Math.max(...o.teams.flat())<P().length)?o.teams:dtTeams()}}
 function dtWords(){const D2=DATA.dt;return shuffle(S.dt.kind==="films"?D2.films:S.dt.kind==="persos"?D2.persos:D2.films.concat(D2.persos))}
 function dtTurn(){const T2=S.dt,team=T2.teams[T2.t];const g=team[T2.r%team.length];return{team,g,others:team.filter(x=>x!==g)}}
 function dtNextWord(){const T2=S.dt;if(!T2.pool.length)T2.pool=dtWords();T2.word=T2.pool.pop()}
@@ -37,11 +37,14 @@ async function dtAskMotion(){
   if(!mot){mot=e=>{
     const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;hasMotion=true;
     if(S.scr!=="dt"||!S.dt||S.dt.ph!=="play")return;
-    const n=Math.hypot(a.x,a.y,a.z)||1,v=Math.asin(Math.max(-1,Math.min(1,a.z/n)))*57.3,r=Math.atan2(a.x,a.y)*57.3;
-    if(!calib){calib={v,r};return}
-    let dr=r-calib.r;dr=((dr+540)%360)-180;const dv=v-calib.v;
-    if(!armed){if(Math.abs(dv)<15&&Math.abs(dr)<15)armed=true;return}
-    if(Math.abs(dv)>40){armed=false;dtAct(true)}else if(Math.abs(dr)>35){armed=false;dtAct(false)}
+    /* z > 0 : écran vers le ciel (norme web). Safari iOS donne le signe inverse. */
+    const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    const sg=(ios?-1:1)*(S.dt.inv?-1:1);
+    const n=Math.hypot(a.x,a.y,a.z)||1,v=sg*Math.asin(Math.max(-1,Math.min(1,a.z/n)))*57.3;
+    if(calib==null){calib=v;return}
+    const dv=v-calib;
+    if(!armed){if(Math.abs(dv)<15)armed=true;return}
+    if(dv<-40){armed=false;dtAct(true)}else if(dv>40){armed=false;dtAct(false)}
   };addEventListener("devicemotion",mot)}
 }
 function drawDt(){
@@ -51,10 +54,11 @@ function drawDt(){
   const board=T2.sc?`<ol class="isc">${T2.teams.map((_,k)=>({k,s:T2.sc[k]})).sort((a,c)=>c.s-a.s).map(x=>`<li><span>Équipe ${x.k+1} · ${tn(x.k)}</span><span>${x.s}</span></li>`).join("")}</ol>`:"";
   if(T2.ph==="setup"){
     b.innerHTML=`<h2>Devine-tête</h2><p class="lead">Un joueur met le téléphone sur son front, à l'horizontale, écran vers les autres. Son partenaire lui fait deviner le mot affiché, sans le dire ni le mimer avec les lèvres. Un maximum de mots avant la fin du temps !</p>
-<div class="howto"><div class="y"><span>⬇️</span>Penche la tête vers le bas : trouvé !</div><div class="n"><span>↪️</span>Penche la tête sur le côté : je passe</div></div>
+<div class="howto"><div class="y"><span>⬇️</span>Penche la tête vers le bas : trouvé !</div><div class="n"><span>⬆️</span>Penche la tête vers le haut : je passe</div></div>
 <h3 class="sec">Les équipes</h3><div class="teams">${T2.teams.map((t,k)=>`<div><small>Équipe ${k+1}</small>${tn(k)}</div>`).join("")}</div><div class="acts" style="margin-top:8px"><button data-a="shuf">Mélanger les équipes 🔀</button></div>
 <div class="opts" style="margin-top:14px"><div><h3>Mots à deviner</h3><div class="seg" data-o="kind">${[["films","Films"],["persos","Personnages"],["mix","Mélange"]].map(([k,t])=>`<button data-v="${k}" class="${T2.kind===k?"on":""}">${t}</button>`).join("")}</div></div>
 <div><h3>Temps par manche</h3><div class="seg" data-o="dur">${[45,60,90].map(n=>`<button data-v="${n}" class="${T2.dur===n?"on":""}">${n} s</button>`).join("")}</div></div>
+<div><h3>Sens de l'inclinaison</h3><div class="seg" data-o="inv"><button data-v="0" class="${!T2.inv?"on":""}">Normal</button><button data-v="1" class="${T2.inv?"on":""}">Inversé<small>si haut et bas sont échangés sur ton téléphone</small></button></div></div>
 <div><h3>Passages par équipe</h3><div class="seg" data-o="laps">${[2,4,6].map(n=>`<button data-v="${n}" class="${T2.laps===n?"on":""}">${n}</button>`).join("")}</div></div></div>
 <div class="acts"><button class="main" data-a="start">Commencer ✦</button><button data-a="modes">← Changer de mode</button></div>`;
     return;
@@ -62,18 +66,18 @@ function drawDt(){
   if(T2.ph==="ready"){
     const {g,others}=dtTurn();
     b.innerHTML=`<p class="lead">Passage ${T2.r+1} / ${T2.laps}</p><h2>Équipe ${T2.t+1}</h2><div class="role">${dot(g)}<b>${esc(P()[g])}</b> met le téléphone sur son front.<br>${others.map(i=>`${dot(i)}<b>${esc(P()[i])}</b>`).join(" & ")} fait deviner.</div>
-<p class="lead">Tourne le téléphone à l'horizontale, écran vers ton équipe. ⬇️ vers le bas = trouvé · ↪️ sur le côté = je passe. Les autres joueurs peuvent aussi toucher les boutons.</p>
+<p class="lead">Tourne le téléphone à l'horizontale, écran vers ton équipe. ⬇️ vers le bas = trouvé · ⬆️ vers le haut = je passe. Les autres joueurs peuvent aussi toucher les boutons.</p>
 <div class="acts"><button class="main" data-a="go">C'est parti ! (${T2.dur} s)</button></div>${board}`;
     return;
   }
   if(T2.ph==="count"){b.innerHTML=`<div class="dtw"><p class="lead">Téléphone sur le front !</p><div class="cd">${T2.cd}</div></div>`;return}
   if(T2.ph==="play"){
-    b.innerHTML=`<div class="dtbar"><span>✓ ${T2.found.length}</span><div><i style="width:${T2.left/T2.dur*100}%"></i></div><b>${T2.left} s</b></div><div class="dtw"><div class="w">${esc(T2.word)}</div></div><div class="zones"><button class="n" data-a="no">↪️ Passer</button><button class="y" data-a="yes">Trouvé ✓</button></div>`;
+    b.innerHTML=`<div class="dtbar"><span>✓ ${T2.found.length}</span><div><i style="width:${T2.left/T2.dur*100}%"></i></div><b>${T2.left} s</b></div><div class="dtw"><div class="w">${esc(T2.word)}</div></div><div class="zones"><button class="n" data-a="no">⬆️ Passer</button><button class="y" data-a="yes">Trouvé ✓</button></div>`;
     return;
   }
   if(T2.ph==="turnEnd"){
     const {g}=dtTurn();
-    b.innerHTML=`<h2>Temps écoulé !</h2><div class="big reveal">${T2.found.length} trouvé${T2.found.length>1?"s":""}</div><p class="lead">pour ${dot(g)}${esc(P()[g])} et l'équipe ${T2.t+1}</p><div class="got"><div><b>✓ Trouvés</b><ul>${T2.found.map(w=>`<li>${esc(w)}</li>`).join("")||"<li>aucun</li>"}</ul></div><div><b>↪️ Passés</b><ul>${T2.passed.map(w=>`<li>${esc(w)}</li>`).join("")||"<li>aucun</li>"}</ul></div></div><div class="acts"><button class="main" data-a="next">Équipe suivante ✦</button></div>${board}`;
+    b.innerHTML=`<h2>Temps écoulé !</h2><div class="big reveal">${T2.found.length} trouvé${T2.found.length>1?"s":""}</div><p class="lead">pour ${dot(g)}${esc(P()[g])} et l'équipe ${T2.t+1}</p><div class="got"><div><b>✓ Trouvés</b><ul>${T2.found.map(w=>`<li>${esc(w)}</li>`).join("")||"<li>aucun</li>"}</ul></div><div><b>⬆️ Passés</b><ul>${T2.passed.map(w=>`<li>${esc(w)}</li>`).join("")||"<li>aucun</li>"}</ul></div></div><div class="acts"><button class="main" data-a="next">Équipe suivante ✦</button></div>${board}`;
     return;
   }
   if(T2.ph==="end"){
@@ -83,7 +87,7 @@ function drawDt(){
 }
 $("dtb").addEventListener("click",async e=>{
   const T2=S.dt,bt=e.target.closest("button");if(!bt||bt.disabled)return;
-  const seg=bt.closest(".seg");if(seg){const o=seg.dataset.o;T2[o]=o==="kind"?bt.dataset.v:+bt.dataset.v;draw();return}
+  const seg=bt.closest(".seg");if(seg){const o=seg.dataset.o;T2[o]=o==="kind"?bt.dataset.v:o==="inv"?bt.dataset.v==="1":+bt.dataset.v;if(o==="inv")LS.set("dq-dt-inv",T2.inv);draw();return}
   const a=bt.dataset.a;
   if(a==="shuf"){T2.teams=dtTeams();draw()}
   else if(a==="modes"){dtStop();go("modes")}

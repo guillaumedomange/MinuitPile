@@ -245,3 +245,12 @@ h3.sec{font:700 20px/1.2 "Cinzel Decorative",serif;color:var(--gold);margin:22px
 .got div{background:#ffffff10;border-radius:14px;padding:10px 14px}
 .got ul{margin:4px 0 0;padding-left:18px}
 @media(max-width:600px){.got,.howto{grid-template-columns:minmax(0,1fr)}}
+
+.online-cta{margin-top:16px;width:100%;min-height:64px;border-radius:20px;border:2px dashed #ffd15c88;background:#ffd15c14;font-weight:800;font-size:17px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;padding:12px}
+.online-cta small{display:block;font-weight:600;color:var(--mut);font-size:13px}
+#online{max-width:760px;margin:0 auto;text-align:center}
+#online .lead{font-size:17px;color:var(--mut);margin:0 0 14px}
+.qrbox{display:inline-block;background:#fff;padding:12px;border-radius:18px;width:min(260px,70vw);box-shadow:0 10px 30px #0008}
+.qrbox svg{display:block;width:100%;height:auto}
+.code{font:700 26px/1 "Cinzel Decorative",serif;color:var(--gold);letter-spacing:.12em}
+#online .pl input{text-align:center}

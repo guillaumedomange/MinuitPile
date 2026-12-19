@@ -1,7 +1,7 @@
 // affichage.js — Affichage des écrans : accueil, joueurs, modes, menu, partie, résultats
 
 /* ---------- affichage ---------- */
-function show(s){for(const x of["splash","hello","modes","menu","game","recap","imp","dt"])$(x).hidden=x!==s;$("hdr").hidden=s==="splash";$("back").hidden=s==="splash"}
+function show(s){for(const x of["splash","hello","modes","menu","game","recap","imp","dt","online"])$(x).hidden=x!==s;$("hdr").hidden=s==="splash";$("back").hidden=s==="splash"}
 function names(){return P().map((n,i)=>`${dot(i)}<b>${esc(n)}</b>`).join(" · ")}
 function board(){
   const b=LS.get("dq-best",[]),d=LS.get("dq-sd",[]);
@@ -41,6 +41,7 @@ function draw(){
   if(S.scr==="recap")return drawRecap();
   if(S.scr==="imp")return drawImp();
   if(S.scr==="dt")return drawDt();
+  if(S.scr==="online")return onRender();
   drawGame();
 }
 function drawGame(){

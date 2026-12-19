@@ -34,7 +34,7 @@ DisneyQuiz/
 ├── css/
 │   └── style.css           Tous les styles (couleurs, mise en page, animations)
 ├── js/                     Scripts, chargés dans cet ordre par index.html
-│   ├── vendor/confetti.js  Bibliothèque de confettis (canvas-confetti)
+│   ├── vendor/             Bibliothèques : confettis, PeerJS (connexion entre téléphones), QR codes
 │   ├── config.js           Niveaux, catégories, couleurs des joueurs, petits outils
 │   ├── effets.js           Confettis, paillettes, secousses
 │   ├── audio.js            Musique de fond et bruitages
@@ -43,6 +43,7 @@ DisneyQuiz/
 │   ├── affichage.js        Affichage des écrans (accueil, joueurs, menu, partie, résultats)
 │   ├── imposteur.js        Jeu de l'Imposteur
 │   ├── devine-tete.js      Jeu Devine-tête (équipes, inclinaison du téléphone)
+│   ├── en-ligne.js         Partie en ligne : QR code, chacun joue sur son téléphone
 │   ├── navigation.js       Bouton Retour et confirmation
 │   ├── evenements.js       Clics, clavier, boutons
 │   └── main.js             Démarrage du jeu
@@ -55,6 +56,17 @@ DisneyQuiz/
 
 Les fichiers JS ne sont pas des modules : ils partagent les mêmes variables
 et **l'ordre des balises `<script>` dans `index.html` compte**.
+
+## Partie en ligne (QR code)
+
+Sur l'écran des modes, « Jouer chacun sur son téléphone » crée un salon avec un QR code.
+Les autres le scannent (ou tapent l'adresse avec `?salle=CODE`) et jouent depuis leur propre téléphone
+au **Quiz** ou à **l'Imposteur**.
+
+- Le téléphone de l'hôte garde la partie : il doit rester allumé et sur la page du jeu.
+- Les téléphones se connectent directement entre eux (WebRTC) grâce au serveur public gratuit PeerJS.
+- Ça marche sur le site en ligne (github.io) ; pas dans l'aperçu de Claude.
+- Si certains réseaux (4G, Wi-Fi d'école…) bloquent la connexion, essayer tous sur le même Wi-Fi.
 
 ## Ajouter des questions (`data/questions.json`)
 
