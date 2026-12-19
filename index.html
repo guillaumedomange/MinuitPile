@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DisneyQuiz</title>
+<meta name="description" content="DisneyQuiz : quiz Disney et Pixar, Tu préfères, Mort subite, Imposteur et Devine-tête, à jouer seul ou entre amis.">
+<meta name="theme-color" content="#0b1038">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<button id="back" hidden>← Retour</button>
+<div id="conf" hidden role="dialog" aria-modal="true"><div><p id="conft"></p><small>La partie en cours sera perdue.</small><div class="acts"><button id="confn" class="main">Continuer à jouer</button><button id="confy">Quitter</button></div></div></div>
+<div id="aud"><button id="mus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button><button id="sfx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
+<div id="sky"></div>
+<img id="castle" src="assets/images/chateau.svg" alt="" aria-hidden="true">
+<main>
+<header id="hdr">
+<h1>DisneyQuiz</h1>
+<p class="sub" id="tagline">Es-tu un(e) vrai(e) fan de Disney ?</p>
+<p class="sub" id="loading">Chargement des questions…</p>
+</header>
+
+<section id="splash">
+<h1 class="logo">DisneyQuiz</h1>
+<p class="tag">Es-tu un(e) vrai(e) fan de Disney ?</p>
+<p class="list">Quiz · Tu préfères · Mort subite · Imposteur · Devine-tête</p>
+<button id="play">Jouer ✦</button>
+</section>
+<section id="hello" class="panel" hidden>
+<h2>Qui joue ?</h2>
+<form id="hf">
+<div id="plist"></div>
+<button type="button" id="addp">+ Ajouter un joueur</button>
+<p class="hint">Jusqu'à 10 joueurs. À plusieurs, vous jouez chacun votre tour et on découvre le gagnant à la fin. L'Imposteur se joue à partir de 3.</p>
+<p class="err" id="herr" hidden>Écris au moins un prénom pour commencer.</p>
+<div class="acts"><button class="main" type="submit">C'est parti ✦</button></div>
+</form>
+<div class="lb" id="lb"></div>
+</section>
+
+<section id="modes" class="panel" hidden>
+<div class="top"><span class="who" id="hi1"></span><button class="btn" id="chg">Changer les joueurs</button></div>
+<h2>Choisis ton mode de jeu</h2>
+<div class="modes">
+<button class="mode tp" data-m="tp"><b>Tu préfères…</b><span id="tpdesc"></span></button>
+<button class="mode qz" data-m="qz"><b>Quiz Disney</b><span id="qzdesc"></span></button>
+<button class="mode im" data-m="im" id="immode"><b>L'Imposteur</b><span id="imdesc"></span></button>
+<button class="mode dt" data-m="dt" id="dtmode"><b>Devine-tête</b><span id="dtdesc"></span></button>
+</div>
+</section>
+
+<section id="menu" class="panel" hidden>
+<div class="top"><span class="who" id="hi2"></span><button class="btn" id="tomodes">← Changer de mode</button></div>
+<div id="lvlbox"><h2>1. Choisis ton niveau</h2>
+<div class="lvls" id="lvls"></div></div>
+<div class="len" id="len"></div>
+<h2 id="cath">Choisis ta catégorie</h2>
+<div class="grid" id="cats"></div>
+</section>
+
+<section id="game" hidden>
+<div class="bar"><span id="where"></span><span id="count"></span><span class="score" id="score" hidden></span></div>
+<div class="prog"><i id="pg"></i></div>
+<div class="turn" id="turn" hidden></div>
+<div class="timer" id="timer" hidden><div><i id="tb"></i></div><b id="tt"></b></div>
+<div id="tpbox" class="duel">
+<button class="opt a" id="A"></button>
+<div class="ou">ou</div>
+<button class="opt b" id="B"></button>
+</div>
+<div id="qzbox" hidden>
+<div class="qcard" id="qq"></div>
+<div class="ans" id="ans"></div>
+</div>
+<p class="fb" id="fb" hidden></p>
+<div class="acts">
+<button id="skip">Passer la question</button>
+<button id="reset" hidden>Recommencer l'ordre</button>
+<button id="ok" class="main" hidden>Valider ✓</button>
+<button id="next" class="main" hidden>Question suivante ✦</button>
+<button id="end">Terminer</button>
+<button id="tomenu">Menu</button>
+</div>
+</section>
+
+<section id="recap" class="panel" hidden>
+<h2 id="rtitle"></h2>
+<p id="rwhere" class="sub" style="margin:0 0 8px"></p>
+<div id="rbody"></div>
+<div class="acts"><button id="again" class="main">Rejouer</button><button id="rmenu">Menu</button></div>
+</section>
+<section id="dt" class="panel" hidden><div id="dtb"></div></section>
+<section id="imp" class="panel" hidden><div id="impb"></div></section>
+</main>
+
+<script src="js/vendor/confetti.js"></script>
+<script src="js/config.js"></script>
+<script src="js/effets.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/etat.js"></script>
+<script src="js/quiz-logique.js"></script>
+<script src="js/affichage.js"></script>
+<script src="js/imposteur.js"></script>
+<script src="js/devine-tete.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/evenements.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

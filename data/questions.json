@@ -1,0 +1,6821 @@
+{
+ "tp": [
+  {
+   "c": "heros",
+   "a": "Avoir les pouvoirs de glace d'Elsa",
+   "b": "Avoir les cheveux magiques de Raiponce"
+  },
+  {
+   "c": "heros",
+   "a": "Vivre sous l'eau avec Ariel",
+   "b": "Vivre dans la jungle avec Tarzan"
+  },
+  {
+   "c": "heros",
+   "a": "Danser au bal de Cendrillon",
+   "b": "Faire un tour de tapis volant avec Jasmine"
+  },
+  {
+   "c": "heros",
+   "a": "Partir en mer avec Vaiana",
+   "b": "Partir à l'aventure avec Mulan"
+  },
+  {
+   "c": "heros",
+   "a": "Être servi·e par les objets du château de la Bête",
+   "b": "Avoir les sept nains comme colocs"
+  },
+  {
+   "c": "heros",
+   "a": "Tenir le restaurant de Tiana",
+   "b": "Tenir la bibliothèque de la Bête"
+  },
+  {
+   "c": "heros",
+   "a": "Parler aux animaux comme Blanche-Neige",
+   "b": "Écouter le vent comme Pocahontas"
+  },
+  {
+   "c": "heros",
+   "a": "Être aussi courageux·se que Merida",
+   "b": "Être aussi débrouillard·e qu'Aladdin"
+  },
+  {
+   "c": "heros",
+   "a": "Donner ta voix comme Ariel",
+   "b": "Te déguiser en homme pour toujours comme Mulan"
+  },
+  {
+   "c": "heros",
+   "a": "Être reine mais seule comme Elsa",
+   "b": "Être libre mais sans couronne"
+  },
+  {
+   "c": "heros",
+   "a": "Avoir la force de Luisa et porter toute la pression de la famille",
+   "b": "N'avoir aucun don comme Mirabel"
+  },
+  {
+   "c": "heros",
+   "a": "Dormir 100 ans comme Aurore",
+   "b": "Rester 18 ans dans une tour comme Raiponce"
+  },
+  {
+   "c": "heros",
+   "a": "Rendre le cœur de Te Fiti au péril de ta vie",
+   "b": "Combattre le Druun aux côtés de Raya"
+  },
+  {
+   "c": "heros",
+   "a": "Être Taram face au Seigneur des Ténèbres",
+   "b": "Être Jim Hawkins dans La Planète au trésor"
+  },
+  {
+   "c": "heros",
+   "a": "Vivre la vie d'Asha à Rosas",
+   "b": "Vivre la vie de Kida en Atlantide"
+  },
+  {
+   "c": "heros",
+   "a": "Être Hercule face à l'Hydre",
+   "b": "Être le Prince Philippe face au dragon"
+  },
+  {
+   "c": "mechants",
+   "a": "Avoir le rire d'Ursula",
+   "b": "Avoir la cape de Maléfique"
+  },
+  {
+   "c": "mechants",
+   "a": "Faire un dîner avec Cruella",
+   "b": "Être coincé·e dans un ascenseur avec Hadès"
+  },
+  {
+   "c": "mechants",
+   "a": "Avoir Jafar comme prof",
+   "b": "Avoir la Reine de cœur comme patronne"
+  },
+  {
+   "c": "mechants",
+   "a": "Être poursuivi·e par le Capitaine Crochet",
+   "b": "Être poursuivi·e par Gaston"
+  },
+  {
+   "c": "mechants",
+   "a": "Être l'acolyte de Scar",
+   "b": "Être l'acolyte de Gaston"
+  },
+  {
+   "c": "mechants",
+   "a": "Habiter la tour de Mère Gothel",
+   "b": "Habiter l'antre d'Ursula"
+  },
+  {
+   "c": "mechants",
+   "a": "Croquer une pomme de la Reine",
+   "b": "Signer un contrat avec Ursula"
+  },
+  {
+   "c": "mechants",
+   "a": "Te faire hypnotiser par Kaa",
+   "b": "Te faire pister par Shere Khan"
+  },
+  {
+   "c": "mechants",
+   "a": "Affronter Shan Yu",
+   "b": "Affronter Frollo"
+  },
+  {
+   "c": "mechants",
+   "a": "Travailler pour Yzma",
+   "b": "Travailler pour Hadès"
+  },
+  {
+   "c": "mechants",
+   "a": "Être transformé·e en lama par Yzma",
+   "b": "Être transformé·e en grenouille par le Dr Facilier"
+  },
+  {
+   "c": "mechants",
+   "a": "Avoir Madame Mim comme voisine",
+   "b": "Avoir Madame Médusa comme baby-sitter"
+  },
+  {
+   "c": "mechants",
+   "a": "Affronter le Seigneur des Ténèbres de Taram",
+   "b": "Affronter le Prince Jean et Triste Sire"
+  },
+  {
+   "c": "mechants",
+   "a": "Être enfermé·e par Ratigan",
+   "b": "Être capturé·e par Rourke en Atlantide"
+  },
+  {
+   "c": "mechants",
+   "a": "Que le Roi Magnifico garde ton vœu",
+   "b": "Que Mère Gothel te garde enfermé·e 18 ans"
+  },
+  {
+   "c": "mechants",
+   "a": "Découvrir que Hans te trahit le jour de vos fiançailles",
+   "b": "Découvrir que Bellwether manipule toute Zootopie"
+  },
+  {
+   "c": "pixar",
+   "a": "Avoir Dory comme meilleure amie",
+   "b": "Avoir Bob Razowski comme meilleur ami"
+  },
+  {
+   "c": "pixar",
+   "a": "Cuisiner avec Rémy",
+   "b": "Voler dans la maison de Là-haut"
+  },
+  {
+   "c": "pixar",
+   "a": "Avoir les pouvoirs d'Elastigirl",
+   "b": "Avoir la vitesse de Flèche"
+  },
+  {
+   "c": "pixar",
+   "a": "Être un jouet dans la chambre d'Andy",
+   "b": "Être un poisson du récif de Nemo"
+  },
+  {
+   "c": "pixar",
+   "a": "Être WALL-E seul sur Terre",
+   "b": "Être Buzz perdu dans l'espace"
+  },
+  {
+   "c": "pixar",
+   "a": "Visiter le Pays des Morts de Coco",
+   "b": "Visiter Monstropolis"
+  },
+  {
+   "c": "pixar",
+   "a": "Te transformer en panda roux quand tu stresses",
+   "b": "Te transformer en monstre marin quand tu es mouillé·e"
+  },
+  {
+   "c": "pixar",
+   "a": "Travailler au QG des émotions de Vice-Versa",
+   "b": "Travailler à l'usine de cris de Monstres & Cie"
+  },
+  {
+   "c": "pixar",
+   "a": "Être Tristesse un jour de fête",
+   "b": "Être Colère un jour de calme"
+  },
+  {
+   "c": "pixar",
+   "a": "Perdre la mémoire courte comme Dory",
+   "b": "Être oublié·e de tous comme Bing Bong"
+  },
+  {
+   "c": "pixar",
+   "a": "Être un jouet abandonné comme Jessie",
+   "b": "Être un jouet chez Sid"
+  },
+  {
+   "c": "pixar",
+   "a": "Devenir Anxiété dans la tête de Riley",
+   "b": "Devenir Ennui dans la tête de Riley"
+  },
+  {
+   "c": "pixar",
+   "a": "Être une âme perdue du Grand Avant",
+   "b": "Être Joe coincé dans le corps d'un chat"
+  },
+  {
+   "c": "pixar",
+   "a": "Vivre à Element City en élément feu",
+   "b": "Vivre à Element City en élément eau"
+  },
+  {
+   "c": "pixar",
+   "a": "Passer une journée avec la moitié de ton père comme dans En avant",
+   "b": "Passer une journée au Pays des Morts avec ton arrière-grand-père"
+  },
+  {
+   "c": "pixar",
+   "a": "Avoir un costume signé Edna… sans cape",
+   "b": "Avoir une cape… mais sans Edna"
+  },
+  {
+   "c": "classiques",
+   "a": "Avoir le Génie d'Aladdin (3 vœux)",
+   "b": "Avoir la bonne fée de Cendrillon (1 soirée magique)"
+  },
+  {
+   "c": "classiques",
+   "a": "Ne jamais grandir avec Peter Pan",
+   "b": "Grandir de 10 ans d'un coup"
+  },
+  {
+   "c": "classiques",
+   "a": "Adopter les 101 dalmatiens",
+   "b": "Adopter Stitch"
+  },
+  {
+   "c": "classiques",
+   "a": "Voler comme Dumbo",
+   "b": "Patiner sur la glace comme Bambi"
+  },
+  {
+   "c": "classiques",
+   "a": "Tomber dans le terrier du Lapin blanc",
+   "b": "Vivre dans la jungle avec Baloo"
+  },
+  {
+   "c": "classiques",
+   "a": "Être Pinocchio et ne jamais pouvoir mentir",
+   "b": "Être à côté de Pinocchio quand il ment"
+  },
+  {
+   "c": "classiques",
+   "a": "Avoir Jiminy Cricket comme conscience",
+   "b": "Avoir Mushu comme gardien"
+  },
+  {
+   "c": "classiques",
+   "a": "Vivre l'aventure de Robin des Bois",
+   "b": "Vivre l'aventure des Aristochats"
+  },
+  {
+   "c": "classiques",
+   "a": "Apprendre la magie avec Merlin",
+   "b": "Apprendre à voler avec la poussière de Fée Clochette"
+  },
+  {
+   "c": "classiques",
+   "a": "Être Bernard ou Bianca en mission de sauvetage",
+   "b": "Être Basil, détective privé"
+  },
+  {
+   "c": "classiques",
+   "a": "Être Oliver dans Oliver & Compagnie",
+   "b": "Être Rox dans Rox et Rouky"
+  },
+  {
+   "c": "classiques",
+   "a": "Vivre à Notre-Dame avec Quasimodo",
+   "b": "Vivre sur l'Olympe avec Hercule"
+  },
+  {
+   "c": "classiques",
+   "a": "Assister à la Nuit sur le mont Chauve de Fantasia",
+   "b": "Croiser le Cavalier sans tête d'Ichabod"
+  },
+  {
+   "c": "classiques",
+   "a": "Être Mowgli qui doit quitter la jungle",
+   "b": "Être Rox qui doit quitter Rouky"
+  },
+  {
+   "c": "classiques",
+   "a": "Revivre Taram et le Chaudron magique",
+   "b": "Revivre Merlin l'enchanteur"
+  },
+  {
+   "c": "classiques",
+   "a": "Être Kuzco transformé en lama",
+   "b": "Être Kenai transformé en ours dans Frère des ours"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Olaf comme compagnon",
+   "b": "Avoir Sven comme compagnon"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Abu le singe",
+   "b": "Avoir Pascal le caméléon"
+  },
+  {
+   "c": "acolytes",
+   "a": "Partir avec Timon et Pumbaa",
+   "b": "Partir avec Sébastien et Polochon"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Mushu comme garde du corps",
+   "b": "Avoir Baymax comme infirmier"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Hei Hei comme animal de compagnie",
+   "b": "Avoir Pua le cochon"
+  },
+  {
+   "c": "acolytes",
+   "a": "Que Zazu te fasse la morale partout",
+   "b": "Que Jiminy Cricket te fasse la morale partout"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir le tapis volant",
+   "b": "Avoir Maximus le cheval"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Rajah le tigre",
+   "b": "Avoir Meeko le raton laveur"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Iago qui répète tous tes secrets",
+   "b": "Avoir Flotsam et Jetsam qui t'espionnent"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Kronk comme collègue",
+   "b": "Avoir Peine et Panique comme collègues"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Doug qui crie « écureuil ! » toutes les 5 minutes",
+   "b": "Avoir Dante le chien de Coco qui mange tout"
+  },
+  {
+   "c": "acolytes",
+   "a": "Laisser Hei Hei au volant",
+   "b": "Laisser Olaf s'occuper du chauffage"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Sisu le dragon de Raya",
+   "b": "Avoir Bruni la salamandre de La Reine des neiges 2"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Gurgi de Taram",
+   "b": "Avoir B.E.N. de La Planète au trésor"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Archimède le hibou de Merlin",
+   "b": "Avoir Toby le chien de Basil"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Flit le colibri de Pocahontas",
+   "b": "Avoir Percy le carlin de Ratcliffe"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Voler comme Peter Pan",
+   "b": "Respirer sous l'eau comme Ariel"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Avoir la force d'Hercule",
+   "b": "Avoir l'élasticité d'Elastigirl"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Faire de la glace comme Elsa",
+   "b": "Guérir avec tes cheveux comme Raiponce"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Devenir invisible comme Violette",
+   "b": "Courir super vite comme Flèche"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Parler à tous les animaux",
+   "b": "Parler à tous les objets"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Faire pousser des fleurs comme Isabela",
+   "b": "Contrôler la météo comme Pepa"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Tout entendre comme Dolores",
+   "b": "Changer d'apparence comme Camilo"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Un vœu du Génie tout de suite",
+   "b": "Trois vœux dans 10 ans"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Voir l'avenir comme Bruno mais être évité·e de tous",
+   "b": "Ne jamais rien savoir de l'avenir"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Rester jeune pour toujours grâce à une fleur magique",
+   "b": "Vivre une vie normale"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Être choisi·e par l'océan mais ne jamais quitter ton île",
+   "b": "Voyager partout mais sans aucun pouvoir"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Avoir le hameçon magique de Maui",
+   "b": "Avoir la lampe du Génie"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Exaucer les vœux des autres comme Asha",
+   "b": "Avoir le cristal d'Atlantide"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Te transformer en n'importe quel animal comme Merlin",
+   "b": "Lancer des sorts comme Madame Mim"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Tout réparer comme Félix",
+   "b": "Tout casser comme Ralph"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Partager ta magie avec le monde comme Sisu",
+   "b": "Garder un pouvoir pour toi seul·e"
+  },
+  {
+   "c": "lieux",
+   "a": "Vivre à Arendelle",
+   "b": "Vivre à Agrabah"
+  },
+  {
+   "c": "lieux",
+   "a": "Partir en vacances à Motunui",
+   "b": "Partir en vacances au Pays Imaginaire"
+  },
+  {
+   "c": "lieux",
+   "a": "Vivre à Paris avec Rémy",
+   "b": "Vivre à Paris avec les Aristochats"
+  },
+  {
+   "c": "lieux",
+   "a": "Visiter la Terre des Lions",
+   "b": "Visiter le royaume sous-marin d'Atlantica"
+  },
+  {
+   "c": "lieux",
+   "a": "Vivre dans la Casita d'Encanto",
+   "b": "Vivre dans le château de la Bête"
+  },
+  {
+   "c": "lieux",
+   "a": "Visiter Zootopie",
+   "b": "Visiter Radiator Springs"
+  },
+  {
+   "c": "lieux",
+   "a": "Faire un séjour à Monstropolis",
+   "b": "Faire un séjour à Santa Cecilia (Coco)"
+  },
+  {
+   "c": "lieux",
+   "a": "Vivre au Pays des merveilles",
+   "b": "Vivre dans la forêt des sept nains"
+  },
+  {
+   "c": "lieux",
+   "a": "Passer une semaine à Kumandra",
+   "b": "Passer une semaine en Atlantide"
+  },
+  {
+   "c": "lieux",
+   "a": "Vivre dans la Nouvelle-Orléans de Tiana",
+   "b": "Vivre à Portorosso avec Luca"
+  },
+  {
+   "c": "lieux",
+   "a": "Vivre dans un jeu d'arcade des Mondes de Ralph",
+   "b": "Vivre sur Internet comme dans Ralph 2.0"
+  },
+  {
+   "c": "lieux",
+   "a": "Explorer l'Olympe",
+   "b": "Explorer les Enfers d'Hadès"
+  },
+  {
+   "c": "lieux",
+   "a": "Vivre à Rosas",
+   "b": "Vivre à San Fransokyo"
+  },
+  {
+   "c": "lieux",
+   "a": "Voyager à bord du RLS Legacy",
+   "b": "Voyager à bord de l'Axiom de WALL-E"
+  },
+  {
+   "c": "lieux",
+   "a": "Vivre à Prydain",
+   "b": "Vivre dans le Londres de Basil"
+  },
+  {
+   "c": "lieux",
+   "a": "Séjourner dans le Grand Avant de Soul",
+   "b": "Séjourner au Pays des Morts de Coco"
+  },
+  {
+   "c": "bouffe",
+   "a": "Manger la ratatouille de Rémy",
+   "b": "Manger les beignets de Tiana"
+  },
+  {
+   "c": "bouffe",
+   "a": "Partager des spaghettis comme la Belle et le Clochard",
+   "b": "Manger les tartes de Blanche-Neige"
+  },
+  {
+   "c": "bouffe",
+   "a": "Prendre le thé chez le Chapelier fou",
+   "b": "Dîner au château de la Bête"
+  },
+  {
+   "c": "bouffe",
+   "a": "Manger une pizza de Pizza Planet",
+   "b": "Manger une glace à Portorosso"
+  },
+  {
+   "c": "bouffe",
+   "a": "Ne manger que des larves avec Timon et Pumbaa",
+   "b": "Ne manger que des noix de coco de Motunui"
+  },
+  {
+   "c": "bouffe",
+   "a": "Manger le gâteau raté des trois fées",
+   "b": "Manger le gombo de Tiana"
+  },
+  {
+   "c": "bouffe",
+   "a": "Que Rémy cuisine pour toi tous les jours",
+   "b": "Que Lumière organise tous tes dîners"
+  },
+  {
+   "c": "bouffe",
+   "a": "Manger une pomme de Blanche-Neige (sans poison, promis)",
+   "b": "Boire une potion d'Yzma (sans risque, promis)"
+  },
+  {
+   "c": "bouffe",
+   "a": "Ne boire que le thé du Chapelier fou",
+   "b": "Ne manger que les arepas de Julieta"
+  },
+  {
+   "c": "bouffe",
+   "a": "Manger les feuilletés aux épinards de Kronk",
+   "b": "Manger le petit-déj de Gaston (5 douzaines d'œufs)"
+  },
+  {
+   "c": "bouffe",
+   "a": "Dîner chez Gusteau",
+   "b": "Dîner au resto de Tiana"
+  },
+  {
+   "c": "bouffe",
+   "a": "Ne manger que des bonbons de Sugar Rush",
+   "b": "Ne manger que des légumes cuisinés par Rémy"
+  },
+  {
+   "c": "bouffe",
+   "a": "Les 5 douzaines d'œufs de Gaston chaque matin",
+   "b": "Les larves de Pumbaa une fois par semaine"
+  },
+  {
+   "c": "bouffe",
+   "a": "Un repas pimenté chez les feux d'Element City",
+   "b": "Un repas tout liquide à bord de l'Axiom"
+  },
+  {
+   "c": "bouffe",
+   "a": "Cuisiner comme Linguini sans Rémy",
+   "b": "Cuisiner avec Rémy sans pouvoir le contrôler"
+  },
+  {
+   "c": "bouffe",
+   "a": "Partager ton assiette avec Stitch",
+   "b": "Partager ton assiette avec Hei Hei"
+  },
+  {
+   "c": "musique",
+   "a": "Chanter « Libérée, délivrée » sous chaque douche",
+   "b": "Chanter « Hakuna Matata » à chaque problème"
+  },
+  {
+   "c": "musique",
+   "a": "Avoir « Ce rêve bleu » comme sonnerie",
+   "b": "Avoir « Sous l'océan » comme sonnerie"
+  },
+  {
+   "c": "musique",
+   "a": "Chanter en duo avec Olaf",
+   "b": "Chanter en duo avec Sébastien"
+  },
+  {
+   "c": "musique",
+   "a": "Que ta vie soit une comédie musicale",
+   "b": "Que ta vie soit un film muet"
+  },
+  {
+   "c": "musique",
+   "a": "Avoir « Ne parlons pas de Bruno » en boucle dans la tête",
+   "b": "Avoir « Le bleu lumière » en boucle dans la tête"
+  },
+  {
+   "c": "musique",
+   "a": "Chanter « Je voudrais déjà être roi » à ton patron",
+   "b": "Chanter « Comme un homme » à la salle de sport"
+  },
+  {
+   "c": "musique",
+   "a": "Danser comme Baloo",
+   "b": "Danser comme les Aristochats"
+  },
+  {
+   "c": "musique",
+   "a": "Ne pouvoir parler qu'en chantant",
+   "b": "Ne jamais plus pouvoir chanter"
+  },
+  {
+   "c": "musique",
+   "a": "Chanter « Pauvres âmes en perdition » au karaoké",
+   "b": "Chanter « Soyez prêtes » au karaoké"
+  },
+  {
+   "c": "musique",
+   "a": "Faire partie du chœur des Muses d'Hercule",
+   "b": "Faire partie des gargouilles de Notre-Dame"
+  },
+  {
+   "c": "musique",
+   "a": "Avoir la voix d'Ursula",
+   "b": "Avoir la voix de Mère Gothel"
+  },
+  {
+   "c": "musique",
+   "a": "Que chaque réunion de travail devienne un numéro musical",
+   "b": "Que chaque dispute devienne un duo chanté"
+  },
+  {
+   "c": "musique",
+   "a": "Chanter la chanson de Frollo devant ta famille",
+   "b": "Chanter la chanson de Mère Gothel à ta mère"
+  },
+  {
+   "c": "musique",
+   "a": "Que Maui chante « Pour les hommes » à ton entretien d'embauche",
+   "b": "Que Tamatoa chante « Brillant » à ton anniversaire"
+  },
+  {
+   "c": "musique",
+   "a": "Composer la musique d'un nouveau Fantasia",
+   "b": "Composer la chanson d'une nouvelle princesse"
+  },
+  {
+   "c": "musique",
+   "a": "Ne plus jamais écouter Encanto",
+   "b": "Ne plus jamais écouter La Reine des neiges"
+  },
+  {
+   "c": "absurde",
+   "a": "Avoir la voix d'Olaf pour toujours",
+   "b": "Avoir les oreilles de Dumbo pour toujours"
+  },
+  {
+   "c": "absurde",
+   "a": "Avoir une coiffure de 20 mètres",
+   "b": "Avoir une queue de sirène sur la terre ferme"
+  },
+  {
+   "c": "absurde",
+   "a": "Que Stitch garde tes enfants",
+   "b": "Que Mushu organise ton mariage"
+  },
+  {
+   "c": "absurde",
+   "a": "Chanter chaque fois que tu parles",
+   "b": "Que tous les animaux autour de toi chantent sans arrêt"
+  },
+  {
+   "c": "absurde",
+   "a": "Que ton reflet te parle comme le miroir magique",
+   "b": "Que ton ombre s'enfuie comme celle de Peter Pan"
+  },
+  {
+   "c": "absurde",
+   "a": "Que ta maison soit vivante comme la Casita",
+   "b": "Que tes meubles parlent comme Big Ben et Lumière"
+  },
+  {
+   "c": "absurde",
+   "a": "Être poursuivi·e par le crocodile de Crochet",
+   "b": "Être poursuivi·e par les jouets mutants de Sid"
+  },
+  {
+   "c": "absurde",
+   "a": "Vivre une journée en tasse comme Zip",
+   "b": "Vivre une journée en théière comme Mme Samovar"
+  },
+  {
+   "c": "absurde",
+   "a": "Avoir le nez de Pinocchio au travail",
+   "b": "Avoir la voix de Donald en entretien d'embauche"
+  },
+  {
+   "c": "absurde",
+   "a": "Que Doug dise tes pensées à voix haute",
+   "b": "Que Dolores entende toutes tes conversations"
+  },
+  {
+   "c": "absurde",
+   "a": "Te réveiller en jouet chez Sid",
+   "b": "Te réveiller en lama comme Kuzco"
+  },
+  {
+   "c": "absurde",
+   "a": "Rétrécir comme Alice pour toujours",
+   "b": "Grandir comme Alice pour toujours"
+  },
+  {
+   "c": "absurde",
+   "a": "Être le plumeau du château de la Bête",
+   "b": "Être Tamatoa sans ses trésors"
+  },
+  {
+   "c": "absurde",
+   "a": "Que Hei Hei pilote ton avion",
+   "b": "Que Rémy conduise ton bus en te tirant les cheveux"
+  },
+  {
+   "c": "absurde",
+   "a": "Passer un an dans les portes de Monstres & Cie",
+   "b": "Passer un an dans la lampe du Génie"
+  },
+  {
+   "c": "absurde",
+   "a": "Avoir Bing Bong comme seul ami",
+   "b": "Avoir Fourchette comme seul ami (qui veut retourner à la poubelle)"
+  },
+  {
+   "c": "heros",
+   "a": "Être l'ami·e de Mérida en Écosse",
+   "b": "Être l'ami·e de Mulan en Chine"
+  },
+  {
+   "c": "heros",
+   "a": "Avoir le courage d'Anna",
+   "b": "Avoir le calme d'Elsa"
+  },
+  {
+   "c": "heros",
+   "a": "Recevoir la pantoufle de verre",
+   "b": "Recevoir le tapis volant"
+  },
+  {
+   "c": "heros",
+   "a": "Vivre l'aventure de Milo en Atlantide",
+   "b": "Vivre l'aventure de Jim sur La Planète au trésor"
+  },
+  {
+   "c": "mechants",
+   "a": "Être enfermé·e dans la tour de Raiponce",
+   "b": "Être enfermé·e dans la cale du bateau de Crochet"
+  },
+  {
+   "c": "mechants",
+   "a": "Avoir la coiffure de Cruella",
+   "b": "Avoir les cornes de Maléfique"
+  },
+  {
+   "c": "mechants",
+   "a": "Négocier avec Hadès",
+   "b": "Négocier avec Ursula"
+  },
+  {
+   "c": "mechants",
+   "a": "Avoir Scar comme oncle",
+   "b": "Avoir Mère Gothel comme mère adoptive"
+  },
+  {
+   "c": "pixar",
+   "a": "Avoir un costume des Indestructibles",
+   "b": "Avoir la voiture de Flash McQueen"
+  },
+  {
+   "c": "pixar",
+   "a": "Passer une journée à Radiator Springs",
+   "b": "Passer une journée dans la cuisine de Gusteau"
+  },
+  {
+   "c": "pixar",
+   "a": "Avoir Bouh comme petite sœur",
+   "b": "Avoir Russell comme petit frère"
+  },
+  {
+   "c": "pixar",
+   "a": "Être un jouet de Bonnie",
+   "b": "Être un jouet de la garderie Sunnyside"
+  },
+  {
+   "c": "classiques",
+   "a": "Être perdu·e au Pays imaginaire",
+   "b": "Être perdu·e au Pays des merveilles"
+  },
+  {
+   "c": "classiques",
+   "a": "Avoir les oreilles de Dumbo",
+   "b": "Avoir le nez de Pinocchio"
+  },
+  {
+   "c": "classiques",
+   "a": "Dîner avec Robin des Bois",
+   "b": "Dîner avec les Aristochats"
+  },
+  {
+   "c": "classiques",
+   "a": "Vivre l'aventure de Bernard et Bianca",
+   "b": "Mener l'enquête avec Basil"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Baymax à la maison",
+   "b": "Avoir Olaf à la maison"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Timon comme coloc",
+   "b": "Avoir Pumbaa comme coloc"
+  },
+  {
+   "c": "acolytes",
+   "a": "Avoir Maximus comme garde du corps",
+   "b": "Avoir Mushu comme garde du corps"
+  },
+  {
+   "c": "acolytes",
+   "a": "Être réveillé·e par Zazu",
+   "b": "Être réveillé·e par Big Ben"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Pouvoir parler à l'océan",
+   "b": "Pouvoir parler au vent"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Avoir la poussière de fée de Clochette",
+   "b": "Avoir la baguette de la marraine de Cendrillon"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Être aussi fort·e que Luisa",
+   "b": "Être aussi rapide que Flèche"
+  },
+  {
+   "c": "pouvoirs",
+   "a": "Avoir les tatouages vivants de Maui",
+   "b": "Avoir le miroir magique de la Reine"
+  },
+  {
+   "c": "lieux",
+   "a": "Vivre à Monstropolis",
+   "b": "Vivre à Zootopie"
+  },
+  {
+   "c": "lieux",
+   "a": "Passer Noël à Arendelle",
+   "b": "Passer l'été à Portorosso"
+  },
+  {
+   "c": "lieux",
+   "a": "Visiter l'Atlantide",
+   "b": "Visiter Agrabah"
+  },
+  {
+   "c": "lieux",
+   "a": "Dormir une nuit dans la Casita",
+   "b": "Dormir une nuit dans la tour de Raiponce"
+  },
+  {
+   "c": "bouffe",
+   "a": "Pique-niquer avec Timon et Pumbaa",
+   "b": "Dîner chez Rémy"
+  },
+  {
+   "c": "bouffe",
+   "a": "Un festin au château de la Bête",
+   "b": "Les beignets de Tiana à volonté"
+  },
+  {
+   "c": "bouffe",
+   "a": "Un chocolat chaud à Arendelle",
+   "b": "Un thé chez le Chapelier fou"
+  },
+  {
+   "c": "bouffe",
+   "a": "Cuisiner avec Kronk",
+   "b": "Cuisiner avec Linguini"
+  },
+  {
+   "c": "musique",
+   "a": "Faire un karaoké avec Olaf",
+   "b": "Faire un karaoké avec le Génie"
+  },
+  {
+   "c": "musique",
+   "a": "Chanter « Ce rêve bleu » sur un tapis volant",
+   "b": "Chanter « Libérée, délivrée » en haut d'une montagne"
+  },
+  {
+   "c": "musique",
+   "a": "Avoir Sébastien comme chef d'orchestre",
+   "b": "Avoir les Muses d'Hercule comme choristes"
+  },
+  {
+   "c": "musique",
+   "a": "Ne plus chanter que les chansons du Roi Lion",
+   "b": "Ne plus chanter que celles d'Encanto"
+  },
+  {
+   "c": "absurde",
+   "a": "Avoir les pieds palmés de Donald",
+   "b": "Avoir la queue de Mickey"
+  },
+  {
+   "c": "absurde",
+   "a": "Être suivi·e partout par les nains qui sifflent",
+   "b": "Être suivi·e partout par les hyènes qui ricanent"
+  },
+  {
+   "c": "absurde",
+   "a": "Parler avec la voix de Dingo",
+   "b": "Rire avec le rire d'Hadès"
+  },
+  {
+   "c": "absurde",
+   "a": "Que ta voiture parle comme dans Cars",
+   "b": "Que tes jouets bougent dès que tu sors"
+  }
+ ],
+ "qz": [
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appelle la sœur d'Elsa ?",
+   "a": "Anna",
+   "w": [
+    "Ariel",
+    "Aurore",
+    "Belle"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel objet Cendrillon perd-elle en quittant le bal ?",
+   "a": "Une pantoufle de verre",
+   "w": [
+    "Un collier",
+    "Un gant",
+    "Sa couronne"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "qcm",
+   "q": "Dans quel pays se déroule Mulan ?",
+   "a": "La Chine",
+   "w": [
+    "Le Japon",
+    "La Corée",
+    "L'Inde"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quelle princesse embrasse une grenouille et devient elle-même grenouille ?",
+   "a": "Tiana",
+   "w": [
+    "Raiponce",
+    "Jasmine",
+    "Mérida"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le père de Vaiana ?",
+   "a": "Tui",
+   "w": [
+    "Maui",
+    "Tamatoa",
+    "Tala"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel est le « métier » de Flynn Rider ?",
+   "a": "Voleur",
+   "w": [
+    "Chevalier",
+    "Pêcheur",
+    "Boulanger"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "qcm",
+   "q": "Combien de nains vivent avec Blanche-Neige ?",
+   "a": "7",
+   "w": [
+    "5",
+    "6",
+    "9"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quelle princesse a un tigre nommé Rajah ?",
+   "a": "Jasmine",
+   "w": [
+    "Pocahontas",
+    "Mulan",
+    "Tiana"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quel est le prénom de la Belle au bois dormant ?",
+   "a": "Aurore",
+   "w": [
+    "Odette",
+    "Aurélie",
+    "Anastasie"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "qcm",
+   "q": "Sous quel nom Mulan se fait-elle passer à l'armée ?",
+   "a": "Ping",
+   "w": [
+    "Ling",
+    "Yao",
+    "Chien-Po"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "qcm",
+   "q": "Dans Rebelle, en quel animal se transforme la mère de Mérida ?",
+   "a": "Un ours",
+   "w": [
+    "Un loup",
+    "Un cerf",
+    "Un corbeau"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le prince de La Petite Sirène ?",
+   "a": "Éric",
+   "w": [
+    "Philippe",
+    "Florian",
+    "Adam"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle la princesse d'Atlantide ?",
+   "a": "Kida",
+   "w": [
+    "Nani",
+    "Kala",
+    "Sina"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans Raya et le dernier dragon, comment s'appelle le royaume divisé ?",
+   "a": "Kumandra",
+   "w": [
+    "Motunui",
+    "Rosas",
+    "Agrabah"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le héros de La Planète au trésor ?",
+   "a": "Jim Hawkins",
+   "w": [
+    "Milo Thatch",
+    "Taram",
+    "Kenai"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel âge fête Raiponce le jour où elle quitte sa tour ?",
+   "a": "18 ans",
+   "w": [
+    "16 ans",
+    "21 ans",
+    "15 ans"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "qcm",
+   "q": "Qui est le méchant du Roi Lion ?",
+   "a": "Scar",
+   "w": [
+    "Jafar",
+    "Hadès",
+    "Gaston"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quelle méchante rêve d'un manteau en fourrure de dalmatiens ?",
+   "a": "Cruella",
+   "w": [
+    "Ursula",
+    "Maléfique",
+    "Madame Médusa"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "qcm",
+   "q": "Qui est le méchant d'Aladdin ?",
+   "a": "Jafar",
+   "w": [
+    "Frollo",
+    "Ratigan",
+    "Rourke"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel méchant a un crochet à la place d'une main ?",
+   "a": "Le Capitaine Crochet",
+   "w": [
+    "Gaston",
+    "Scar",
+    "Shan Yu"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "qcm",
+   "q": "En quoi se transforme Maléfique pour affronter le prince Philippe ?",
+   "a": "Un dragon",
+   "w": [
+    "Un corbeau",
+    "Un serpent",
+    "Une louve"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appellent les murènes d'Ursula ?",
+   "a": "Flotsam et Jetsam",
+   "w": [
+    "Peine et Panique",
+    "Iago et Abu",
+    "Timon et Pumbaa"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel dieu des Enfers affronte Hercule ?",
+   "a": "Hadès",
+   "w": [
+    "Zeus",
+    "Arès",
+    "Poséidon"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "qcm",
+   "q": "Qui garde Raiponce enfermée dans sa tour ?",
+   "a": "Mère Gothel",
+   "w": [
+    "Lady Trémaine",
+    "Yzma",
+    "La Reine de cœur"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "qcm",
+   "q": "Qui se révèle être le méchant de La Reine des neiges ?",
+   "a": "Hans",
+   "w": [
+    "Kristoff",
+    "Oaken",
+    "Sven"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "qcm",
+   "q": "Qui est la vraie méchante de Zootopie ?",
+   "a": "Bellwether",
+   "w": [
+    "Judy Hopps",
+    "Le maire Lionheart",
+    "Le chef Bogo"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le méchant de La Princesse et la Grenouille ?",
+   "a": "Le Dr Facilier",
+   "w": [
+    "Ratcliffe",
+    "Clayton",
+    "Frollo"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "qcm",
+   "q": "Qui est le méchant de Pocahontas ?",
+   "a": "Le gouverneur Ratcliffe",
+   "w": [
+    "Clayton",
+    "Rourke",
+    "Gaston"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le chasseur qui trahit les gorilles dans Tarzan ?",
+   "a": "Clayton",
+   "w": [
+    "Ratcliffe",
+    "Rourke",
+    "Frollo"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "qcm",
+   "q": "Qui est le méchant de Taram et le Chaudron magique ?",
+   "a": "Le Seigneur des Ténèbres",
+   "w": [
+    "Ratigan",
+    "Madame Mim",
+    "Triste Sire"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "qcm",
+   "q": "Qui est l'ennemi juré de Basil, détective privé ?",
+   "a": "Ratigan",
+   "w": [
+    "Sykes",
+    "Edgar",
+    "Madame Médusa"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "qcm",
+   "q": "Qui veut se débarrasser des chats dans Les Aristochats ?",
+   "a": "Edgar le majordome",
+   "w": [
+    "Sykes",
+    "Ratigan",
+    "Horace"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appelle le cow-boy de Toy Story ?",
+   "a": "Woody",
+   "w": [
+    "Andy",
+    "Zigzag",
+    "Rex"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appelle le papa de Nemo ?",
+   "a": "Marin",
+   "w": [
+    "Gill",
+    "Crush",
+    "Bruce"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel animal est Rémy dans Ratatouille ?",
+   "a": "Un rat",
+   "w": [
+    "Une souris",
+    "Un hamster",
+    "Un écureuil"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "qcm",
+   "q": "De quelle couleur est Bob Razowski ?",
+   "a": "Vert",
+   "w": [
+    "Bleu",
+    "Violet",
+    "Orange"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel est le nom de famille des Indestructibles ?",
+   "a": "Parr",
+   "w": [
+    "Dupont",
+    "Bryce",
+    "Best"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le petit scout de Là-haut ?",
+   "a": "Russell",
+   "w": [
+    "Carl",
+    "Kevin",
+    "Doug"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle la fille dans la tête de qui vivent les émotions de Vice-Versa ?",
+   "a": "Riley",
+   "w": [
+    "Lily",
+    "Rosa",
+    "Molly"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel est le numéro de course de Flash McQueen ?",
+   "a": "95",
+   "w": [
+    "43",
+    "86",
+    "22"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quel instrument Miguel rêve-t-il de jouer dans Coco ?",
+   "a": "La guitare",
+   "w": [
+    "Le violon",
+    "La trompette",
+    "L'accordéon"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le robot dont WALL-E tombe amoureux ?",
+   "a": "EVE",
+   "w": [
+    "AUTO",
+    "M-O",
+    "ROSA"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "qcm",
+   "q": "Dans Alerte rouge, en quel animal se transforme Mei ?",
+   "a": "Un panda roux",
+   "w": [
+    "Un renard",
+    "Un raton laveur",
+    "Un ours brun"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quel est le tout premier long métrage de Pixar ?",
+   "a": "Toy Story",
+   "w": [
+    "1001 pattes",
+    "Monstres & Cie",
+    "Cars"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "qcm",
+   "q": "En quelle année sort le premier Toy Story ?",
+   "a": "1995",
+   "w": [
+    "1993",
+    "1998",
+    "2001"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le village italien de Luca ?",
+   "a": "Portorosso",
+   "w": [
+    "Portofino",
+    "Santa Cecilia",
+    "Radiator Springs"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel est le métier de Joe Gardner au début de Soul ?",
+   "a": "Professeur de musique",
+   "w": [
+    "Boulanger",
+    "Chauffeur de taxi",
+    "Barbier"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le vaisseau où vivent les humains dans WALL-E ?",
+   "a": "L'Axiom",
+   "w": [
+    "Le Legacy",
+    "L'Enterprise",
+    "Le Nostromo"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel animal est Dumbo ?",
+   "a": "Un éléphant",
+   "w": [
+    "Un hippopotame",
+    "Un ours",
+    "Une souris"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel héros refuse de grandir ?",
+   "a": "Peter Pan",
+   "w": [
+    "Pinocchio",
+    "Mowgli",
+    "Robin des Bois"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "qcm",
+   "q": "Que se passe-t-il quand Pinocchio ment ?",
+   "a": "Son nez s'allonge",
+   "w": [
+    "Ses oreilles poussent",
+    "Il rétrécit",
+    "Il devient rouge"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appelle l'ours du Livre de la jungle ?",
+   "a": "Baloo",
+   "w": [
+    "Bagheera",
+    "Kaa",
+    "Shere Khan"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel animal est Robin des Bois dans le film Disney ?",
+   "a": "Un renard",
+   "w": [
+    "Un loup",
+    "Un chat",
+    "Un lion"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le lapin ami de Bambi ?",
+   "a": "Panpan",
+   "w": [
+    "Fleur",
+    "Roger",
+    "Bourriquet"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle la fée de Peter Pan ?",
+   "a": "La Fée Clochette",
+   "w": [
+    "Flora",
+    "Pâquerette",
+    "Marraine"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "qcm",
+   "q": "Qui Alice suit-elle au début de son aventure ?",
+   "a": "Un lapin blanc",
+   "w": [
+    "Un chat",
+    "Une chenille",
+    "Un lièvre"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "qcm",
+   "q": "En quelle année sort Blanche-Neige et les Sept Nains ?",
+   "a": "1937",
+   "w": [
+    "1945",
+    "1928",
+    "1950"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle la maman des Aristochats ?",
+   "a": "Duchesse",
+   "w": [
+    "Perdita",
+    "Lady",
+    "Marie"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le hibou de Merlin ?",
+   "a": "Archimède",
+   "w": [
+    "Hedwige",
+    "Zazu",
+    "Ulysse"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quel plat partagent la Belle et le Clochard ?",
+   "a": "Des spaghettis",
+   "w": [
+    "Une pizza",
+    "Des lasagnes",
+    "Un steak"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel film de 1940 met en images des morceaux de musique classique ?",
+   "a": "Fantasia",
+   "w": [
+    "Pinocchio",
+    "Dumbo",
+    "Bambi"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans Rox et Rouky, lequel est le renard ?",
+   "a": "Rox",
+   "w": [
+    "Rouky",
+    "Chef",
+    "Toby"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans Taram et le Chaudron magique, quel animal Taram doit-il protéger ?",
+   "a": "Un cochon qui voit l'avenir",
+   "w": [
+    "Un cheval qui parle",
+    "Un chien de chasse",
+    "Un hibou savant"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel surnom porte le jeune Arthur dans Merlin l'enchanteur ?",
+   "a": "Moustique",
+   "w": [
+    "Taram",
+    "Petit Jean",
+    "Mowgli"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appelle le bonhomme de neige de La Reine des neiges ?",
+   "a": "Olaf",
+   "w": [
+    "Sven",
+    "Guimauve",
+    "Kristoff"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel animal est Timon ?",
+   "a": "Un suricate",
+   "w": [
+    "Un phacochère",
+    "Un lémurien",
+    "Un écureuil"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appelle le singe d'Aladdin ?",
+   "a": "Abu",
+   "w": [
+    "Iago",
+    "Rajah",
+    "Meeko"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel animal est Mushu ?",
+   "a": "Un dragon",
+   "w": [
+    "Un lézard",
+    "Un serpent",
+    "Un criquet"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le caméléon de Raiponce ?",
+   "a": "Pascal",
+   "w": [
+    "Maximus",
+    "Louis",
+    "Polochon"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le crabe de La Petite Sirène ?",
+   "a": "Sébastien",
+   "w": [
+    "Polochon",
+    "Eurêka",
+    "Max"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le renne de Kristoff ?",
+   "a": "Sven",
+   "w": [
+    "Maximus",
+    "Pumbaa",
+    "Khan"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le criquet porte-bonheur de Mulan ?",
+   "a": "Cri-Kee",
+   "w": [
+    "Jiminy",
+    "Mushu",
+    "Khan"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le raton laveur de Pocahontas ?",
+   "a": "Meeko",
+   "w": [
+    "Flit",
+    "Percy",
+    "Rajah"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le cheval de Mulan ?",
+   "a": "Khan",
+   "w": [
+    "Maximus",
+    "Philibert",
+    "Achille"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le coq de Vaiana ?",
+   "a": "Hei Hei",
+   "w": [
+    "Pua",
+    "Iago",
+    "Zazu"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "qcm",
+   "q": "Qui est le conseiller à plumes de Mufasa ?",
+   "a": "Zazu",
+   "w": [
+    "Iago",
+    "Archimède",
+    "Eurêka"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le chien du prince Éric ?",
+   "a": "Max",
+   "w": [
+    "Bruno",
+    "Toby",
+    "Doug"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le chat de la belle-mère de Cendrillon ?",
+   "a": "Lucifer",
+   "w": [
+    "Figaro",
+    "Dinah",
+    "Berlioz"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le chaton de Geppetto ?",
+   "a": "Figaro",
+   "w": [
+    "Lucifer",
+    "Toulouse",
+    "Berlioz"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le dragon de Raya ?",
+   "a": "Sisu",
+   "w": [
+    "Mushu",
+    "Elliott",
+    "Tamatoa"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "qcm",
+   "q": "De quel film vient « Libérée, délivrée » ?",
+   "a": "La Reine des neiges",
+   "w": [
+    "Raiponce",
+    "Vaiana",
+    "Encanto"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "qcm",
+   "q": "De quel film vient « Hakuna Matata » ?",
+   "a": "Le Roi Lion",
+   "w": [
+    "Le Livre de la jungle",
+    "Tarzan",
+    "Aladdin"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "qcm",
+   "q": "De quel film vient « Ce rêve bleu » ?",
+   "a": "Aladdin",
+   "w": [
+    "Cendrillon",
+    "La Petite Sirène",
+    "Hercule"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "qcm",
+   "q": "De quel film vient « Sous l'océan » ?",
+   "a": "La Petite Sirène",
+   "w": [
+    "Le Monde de Nemo",
+    "Vaiana",
+    "Pocahontas"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "qcm",
+   "q": "De quel film vient « Il en faut peu pour être heureux » ?",
+   "a": "Le Livre de la jungle",
+   "w": [
+    "Le Roi Lion",
+    "Robin des Bois",
+    "Tarzan"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "qcm",
+   "q": "De quel film vient « Le bleu lumière » ?",
+   "a": "Vaiana",
+   "w": [
+    "La Petite Sirène",
+    "Lilo & Stitch",
+    "Luca"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "qcm",
+   "q": "De quel film vient « Ne parlons pas de Bruno » ?",
+   "a": "Encanto",
+   "w": [
+    "Coco",
+    "Wish",
+    "Vaiana"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "qcm",
+   "q": "De quel film vient « Je voudrais déjà être roi » ?",
+   "a": "Le Roi Lion",
+   "w": [
+    "Aladdin",
+    "Robin des Bois",
+    "Hercule"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "qcm",
+   "q": "De quel film vient « Comme un homme » ?",
+   "a": "Mulan",
+   "w": [
+    "Hercule",
+    "Tarzan",
+    "Pocahontas"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "qcm",
+   "q": "De quel film vient « Tout le monde veut devenir un cat » ?",
+   "a": "Les Aristochats",
+   "w": [
+    "Oliver & Compagnie",
+    "La Belle et le Clochard",
+    "Les 101 Dalmatiens"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "qcm",
+   "q": "De quel film vient « Histoire éternelle » ?",
+   "a": "La Belle et la Bête",
+   "w": [
+    "Cendrillon",
+    "La Belle au bois dormant",
+    "Raiponce"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "qcm",
+   "q": "De quel film vient « L'air du vent » ?",
+   "a": "Pocahontas",
+   "w": [
+    "Mulan",
+    "Vaiana",
+    "Frère des ours"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "qcm",
+   "q": "De quel film vient « Bibbidi-Bobbidi-Boo » ?",
+   "a": "Cendrillon",
+   "w": [
+    "Blanche-Neige",
+    "Alice au pays des merveilles",
+    "Peter Pan"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "qcm",
+   "q": "De quel film vient « Je ne dirai pas » ?",
+   "a": "Hercule",
+   "w": [
+    "Mulan",
+    "Tarzan",
+    "Aladdin"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel compositeur a écrit les chansons de Vaiana ?",
+   "a": "Lin-Manuel Miranda",
+   "w": [
+    "Alan Menken",
+    "Elton John",
+    "Phil Collins"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel chanteur interprète les chansons de Tarzan ?",
+   "a": "Phil Collins",
+   "w": [
+    "Elton John",
+    "Sting",
+    "Randy Newman"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "qcm",
+   "q": "Qui a fondé le studio Disney avec son frère ?",
+   "a": "Walt Disney",
+   "w": [
+    "Steve Jobs",
+    "George Lucas",
+    "Charlie Chaplin"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quelle souris est la mascotte de Disney ?",
+   "a": "Mickey",
+   "w": [
+    "Jerry",
+    "Speedy",
+    "Bernard"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appelle l'amoureuse de Mickey ?",
+   "a": "Minnie",
+   "w": [
+    "Daisy",
+    "Clarabelle",
+    "Mimi"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel canard porte une tenue de marin ?",
+   "a": "Donald",
+   "w": [
+    "Daisy",
+    "Picsou",
+    "Riri"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel est le premier long métrage d'animation de Disney ?",
+   "a": "Blanche-Neige et les Sept Nains",
+   "w": [
+    "Pinocchio",
+    "Cendrillon",
+    "Fantasia"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel studio Disney a-t-il racheté en 2006 ?",
+   "a": "Pixar",
+   "w": [
+    "Marvel",
+    "Lucasfilm",
+    "DreamWorks"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "qcm",
+   "q": "Près de quelle ville se trouve Disneyland Paris ?",
+   "a": "Marne-la-Vallée",
+   "w": [
+    "Lyon",
+    "Bordeaux",
+    "Lille"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle l'oncle très riche de Donald ?",
+   "a": "Picsou",
+   "w": [
+    "Gontran",
+    "Géo Trouvetou",
+    "Pat Hibulaire"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "qcm",
+   "q": "En quelle année ouvre Disneyland Paris ?",
+   "a": "1992",
+   "w": [
+    "1989",
+    "1995",
+    "2000"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quel court métrage de 1928 a rendu Mickey célèbre ?",
+   "a": "Steamboat Willie",
+   "w": [
+    "Fantasia",
+    "Le Vieux Moulin",
+    "Les Trois Petits Cochons"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quel film Disney gagne l'Oscar du meilleur film d'animation en 2014 ?",
+   "a": "La Reine des neiges",
+   "w": [
+    "Les Mondes de Ralph",
+    "Zootopie",
+    "Vaiana"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le frère de Walt Disney, cofondateur du studio ?",
+   "a": "Roy",
+   "w": [
+    "Ub",
+    "Elias",
+    "Walter"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel dessinateur a créé Mickey avec Walt Disney ?",
+   "a": "Ub Iwerks",
+   "w": [
+    "Roy Disney",
+    "Don Bluth",
+    "John Lasseter"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "qcm",
+   "q": "En quelle année Disney rachète-t-il Lucasfilm ?",
+   "a": "2012",
+   "w": [
+    "2009",
+    "2015",
+    "2019"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel personnage Walt Disney avait-il créé avant Mickey ?",
+   "a": "Oswald le lapin chanceux",
+   "w": [
+    "Panpan",
+    "Roger Rabbit",
+    "Bugs Bunny"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel est le premier film d'animation nommé à l'Oscar du meilleur film ?",
+   "a": "La Belle et la Bête",
+   "w": [
+    "Le Roi Lion",
+    "Blanche-Neige et les Sept Nains",
+    "Aladdin"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "qcm",
+   "q": "Dans quel royaume vit Elsa ?",
+   "a": "Arendelle",
+   "w": [
+    "Agrabah",
+    "Corona",
+    "Motunui"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "qcm",
+   "q": "Dans quelle ville vit Aladdin ?",
+   "a": "Agrabah",
+   "w": [
+    "Arendelle",
+    "Atlantica",
+    "Zootopie"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "qcm",
+   "q": "Dans quelle ville Rémy devient-il chef ?",
+   "a": "Paris",
+   "w": [
+    "Rome",
+    "Lyon",
+    "Marseille"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "qcm",
+   "q": "Où vivent Woody et Buzz au début de Toy Story ?",
+   "a": "Dans la chambre d'Andy",
+   "w": [
+    "Chez Sid",
+    "Dans un magasin",
+    "À Pizza Planet"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "qcm",
+   "q": "Sur quelle île vit Vaiana ?",
+   "a": "Motunui",
+   "w": [
+    "Te Fiti",
+    "Kauai",
+    "Tahiti"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "qcm",
+   "q": "Dans quel pays se déroule Coco ?",
+   "a": "Le Mexique",
+   "w": [
+    "L'Espagne",
+    "Le Brésil",
+    "Cuba"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "qcm",
+   "q": "Où Peter Pan emmène-t-il Wendy ?",
+   "a": "Au Pays imaginaire",
+   "w": [
+    "Au Pays des merveilles",
+    "À Prydain",
+    "En Atlantide"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "qcm",
+   "q": "Dans quelle ville se déroule La Princesse et la Grenouille ?",
+   "a": "La Nouvelle-Orléans",
+   "w": [
+    "New York",
+    "Paris",
+    "Chicago"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "qcm",
+   "q": "Sur quelle île hawaïenne vivent Lilo et Stitch ?",
+   "a": "Kauai",
+   "w": [
+    "Maui",
+    "Oahu",
+    "Big Island"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "qcm",
+   "q": "Dans quel pays se déroule Encanto ?",
+   "a": "La Colombie",
+   "w": [
+    "Le Mexique",
+    "Le Pérou",
+    "L'Argentine"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "qcm",
+   "q": "Dans quelle ville vit Quasimodo ?",
+   "a": "Paris",
+   "w": [
+    "Londres",
+    "Rome",
+    "Prague"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "qcm",
+   "q": "Dans quelle ville vivent Sulli et Bob ?",
+   "a": "Monstropolis",
+   "w": [
+    "Zootopie",
+    "Radiator Springs",
+    "San Fransokyo"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le royaume des parents de Raiponce ?",
+   "a": "Corona",
+   "w": [
+    "Arendelle",
+    "Rosas",
+    "Auradon"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans quel pays se déroule Rebelle ?",
+   "a": "L'Écosse",
+   "w": [
+    "L'Irlande",
+    "L'Angleterre",
+    "La Norvège"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans quelle ville se déroule Les Nouveaux Héros ?",
+   "a": "San Fransokyo",
+   "w": [
+    "Tokyo",
+    "San Francisco",
+    "Zootopie"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans quelle ville vit Mei dans Alerte rouge ?",
+   "a": "Toronto",
+   "w": [
+    "Vancouver",
+    "Montréal",
+    "Chicago"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "vf",
+   "q": "Ariel est une sirène.",
+   "a": true
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "vf",
+   "q": "Mulan est une princesse japonaise.",
+   "a": false
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "emoji",
+   "q": "❄️👭⛄",
+   "a": "La Reine des neiges",
+   "w": [
+    "Raiponce",
+    "Vaiana",
+    "Encanto"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "emoji",
+   "q": "👠🕛🎃",
+   "a": "Cendrillon",
+   "w": [
+    "Blanche-Neige et les Sept Nains",
+    "La Belle au bois dormant",
+    "Raiponce"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "emoji",
+   "q": "🍎🪞👸",
+   "a": "Blanche-Neige et les Sept Nains",
+   "w": [
+    "Cendrillon",
+    "Raiponce",
+    "La Belle et la Bête"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "perso",
+   "q": "J'ai de très longs cheveux blonds magiques et je vis dans une tour.",
+   "a": "Raiponce",
+   "w": [
+    "Elsa",
+    "Aurore",
+    "Cendrillon"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "perso",
+   "q": "Je peux créer de la glace et de la neige avec mes mains.",
+   "a": "Elsa",
+   "w": [
+    "Anna",
+    "Vaiana",
+    "Ariel"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis une sirène qui rêve de vivre chez les humains.",
+   "a": "Ariel",
+   "w": [
+    "Vaiana",
+    "Jasmine",
+    "Mérida"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quelle princesse vit avec une Bête dans un château ?",
+   "a": "Belle",
+   "w": [
+    "Aurore",
+    "Cendrillon",
+    "Jasmine"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel héros se balance de liane en liane dans la jungle ?",
+   "a": "Tarzan",
+   "w": [
+    "Mowgli",
+    "Aladdin",
+    "Hercule"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 1,
+   "t": "vf",
+   "q": "Vaiana part en mer pour retrouver le demi-dieu Maui.",
+   "a": true
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "qcm",
+   "q": "De quelle couleur est la robe de bal de Belle ?",
+   "a": "Jaune",
+   "w": [
+    "Bleue",
+    "Rose",
+    "Verte"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quelle arme Mérida maîtrise-t-elle ?",
+   "a": "L'arc",
+   "w": [
+    "L'épée",
+    "La lance",
+    "La hache"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "vf",
+   "q": "Jasmine est la fille du sultan d'Agrabah.",
+   "a": true
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "vf",
+   "q": "Pocahontas tombe amoureuse de John Smith.",
+   "a": true
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "vf",
+   "q": "Dans La Reine des neiges, Kristoff vend de la glace.",
+   "a": true
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "emoji",
+   "q": "🏹🐻👑",
+   "a": "Rebelle",
+   "w": [
+    "Pocahontas",
+    "Frère des ours",
+    "Raiponce"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "emoji",
+   "q": "🐸💋🎺",
+   "a": "La Princesse et la Grenouille",
+   "w": [
+    "La Petite Sirène",
+    "Encanto",
+    "Robin des Bois"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "emoji",
+   "q": "🦋🏠🕯️",
+   "a": "Encanto",
+   "w": [
+    "Coco",
+    "Raiponce",
+    "Wish"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis un demi-dieu avec un hameçon magique et des tatouages qui bougent.",
+   "a": "Maui",
+   "w": [
+    "Hercule",
+    "Tamatoa",
+    "Kristoff"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis un vendeur de glace qui vit avec son renne.",
+   "a": "Kristoff",
+   "w": [
+    "Hans",
+    "Olaf",
+    "Flynn Rider"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis la seule de la famille Madrigal à ne pas avoir reçu de don.",
+   "a": "Mirabel",
+   "w": [
+    "Isabela",
+    "Luisa",
+    "Dolores"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le père de Belle ?",
+   "a": "Maurice",
+   "w": [
+    "Gaspard",
+    "Philibert",
+    "Henri"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "qcm",
+   "q": "Qui entraîne Hercule pour faire de lui un héros ?",
+   "a": "Philoctète",
+   "w": [
+    "Pégase",
+    "Zeus",
+    "Hermès"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le cheval ailé d'Hercule ?",
+   "a": "Pégase",
+   "w": [
+    "Maximus",
+    "Khan",
+    "Achille"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "vf",
+   "q": "Aurore est élevée par trois fées dans la forêt.",
+   "a": true
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "vf",
+   "q": "Tiana rêve d'ouvrir son propre restaurant.",
+   "a": true
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans le film Disney, Hercule est le fils de Zeus.",
+   "a": true
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "vf",
+   "q": "Mulan reçoit l'aide d'un dragon nommé Sisu.",
+   "a": false
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "emoji",
+   "q": "⚡💪🏛️",
+   "a": "Hercule",
+   "w": [
+    "Aladdin",
+    "Tarzan",
+    "Atlantide, l'empire perdu"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "perso",
+   "q": "Je suis un voleur au grand cœur qui vit à Agrabah avec mon singe.",
+   "a": "Aladdin",
+   "w": [
+    "Flynn Rider",
+    "Robin des Bois",
+    "Jafar"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "perso",
+   "q": "Je sauve la Chine déguisée en soldat.",
+   "a": "Mulan",
+   "w": [
+    "Raya",
+    "Pocahontas",
+    "Mérida"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 3,
+   "t": "perso",
+   "q": "Je suis un prince transformé en grenouille par un sorcier.",
+   "a": "Naveen",
+   "w": [
+    "Éric",
+    "Philippe",
+    "Adam"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle la grand-mère de Vaiana ?",
+   "a": "Tala",
+   "w": [
+    "Sina",
+    "Nani",
+    "Kida"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle la mère de Vaiana ?",
+   "a": "Sina",
+   "w": [
+    "Tala",
+    "Nani",
+    "Kida"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle la grande sœur de Lilo ?",
+   "a": "Nani",
+   "w": [
+    "Kida",
+    "Sina",
+    "Tala"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel est le vrai nom de Flynn Rider ?",
+   "a": "Eugene Fitzherbert",
+   "w": [
+    "Naveen",
+    "Kristoff Bjorgman",
+    "Milo Thatch"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le héros d'Atlantide, l'empire perdu ?",
+   "a": "Milo Thatch",
+   "w": [
+    "Jim Hawkins",
+    "Kenai",
+    "Taram"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "vf",
+   "q": "Dans La Belle au bois dormant, la fée Pâquerette est habillée en bleu.",
+   "a": true
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "vf",
+   "q": "L'épée de Raya peut se déplier comme un fouet.",
+   "a": true
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "vf",
+   "q": "Dans Encanto, le don d'Isabela est de changer d'apparence.",
+   "a": false
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "emoji",
+   "q": "🐻🌌🦌",
+   "a": "Frère des ours",
+   "w": [
+    "Rebelle",
+    "Bambi",
+    "Le Livre de la jungle"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "emoji",
+   "q": "🏴‍☠️🪐🤖",
+   "a": "La Planète au trésor",
+   "w": [
+    "WALL-E",
+    "Peter Pan",
+    "Atlantide, l'empire perdu"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "perso",
+   "q": "Je suis un jeune chasseur transformé en ours.",
+   "a": "Kenai",
+   "w": [
+    "Koda",
+    "Kristoff",
+    "Taram"
+   ]
+  },
+  {
+   "c": "heros",
+   "l": 4,
+   "t": "perso",
+   "q": "Je vis à Rosas et je fais un vœu à une étoile.",
+   "a": "Asha",
+   "w": [
+    "Mirabel",
+    "Kida",
+    "Raya"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "vf",
+   "q": "Ursula est une sorcière des mers.",
+   "a": true
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "vf",
+   "q": "Jafar est le meilleur ami d'Aladdin.",
+   "a": false
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "emoji",
+   "q": "🐙🧜‍♀️🎤",
+   "a": "La Petite Sirène",
+   "w": [
+    "Vaiana",
+    "Le Monde de Nemo",
+    "Pocahontas"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "emoji",
+   "q": "🐶🐾🧥",
+   "a": "Les 101 Dalmatiens",
+   "w": [
+    "La Belle et le Clochard",
+    "Rox et Rouky",
+    "Volt, star malgré lui"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis un lion jaloux de mon frère Mufasa.",
+   "a": "Scar",
+   "w": [
+    "Simba",
+    "Nala",
+    "Shere Khan"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "perso",
+   "q": "J'ai deux cornes noires et je jette un sort à une princesse.",
+   "a": "Maléfique",
+   "w": [
+    "Ursula",
+    "Cruella",
+    "La Reine"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis le capitaine des pirates du Pays imaginaire.",
+   "a": "Le Capitaine Crochet",
+   "w": [
+    "Gaston",
+    "Jafar",
+    "Scar"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "qcm",
+   "q": "Avec quel fruit empoisonné la Reine piège-t-elle Blanche-Neige ?",
+   "a": "Une pomme",
+   "w": [
+    "Une poire",
+    "Une pêche",
+    "Une cerise"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel animal fait peur au Capitaine Crochet ?",
+   "a": "Un crocodile",
+   "w": [
+    "Un requin",
+    "Un serpent",
+    "Un lion"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "qcm",
+   "q": "Qui crie « Qu'on lui coupe la tête ! » ?",
+   "a": "La Reine de cœur",
+   "w": [
+    "Ursula",
+    "Cruella",
+    "Maléfique"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 1,
+   "t": "qcm",
+   "q": "Qui est le méchant de La Belle et la Bête ?",
+   "a": "Gaston",
+   "w": [
+    "Scar",
+    "Jafar",
+    "Hans"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le perroquet de Jafar ?",
+   "a": "Iago",
+   "w": [
+    "Zazu",
+    "Abu",
+    "Eurêka"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appellent les acolytes d'Hadès ?",
+   "a": "Peine et Panique",
+   "w": [
+    "Flotsam et Jetsam",
+    "Timon et Pumbaa",
+    "Horace et Jasper"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appellent les hommes de main de Cruella ?",
+   "a": "Jasper et Horace",
+   "w": [
+    "Peine et Panique",
+    "Kronk et Yzma",
+    "Iago et Abu"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le corbeau de Maléfique ?",
+   "a": "Diablo",
+   "w": [
+    "Iago",
+    "Lucifer",
+    "Zazu"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "vf",
+   "q": "Shere Khan est un tigre.",
+   "a": true
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "vf",
+   "q": "Dans Le Roi Lion, les hyènes sont les alliées de Scar.",
+   "a": true
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "vf",
+   "q": "Mère Gothel est la vraie mère de Raiponce.",
+   "a": false
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "emoji",
+   "q": "🌹🍺💪",
+   "a": "La Belle et la Bête",
+   "w": [
+    "Robin des Bois",
+    "Hercule",
+    "Rebelle"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis la belle-mère qui empêche Cendrillon d'aller au bal.",
+   "a": "Lady Trémaine",
+   "w": [
+    "Mère Gothel",
+    "La Reine",
+    "Cruella"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis un serpent qui hypnotise avec ses yeux.",
+   "a": "Kaa",
+   "w": [
+    "Triste Sire",
+    "Shere Khan",
+    "Iago"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis la conseillère qui veut empoisonner l'empereur Kuzco.",
+   "a": "Yzma",
+   "w": [
+    "Ursula",
+    "Mère Gothel",
+    "Madame Mim"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le chef des Huns dans Mulan ?",
+   "a": "Shan Yu",
+   "w": [
+    "Shere Khan",
+    "Chi Fu",
+    "Ratcliffe"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "qcm",
+   "q": "Qui a élevé Quasimodo dans Notre-Dame ?",
+   "a": "Frollo",
+   "w": [
+    "Phœbus",
+    "Clopin",
+    "Esmeralda"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "qcm",
+   "q": "Que veut vraiment Hans dans La Reine des neiges ?",
+   "a": "Prendre le trône d'Arendelle",
+   "w": [
+    "Épouser Elsa par amour",
+    "Devenir l'ami des trolls",
+    "Retrouver Olaf"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle l'assistant musclé d'Yzma ?",
+   "a": "Kronk",
+   "w": [
+    "Gaston",
+    "Clayton",
+    "Horace"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans Hercule, Hadès a des cheveux en flammes.",
+   "a": true
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "vf",
+   "q": "Ursula prend l'apparence d'une jeune femme appelée Vanessa.",
+   "a": true
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans Zootopie, Bellwether est un mouton.",
+   "a": true
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "emoji",
+   "q": "🦙👑🧪",
+   "a": "Kuzco, l'empereur mégalo",
+   "w": [
+    "Encanto",
+    "Coco",
+    "Vaiana"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "emoji",
+   "q": "🔔⛪🎭",
+   "a": "Le Bossu de Notre-Dame",
+   "w": [
+    "La Belle et la Bête",
+    "Cendrillon",
+    "Raiponce"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "perso",
+   "q": "Je suis un sorcier vaudou de La Nouvelle-Orléans.",
+   "a": "Le Dr Facilier",
+   "w": [
+    "Jafar",
+    "Hadès",
+    "Frollo"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "perso",
+   "q": "Je suis un lion peureux qui suce son pouce et se fait voler par Robin des Bois.",
+   "a": "Le Prince Jean",
+   "w": [
+    "Scar",
+    "Triste Sire",
+    "Petit Jean"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 3,
+   "t": "perso",
+   "q": "Je suis un prince venu des Îles du Sud.",
+   "a": "Hans",
+   "w": [
+    "Naveen",
+    "Éric",
+    "Kristoff"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "vf",
+   "q": "Ratigan prétend être une grosse souris alors qu'il est un rat.",
+   "a": true
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans Taram, que cherche le Seigneur des Ténèbres ?",
+   "a": "Le Chaudron noir",
+   "w": [
+    "La lampe magique",
+    "Le cœur de Te Fiti",
+    "Le cristal d'Atlantide"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "qcm",
+   "q": "Qui se révèle être le méchant de La Planète au trésor ?",
+   "a": "John Silver",
+   "w": [
+    "Ratigan",
+    "Rourke",
+    "Clayton"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "qcm",
+   "q": "Qui se cache sous le masque du méchant des Nouveaux Héros ?",
+   "a": "Le professeur Callaghan",
+   "w": [
+    "Hans",
+    "Bellwether",
+    "Le Roi Magnifico"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "qcm",
+   "q": "Qui est le méchant de Wish ?",
+   "a": "Le Roi Magnifico",
+   "w": [
+    "Hans",
+    "Le Dr Facilier",
+    "Callaghan"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel est le vrai nom du Roi Candy dans Les Mondes de Ralph ?",
+   "a": "Turbo",
+   "w": [
+    "Félix",
+    "Sergent Calhoun",
+    "Vanellope"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "vf",
+   "q": "Dans Les Aventures de Bernard et Bianca, Madame Médusa recherche un diamant.",
+   "a": true
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "vf",
+   "q": "Dans Pocahontas, Ratcliffe est venu chercher de l'or.",
+   "a": true
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "emoji",
+   "q": "🍬🏎️👑",
+   "a": "Les Mondes de Ralph",
+   "w": [
+    "Cars",
+    "Zootopie",
+    "Wish"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "perso",
+   "q": "Je suis un mercenaire qui veut vendre le cristal d'Atlantide.",
+   "a": "Rourke",
+   "w": [
+    "Clayton",
+    "Ratcliffe",
+    "John Silver"
+   ]
+  },
+  {
+   "c": "mechants",
+   "l": 4,
+   "t": "perso",
+   "q": "Je suis une sorcière qui se change en dragon lors d'un duel de magie contre Merlin.",
+   "a": "Madame Mim",
+   "w": [
+    "Maléfique",
+    "Ursula",
+    "Yzma"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "vf",
+   "q": "Buzz l'Éclair est un ranger de l'espace.",
+   "a": true
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "vf",
+   "q": "Dans Cars, Flash McQueen est un avion.",
+   "a": false
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "emoji",
+   "q": "🐠🔍🌊",
+   "a": "Le Monde de Nemo",
+   "w": [
+    "La Petite Sirène",
+    "Vaiana",
+    "Luca"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "emoji",
+   "q": "🎈🏠👴",
+   "a": "Là-haut",
+   "w": [
+    "Toy Story",
+    "Coco",
+    "WALL-E"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "emoji",
+   "q": "🐀👨‍🍳🍲",
+   "a": "Ratatouille",
+   "w": [
+    "Coco",
+    "Luca",
+    "Cars"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "emoji",
+   "q": "🤖🌱🚀",
+   "a": "WALL-E",
+   "w": [
+    "Les Nouveaux Héros",
+    "Toy Story",
+    "Soul"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis un poisson bleu qui oublie tout très vite.",
+   "a": "Dory",
+   "w": [
+    "Nemo",
+    "Marin",
+    "Bruce"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis un grand monstre bleu et poilu.",
+   "a": "Sulli",
+   "w": [
+    "Bob",
+    "Bouh",
+    "Léon"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis une voiture de course rouge qui rêve de gagner la Piston Cup.",
+   "a": "Flash McQueen",
+   "w": [
+    "Martin",
+    "Doc Hudson",
+    "Sally"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quelle phrase célèbre lance Buzz l'Éclair ?",
+   "a": "Vers l'infini et au-delà !",
+   "w": [
+    "Hakuna Matata !",
+    "Libérée, délivrée !",
+    "Ka-tchow !"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quelle émotion est jaune et toujours de bonne humeur dans Vice-Versa ?",
+   "a": "Joie",
+   "w": [
+    "Tristesse",
+    "Peur",
+    "Dégoût"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle la petite fille de Monstres & Cie ?",
+   "a": "Bouh",
+   "w": [
+    "Riley",
+    "Mei",
+    "Agnès"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le chien de Là-haut qui parle grâce à son collier ?",
+   "a": "Doug",
+   "w": [
+    "Dante",
+    "Max",
+    "Toby"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "qcm",
+   "q": "De quelle couleur est Tristesse dans Vice-Versa ?",
+   "a": "Bleue",
+   "w": [
+    "Verte",
+    "Rouge",
+    "Violette"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle la dépanneuse amie de Flash McQueen ?",
+   "a": "Martin",
+   "w": [
+    "Doc",
+    "Luigi",
+    "Ramone"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle la tortue qui aide Marin et Dory ?",
+   "a": "Crush",
+   "w": [
+    "Bruce",
+    "Gill",
+    "Squirt"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "vf",
+   "q": "Dans Coco, Miguel rêve de devenir musicien.",
+   "a": true
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "vf",
+   "q": "Dans Les Indestructibles, Edna Mode refuse les capes.",
+   "a": true
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "vf",
+   "q": "Dans Toy Story, Woody appartient à Sid.",
+   "a": false
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "emoji",
+   "q": "🦸‍♀️🦸‍♂️👶🔥",
+   "a": "Les Indestructibles",
+   "w": [
+    "Les Nouveaux Héros",
+    "Toy Story",
+    "Monstres & Cie"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "emoji",
+   "q": "🧠😀😢😡",
+   "a": "Vice-Versa",
+   "w": [
+    "Soul",
+    "Coco",
+    "Alerte rouge"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis un rat qui rêve de devenir grand chef à Paris.",
+   "a": "Rémy",
+   "w": [
+    "Émile",
+    "Linguini",
+    "Gusteau"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le grand chef dont Rémy admire les recettes ?",
+   "a": "Gusteau",
+   "w": [
+    "Skinner",
+    "Ego",
+    "Linguini"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le critique gastronomique de Ratatouille ?",
+   "a": "Anton Ego",
+   "w": [
+    "Skinner",
+    "Gusteau",
+    "Émile"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle l'arrière-arrière-grand-père de Miguel ?",
+   "a": "Héctor",
+   "w": [
+    "Ernesto de la Cruz",
+    "Dante",
+    "Rivera"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle la femme de Carl dans Là-haut ?",
+   "a": "Ellie",
+   "w": [
+    "Edna",
+    "Emma",
+    "Elastigirl"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quel est le nom de super-héros de Bob Parr ?",
+   "a": "M. Indestructible",
+   "w": [
+    "Frozone",
+    "Syndrome",
+    "Flèche"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans Vice-Versa, l'ami imaginaire de Riley s'appelle Bing Bong.",
+   "a": true
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans Coco, Ernesto de la Cruz est le gentil de l'histoire.",
+   "a": false
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "vf",
+   "q": "Le Monde de Dory est sorti avant Le Monde de Nemo.",
+   "a": false
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "Toy Story",
+     "y": 1995
+    },
+    {
+     "n": "Le Monde de Nemo",
+     "y": 2003
+    },
+    {
+     "n": "Ratatouille",
+     "y": 2007
+    },
+    {
+     "n": "Coco",
+     "y": 2017
+    }
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "emoji",
+   "q": "💀🎸🌼",
+   "a": "Coco",
+   "w": [
+    "Encanto",
+    "Soul",
+    "Vaiana"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 3,
+   "t": "perso",
+   "q": "Je suis un ancien champion de course devenu médecin et juge à Radiator Springs.",
+   "a": "Doc Hudson",
+   "w": [
+    "Martin",
+    "Luigi",
+    "Ramone"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le méchant des Indestructibles ?",
+   "a": "Syndrome",
+   "w": [
+    "Le Démolisseur",
+    "Bomb Voyage",
+    "Frozone"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans Soul, où les âmes reçoivent-elles leur personnalité avant de naître ?",
+   "a": "Le Grand Avant",
+   "w": [
+    "Le Pays des Morts",
+    "Monstropolis",
+    "Le QG des émotions"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel animal est Arlo dans Le Voyage d'Arlo ?",
+   "a": "Un dinosaure",
+   "w": [
+    "Un dragon",
+    "Un chien",
+    "Un ours"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "qcm",
+   "q": "De quel élément est l'héroïne d'Élémentaire ?",
+   "a": "Le feu",
+   "w": [
+    "L'eau",
+    "L'air",
+    "La terre"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel insecte est Tilt dans 1001 pattes ?",
+   "a": "Une fourmi",
+   "w": [
+    "Une sauterelle",
+    "Une coccinelle",
+    "Une abeille"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "vf",
+   "q": "Les deux frères d'En avant sont des elfes.",
+   "a": true
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "vf",
+   "q": "Dans Luca, Luca et Alberto sont des monstres marins.",
+   "a": true
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "1001 pattes",
+     "y": 1998
+    },
+    {
+     "n": "Monstres & Cie",
+     "y": 2001
+    },
+    {
+     "n": "Les Indestructibles",
+     "y": 2004
+    },
+    {
+     "n": "Cars",
+     "y": 2006
+    }
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "Là-haut",
+     "y": 2009
+    },
+    {
+     "n": "Rebelle",
+     "y": 2012
+    },
+    {
+     "n": "Vice-Versa",
+     "y": 2015
+    },
+    {
+     "n": "Soul",
+     "y": 2020
+    }
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "emoji",
+   "q": "🦖🌽👦",
+   "a": "Le Voyage d'Arlo",
+   "w": [
+    "Toy Story",
+    "Luca",
+    "Là-haut"
+   ]
+  },
+  {
+   "c": "pixar",
+   "l": 4,
+   "t": "perso",
+   "q": "Je suis une âme qui ne veut pas aller sur Terre et on m'appelle par un numéro.",
+   "a": "22",
+   "w": [
+    "Joe",
+    "Bing Bong",
+    "Jerry"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "vf",
+   "q": "Bambi est un faon.",
+   "a": true
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "vf",
+   "q": "Dans Le Livre de la jungle, Mowgli est élevé par des loups.",
+   "a": true
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "vf",
+   "q": "Les 101 Dalmatiens sont des chats.",
+   "a": false
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "emoji",
+   "q": "🐘👂🎪",
+   "a": "Dumbo",
+   "w": [
+    "Bambi",
+    "Le Livre de la jungle",
+    "Les Aristochats"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "emoji",
+   "q": "🤥🪵🦗",
+   "a": "Pinocchio",
+   "w": [
+    "Peter Pan",
+    "Robin des Bois",
+    "Merlin l'enchanteur"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "emoji",
+   "q": "🐇⏰🫖",
+   "a": "Alice au pays des merveilles",
+   "w": [
+    "Peter Pan",
+    "Bambi",
+    "Cendrillon"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "emoji",
+   "q": "🧚‍♀️🏴‍☠️🐊",
+   "a": "Peter Pan",
+   "w": [
+    "Pinocchio",
+    "Robin des Bois",
+    "Hercule"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis une panthère noire qui protège Mowgli.",
+   "a": "Bagheera",
+   "w": [
+    "Baloo",
+    "Shere Khan",
+    "Kaa"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis une marionnette en bois qui rêve de devenir un vrai petit garçon.",
+   "a": "Pinocchio",
+   "w": [
+    "Peter Pan",
+    "Mowgli",
+    "Bambi"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "qcm",
+   "q": "Grâce à quoi Dumbo arrive-t-il à voler ?",
+   "a": "Ses grandes oreilles",
+   "w": [
+    "Des ailes",
+    "Un ballon",
+    "Un tapis"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel animal est Lady dans La Belle et le Clochard ?",
+   "a": "Une chienne",
+   "w": [
+    "Une chatte",
+    "Une renarde",
+    "Une lapine"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le petit garçon élevé dans la jungle ?",
+   "a": "Mowgli",
+   "w": [
+    "Tarzan",
+    "Arthur",
+    "Pinocchio"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle la souris amie de Dumbo ?",
+   "a": "Timothée",
+   "w": [
+    "Bernard",
+    "Gus",
+    "Jiminy"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel chat du Pays des merveilles sourit et disparaît ?",
+   "a": "Le Chat du Cheshire",
+   "w": [
+    "Lucifer",
+    "Figaro",
+    "Berlioz"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appellent les parents des 101 Dalmatiens ?",
+   "a": "Pongo et Perdita",
+   "w": [
+    "Lady et Clochard",
+    "Rox et Rouky",
+    "Duchesse et O'Malley"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le chat de gouttière des Aristochats ?",
+   "a": "Thomas O'Malley",
+   "w": [
+    "Berlioz",
+    "Toulouse",
+    "Figaro"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "vf",
+   "q": "Dans Robin des Bois, Petit Jean est un ours.",
+   "a": true
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "vf",
+   "q": "Wendy, Jean et Michel s'envolent au Pays imaginaire avec Peter Pan.",
+   "a": true
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "vf",
+   "q": "Dans Bambi, Panpan est un écureuil.",
+   "a": false
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "emoji",
+   "q": "🦊🏹👑",
+   "a": "Robin des Bois",
+   "w": [
+    "Rox et Rouky",
+    "Zootopie",
+    "Rebelle"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "emoji",
+   "q": "🐱🎹🗼",
+   "a": "Les Aristochats",
+   "w": [
+    "Ratatouille",
+    "Oliver & Compagnie",
+    "La Belle et le Clochard"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis un vieux magicien à longue barbe qui enseigne à Moustique.",
+   "a": "Merlin",
+   "w": [
+    "Le Génie",
+    "Archimède",
+    "Jafar"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appellent les trois chatons des Aristochats ?",
+   "a": "Marie, Berlioz et Toulouse",
+   "w": [
+    "Riri, Fifi et Loulou",
+    "Pongo, Lucky et Patch",
+    "Flora, Pâquerette et Pimprenelle"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appellent les trois bonnes fées de La Belle au bois dormant ?",
+   "a": "Flora, Pâquerette et Pimprenelle",
+   "w": [
+    "Marie, Berlioz et Toulouse",
+    "Riri, Fifi et Loulou",
+    "Anastasie, Javotte et Lucifer"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appellent les demi-sœurs de Cendrillon ?",
+   "a": "Anastasie et Javotte",
+   "w": [
+    "Flora et Pâquerette",
+    "Duchesse et Marie",
+    "Peine et Panique"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quel est le métier de Geppetto ?",
+   "a": "Sculpteur sur bois",
+   "w": [
+    "Boulanger",
+    "Pêcheur",
+    "Cordonnier"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "vf",
+   "q": "Rox et Rouky raconte l'amitié d'un renard et d'un chien de chasse.",
+   "a": true
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "vf",
+   "q": "Les héros des Aventures de Bernard et Bianca sont deux souris.",
+   "a": true
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans Peter Pan, la Fée Clochette parle sans arrêt.",
+   "a": false
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "Blanche-Neige et les Sept Nains",
+     "y": 1937
+    },
+    {
+     "n": "Cendrillon",
+     "y": 1950
+    },
+    {
+     "n": "Le Livre de la jungle",
+     "y": 1967
+    },
+    {
+     "n": "Robin des Bois",
+     "y": 1973
+    }
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "emoji",
+   "q": "🐭🔍🎩",
+   "a": "Basil, détective privé",
+   "w": [
+    "Les Aventures de Bernard et Bianca",
+    "Ratatouille",
+    "Cendrillon"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "perso",
+   "q": "Je suis un chien errant qui tombe amoureux d'une chienne de bonne famille.",
+   "a": "Clochard",
+   "w": [
+    "Pongo",
+    "Rouky",
+    "Dodger"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 3,
+   "t": "perso",
+   "q": "Je suis un ours qui chante qu'il en faut peu pour être heureux.",
+   "a": "Baloo",
+   "w": [
+    "Petit Jean",
+    "Winnie",
+    "Kenai"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel film de 1942 raconte la vie d'un faon ?",
+   "a": "Bambi",
+   "w": [
+    "Dumbo",
+    "Rox et Rouky",
+    "Robin des Bois"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans Fantasia, qui joue l'apprenti sorcier ?",
+   "a": "Mickey",
+   "w": [
+    "Donald",
+    "Dingo",
+    "Pluto"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel animal est Oliver dans Oliver & Compagnie ?",
+   "a": "Un chaton",
+   "w": [
+    "Un chiot",
+    "Une souris",
+    "Un renard"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans quelle ville se déroule Oliver & Compagnie ?",
+   "a": "New York",
+   "w": [
+    "Londres",
+    "Paris",
+    "Chicago"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "vf",
+   "q": "Merlin l'enchanteur raconte la jeunesse du futur roi Arthur.",
+   "a": true
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "vf",
+   "q": "Dans Le Livre de la jungle, Kaa est un tigre.",
+   "a": false
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "Pinocchio",
+     "y": 1940
+    },
+    {
+     "n": "Peter Pan",
+     "y": 1953
+    },
+    {
+     "n": "Les 101 Dalmatiens",
+     "y": 1961
+    },
+    {
+     "n": "Les Aristochats",
+     "y": 1970
+    }
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "Bambi",
+     "y": 1942
+    },
+    {
+     "n": "Alice au pays des merveilles",
+     "y": 1951
+    },
+    {
+     "n": "La Belle au bois dormant",
+     "y": 1959
+    },
+    {
+     "n": "Merlin l'enchanteur",
+     "y": 1963
+    }
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "Rox et Rouky",
+     "y": 1981
+    },
+    {
+     "n": "Taram et le Chaudron magique",
+     "y": 1985
+    },
+    {
+     "n": "Basil, détective privé",
+     "y": 1986
+    },
+    {
+     "n": "Oliver & Compagnie",
+     "y": 1988
+    }
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "emoji",
+   "q": "🐷🔮🗡️",
+   "a": "Taram et le Chaudron magique",
+   "w": [
+    "Merlin l'enchanteur",
+    "Robin des Bois",
+    "Hercule"
+   ]
+  },
+  {
+   "c": "classiques",
+   "l": 4,
+   "t": "perso",
+   "q": "Je suis un chien de chasse, ami d'enfance d'un renard.",
+   "a": "Rouky",
+   "w": [
+    "Rox",
+    "Pongo",
+    "Clochard"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "vf",
+   "q": "Pumbaa est un phacochère.",
+   "a": true
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "vf",
+   "q": "Olaf rêve de découvrir l'été.",
+   "a": true
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "vf",
+   "q": "Abu est un perroquet.",
+   "a": false
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "emoji",
+   "q": "👽🌺🏄",
+   "a": "Lilo & Stitch",
+   "w": [
+    "Vaiana",
+    "Luca",
+    "Atlantide, l'empire perdu"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "emoji",
+   "q": "🐉🏮⚔️",
+   "a": "Mulan",
+   "w": [
+    "Raya et le dernier dragon",
+    "Aladdin",
+    "Hercule"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis un bonhomme de neige qui aime les gros câlins.",
+   "a": "Olaf",
+   "w": [
+    "Sven",
+    "Bourriquet",
+    "Guimauve"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis un petit extraterrestre bleu, l'expérience 626.",
+   "a": "Stitch",
+   "w": [
+    "Bob Razowski",
+    "Sulli",
+    "WALL-E"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis un phacochère qui vit sans souci avec un suricate.",
+   "a": "Pumbaa",
+   "w": [
+    "Timon",
+    "Baloo",
+    "Rafiki"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel animal est Polochon, l'ami d'Ariel ?",
+   "a": "Un poisson",
+   "w": [
+    "Un crabe",
+    "Une mouette",
+    "Un dauphin"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel animal est Sven ?",
+   "a": "Un renne",
+   "w": [
+    "Un cheval",
+    "Un élan",
+    "Un chien"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appelle le robot infirmier gonflable des Nouveaux Héros ?",
+   "a": "Baymax",
+   "w": [
+    "WALL-E",
+    "EVE",
+    "B.E.N."
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel animal est Rafiki ?",
+   "a": "Un mandrill",
+   "w": [
+    "Un gorille",
+    "Un chimpanzé",
+    "Un lémurien"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le cheval de la garde royale dans Raiponce ?",
+   "a": "Maximus",
+   "w": [
+    "Khan",
+    "Pégase",
+    "Achille"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle la mouette amie d'Ariel ?",
+   "a": "Eurêka",
+   "w": [
+    "Zazu",
+    "Iago",
+    "Polochon"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le cochon de Vaiana ?",
+   "a": "Pua",
+   "w": [
+    "Hei Hei",
+    "Pumbaa",
+    "Porcinet"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "vf",
+   "q": "Dans Aladdin, le tapis volant ne parle pas.",
+   "a": true
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "vf",
+   "q": "Mushu est un immense dragon impressionnant.",
+   "a": false
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "vf",
+   "q": "Le Génie d'Aladdin vit dans une lampe.",
+   "a": true
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "emoji",
+   "q": "🦗🎩☂️",
+   "a": "Pinocchio",
+   "w": [
+    "Mulan",
+    "Merlin l'enchanteur",
+    "Peter Pan"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis un perroquet rouge qui se plaint tout le temps.",
+   "a": "Iago",
+   "w": [
+    "Zazu",
+    "Eurêka",
+    "Hei Hei"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis un petit dragon rouge qui veut redevenir gardien de la famille Fa.",
+   "a": "Mushu",
+   "w": [
+    "Sisu",
+    "Cri-Kee",
+    "Elliott"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis un crabe musicien au service du roi Triton.",
+   "a": "Sébastien",
+   "w": [
+    "Polochon",
+    "Eurêka",
+    "Tamatoa"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle le colibri de Pocahontas ?",
+   "a": "Flit",
+   "w": [
+    "Meeko",
+    "Percy",
+    "Iago"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle l'alligator trompettiste de La Princesse et la Grenouille ?",
+   "a": "Louis",
+   "w": [
+    "Ray",
+    "Naveen",
+    "Sébastien"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle la luciole amoureuse d'une étoile dans La Princesse et la Grenouille ?",
+   "a": "Ray",
+   "w": [
+    "Louis",
+    "Flit",
+    "Cri-Kee"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quel animal est Hei Hei ?",
+   "a": "Un coq",
+   "w": [
+    "Un canard",
+    "Un perroquet",
+    "Un dindon"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans La Belle et la Bête, Lumière est un chandelier.",
+   "a": true
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans La Belle et la Bête, Big Ben est une théière.",
+   "a": false
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans La Reine des neiges 2, Bruni est une salamandre de feu.",
+   "a": true
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "emoji",
+   "q": "🕯️⏰🫖",
+   "a": "La Belle et la Bête",
+   "w": [
+    "Cendrillon",
+    "Alice au pays des merveilles",
+    "Raiponce"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "perso",
+   "q": "Je suis la théière du château de la Bête et la maman de Zip.",
+   "a": "Mme Samovar",
+   "w": [
+    "Lumière",
+    "Big Ben",
+    "Plumette"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "perso",
+   "q": "Je suis un chien errant qui accompagne Miguel au Pays des Morts.",
+   "a": "Dante",
+   "w": [
+    "Doug",
+    "Max",
+    "Toby"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 3,
+   "t": "perso",
+   "q": "Je suis un crabe géant qui adore tout ce qui brille.",
+   "a": "Tamatoa",
+   "w": [
+    "Sébastien",
+    "Maui",
+    "Hei Hei"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle l'horloge majordome du château de la Bête ?",
+   "a": "Big Ben",
+   "w": [
+    "Lumière",
+    "Zip",
+    "Plumette"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le plumeau du château de la Bête ?",
+   "a": "Plumette",
+   "w": [
+    "Mme Samovar",
+    "Zip",
+    "Lumière"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le petit ourson de Frère des ours ?",
+   "a": "Koda",
+   "w": [
+    "Kenai",
+    "Baloo",
+    "Petit Jean"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle la chienne nounou des enfants Darling dans Peter Pan ?",
+   "a": "Nana",
+   "w": [
+    "Lady",
+    "Perdita",
+    "Duchesse"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "vf",
+   "q": "Dans Lilo & Stitch, Stitch a été créé par le savant Jumba.",
+   "a": true
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "vf",
+   "q": "Dans Atlantide, l'équipe part à bord d'un sous-marin appelé l'Ulysse.",
+   "a": true
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "vf",
+   "q": "Gurgi est un ours dans Taram et le Chaudron magique.",
+   "a": false
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "emoji",
+   "q": "🐶⚡⭐",
+   "a": "Volt, star malgré lui",
+   "w": [
+    "Toy Story",
+    "Les Mondes de Ralph",
+    "Les Nouveaux Héros"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "perso",
+   "q": "Je suis un hamster qui roule dans sa boule et adore Volt.",
+   "a": "Rhino",
+   "w": [
+    "Gus",
+    "Panpan",
+    "Timothée"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "perso",
+   "q": "Je suis une petite fée jalouse de Wendy.",
+   "a": "La Fée Clochette",
+   "w": [
+    "Flora",
+    "Pâquerette",
+    "La marraine de Cendrillon"
+   ]
+  },
+  {
+   "c": "acolytes",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel animal est Archimède dans Merlin l'enchanteur ?",
+   "a": "Un hibou",
+   "w": [
+    "Un corbeau",
+    "Un perroquet",
+    "Un aigle"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "vf",
+   "q": "« Libérée, délivrée » est chantée par Elsa.",
+   "a": true
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "vf",
+   "q": "« Hakuna Matata » vient du film Aladdin.",
+   "a": false
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "vf",
+   "q": "Dans La Petite Sirène, Sébastien chante « Sous l'océan ».",
+   "a": true
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "vf",
+   "q": "« Il en faut peu pour être heureux » est chantée par Baloo.",
+   "a": true
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "qcm",
+   "q": "Qui chante « Ce rêve bleu » avec Jasmine ?",
+   "a": "Aladdin",
+   "w": [
+    "Le Génie",
+    "Jafar",
+    "Abu"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "qcm",
+   "q": "De quel film vient « Prince Ali » ?",
+   "a": "Aladdin",
+   "w": [
+    "Mulan",
+    "Hercule",
+    "Le Roi Lion"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "qcm",
+   "q": "De quel film vient « L'histoire de la vie » ?",
+   "a": "Le Roi Lion",
+   "w": [
+    "Tarzan",
+    "Bambi",
+    "Frère des ours"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "qcm",
+   "q": "De quel film vient « Un jour mon prince viendra » ?",
+   "a": "Blanche-Neige et les Sept Nains",
+   "w": [
+    "Cendrillon",
+    "La Belle au bois dormant",
+    "La Petite Sirène"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "qcm",
+   "q": "Quel personnage chante « En été » ?",
+   "a": "Olaf",
+   "w": [
+    "Elsa",
+    "Anna",
+    "Kristoff"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "qcm",
+   "q": "De quel film vient « Je suis ton ami » ?",
+   "a": "Toy Story",
+   "w": [
+    "Le Monde de Nemo",
+    "Monstres & Cie",
+    "Cars"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 1,
+   "t": "qcm",
+   "q": "De quel film vient « C'est la fête » ?",
+   "a": "La Belle et la Bête",
+   "w": [
+    "Cendrillon",
+    "Raiponce",
+    "Aladdin"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "qcm",
+   "q": "De quel film vient « Où est la vraie vie ? » ?",
+   "a": "Raiponce",
+   "w": [
+    "Encanto",
+    "Vaiana",
+    "La Reine des neiges"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "qcm",
+   "q": "De quel film vient « Pour les hommes » ?",
+   "a": "Vaiana",
+   "w": [
+    "Hercule",
+    "Le Roi Lion",
+    "Mulan"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "qcm",
+   "q": "De quel film vient « Brillant » ?",
+   "a": "Vaiana",
+   "w": [
+    "Aladdin",
+    "La Petite Sirène",
+    "Hercule"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel personnage chante « Pauvres âmes en perdition » ?",
+   "a": "Ursula",
+   "w": [
+    "Maléfique",
+    "Cruella",
+    "Yzma"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "qcm",
+   "q": "Qui chante « Soyez prêtes » ?",
+   "a": "Scar",
+   "w": [
+    "Jafar",
+    "Hadès",
+    "Gaston"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel personnage chante « Comme un homme » pour entraîner ses soldats ?",
+   "a": "Shang",
+   "w": [
+    "Mushu",
+    "Mulan",
+    "Chi Fu"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "vf",
+   "q": "« Ne parlons pas de Bruno » est chantée par la famille Madrigal.",
+   "a": true
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "vf",
+   "q": "« Le bleu lumière » est chantée par Maui.",
+   "a": false
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "vf",
+   "q": "Dans Le Livre de la jungle, le roi Louie est un orang-outan.",
+   "a": true
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis un orang-outan qui chante « Être un homme comme vous ».",
+   "a": "Le roi Louie",
+   "w": [
+    "Baloo",
+    "Rafiki",
+    "Kaa"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 2,
+   "t": "qcm",
+   "q": "Qui chante « Je voudrais déjà être roi » ?",
+   "a": "Simba",
+   "w": [
+    "Mufasa",
+    "Scar",
+    "Rafiki"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "qcm",
+   "q": "De quel film vient « L'amour brille sous les étoiles » ?",
+   "a": "Le Roi Lion",
+   "w": [
+    "Aladdin",
+    "Pocahontas",
+    "Tarzan"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "qcm",
+   "q": "De quel film vient « De zéro en héros » ?",
+   "a": "Hercule",
+   "w": [
+    "Mulan",
+    "Les Nouveaux Héros",
+    "Les Indestructibles"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "qcm",
+   "q": "De quel film vient « Réflexion » ?",
+   "a": "Mulan",
+   "w": [
+    "Pocahontas",
+    "Vaiana",
+    "Encanto"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "qcm",
+   "q": "De quel film vient la chanson « Gaston » ?",
+   "a": "La Belle et la Bête",
+   "w": [
+    "Cendrillon",
+    "Raiponce",
+    "Robin des Bois"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quelle sœur Madrigal chante « Sous la surface » ?",
+   "a": "Luisa",
+   "w": [
+    "Isabela",
+    "Mirabel",
+    "Dolores"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "qcm",
+   "q": "Qui chante « Histoire éternelle » dans La Belle et la Bête ?",
+   "a": "Mme Samovar",
+   "w": [
+    "Belle",
+    "Lumière",
+    "La Bête"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "qcm",
+   "q": "De quel film vient « Deux mondes » ?",
+   "a": "Tarzan",
+   "w": [
+    "Pocahontas",
+    "Frère des ours",
+    "Le Roi Lion"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "vf",
+   "q": "« Bibbidi-Bobbidi-Boo » est chantée par la marraine de Cendrillon.",
+   "a": true
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans Le Roi Lion, Rafiki chante « Hakuna Matata ».",
+   "a": false
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans Aladdin, le Génie chante « Prince Ali ».",
+   "a": true
+  },
+  {
+   "c": "musique",
+   "l": 3,
+   "t": "perso",
+   "q": "Je chante « Brillant » en montrant ma carapace couverte de trésors.",
+   "a": "Tamatoa",
+   "w": [
+    "Maui",
+    "Sébastien",
+    "Ursula"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel compositeur a écrit la musique de La Petite Sirène, La Belle et la Bête et Aladdin ?",
+   "a": "Alan Menken",
+   "w": [
+    "Hans Zimmer",
+    "Elton John",
+    "Randy Newman"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "qcm",
+   "q": "Qui a écrit les chansons du Roi Lion avec Tim Rice ?",
+   "a": "Elton John",
+   "w": [
+    "Phil Collins",
+    "Alan Menken",
+    "Lin-Manuel Miranda"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "qcm",
+   "q": "Qui a écrit « Je suis ton ami » de Toy Story ?",
+   "a": "Randy Newman",
+   "w": [
+    "Alan Menken",
+    "Elton John",
+    "Michael Giacchino"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel compositeur a écrit la musique de Là-haut et de Ratatouille ?",
+   "a": "Michael Giacchino",
+   "w": [
+    "Hans Zimmer",
+    "Randy Newman",
+    "Alan Menken"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "qcm",
+   "q": "Qui a écrit « Libérée, délivrée » ?",
+   "a": "Kristen Anderson-Lopez et Robert Lopez",
+   "w": [
+    "Lin-Manuel Miranda",
+    "Alan Menken",
+    "Elton John"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "qcm",
+   "q": "Qui a écrit les chansons d'Encanto ?",
+   "a": "Lin-Manuel Miranda",
+   "w": [
+    "Alan Menken",
+    "Randy Newman",
+    "Phil Collins"
+   ]
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "vf",
+   "q": "« Libérée, délivrée » a gagné l'Oscar de la meilleure chanson originale.",
+   "a": true
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "vf",
+   "q": "« Ne parlons pas de Bruno » a gagné l'Oscar de la meilleure chanson originale.",
+   "a": false
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "vf",
+   "q": "Fantasia utilise notamment des musiques de Beethoven et de Tchaïkovski.",
+   "a": true
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "vf",
+   "q": "Dans Coco, la chanson phare s'appelle « Ne m'oublie pas ».",
+   "a": true
+  },
+  {
+   "c": "musique",
+   "l": 4,
+   "t": "emoji",
+   "q": "🎻🎼🧹🪄",
+   "a": "Fantasia",
+   "w": [
+    "Coco",
+    "Soul",
+    "Pinocchio"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "vf",
+   "q": "Le Roi Lion se déroule en Afrique.",
+   "a": true
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "vf",
+   "q": "Vaiana vit sur une île du Pacifique.",
+   "a": true
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "vf",
+   "q": "Ratatouille se déroule à Londres.",
+   "a": false
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "emoji",
+   "q": "🏜️🐫🕌",
+   "a": "Aladdin",
+   "w": [
+    "Le Roi Lion",
+    "Mulan",
+    "Coco"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "emoji",
+   "q": "🏔️❄️👑",
+   "a": "La Reine des neiges",
+   "w": [
+    "La Belle et la Bête",
+    "Cendrillon",
+    "Raiponce"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "qcm",
+   "q": "Où vit Ariel ?",
+   "a": "Sous la mer",
+   "w": [
+    "Sur une île",
+    "Dans un château",
+    "Dans la jungle"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "qcm",
+   "q": "Où Raiponce vit-elle enfermée ?",
+   "a": "Dans une tour",
+   "w": [
+    "Dans un cachot",
+    "Dans une grotte",
+    "Sur un bateau"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "qcm",
+   "q": "Dans quel pays se déroule Le Livre de la jungle ?",
+   "a": "L'Inde",
+   "w": [
+    "Le Kenya",
+    "Le Brésil",
+    "L'Australie"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "qcm",
+   "q": "Où vit Nemo ?",
+   "a": "Dans un récif de corail",
+   "w": [
+    "Dans un lac",
+    "Dans une rivière",
+    "Dans un aquarium"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "qcm",
+   "q": "Dans quelle ville vit Judy Hopps ?",
+   "a": "Zootopie",
+   "w": [
+    "Monstropolis",
+    "Arendelle",
+    "Agrabah"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 1,
+   "t": "qcm",
+   "q": "Où se déroule Lilo & Stitch ?",
+   "a": "À Hawaï",
+   "w": [
+    "En Floride",
+    "Au Mexique",
+    "En Australie"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "qcm",
+   "q": "Dans quel pays se déroule La Belle et la Bête ?",
+   "a": "La France",
+   "w": [
+    "L'Italie",
+    "L'Allemagne",
+    "L'Angleterre"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "qcm",
+   "q": "Dans quelle ville se déroulent Les Aristochats ?",
+   "a": "Paris",
+   "w": [
+    "Londres",
+    "Rome",
+    "Vienne"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "qcm",
+   "q": "Dans quelle ville se déroulent Les 101 Dalmatiens ?",
+   "a": "Londres",
+   "w": [
+    "Paris",
+    "New York",
+    "Dublin"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "qcm",
+   "q": "Dans quelle ville vit Wendy au début de Peter Pan ?",
+   "a": "Londres",
+   "w": [
+    "Paris",
+    "New York",
+    "Édimbourg"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle la petite ville de Cars ?",
+   "a": "Radiator Springs",
+   "w": [
+    "Portorosso",
+    "Santa Cecilia",
+    "Motunui"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "qcm",
+   "q": "Où se trouve Atlantica, le royaume d'Ariel ?",
+   "a": "Sous la mer",
+   "w": [
+    "Dans les nuages",
+    "Dans le désert",
+    "Sous la terre"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "vf",
+   "q": "Pocahontas se déroule en Amérique du Nord.",
+   "a": true
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "vf",
+   "q": "Hercule se déroule en Grèce antique.",
+   "a": true
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "vf",
+   "q": "Encanto se déroule au Japon.",
+   "a": false
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "emoji",
+   "q": "🗼🐀🍷",
+   "a": "Ratatouille",
+   "w": [
+    "Les Aristochats",
+    "La Belle et le Clochard",
+    "Le Bossu de Notre-Dame"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 2,
+   "t": "emoji",
+   "q": "🌋🌊⛵",
+   "a": "Vaiana",
+   "w": [
+    "Lilo & Stitch",
+    "Luca",
+    "Atlantide, l'empire perdu"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "qcm",
+   "q": "Dans quel pays se déroule Luca ?",
+   "a": "L'Italie",
+   "w": [
+    "L'Espagne",
+    "La Grèce",
+    "La France"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "qcm",
+   "q": "Sur quel continent se déroule Tarzan ?",
+   "a": "L'Afrique",
+   "w": [
+    "L'Asie",
+    "L'Amérique du Sud",
+    "L'Océanie"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "qcm",
+   "q": "Dans quel pays se déroule Alerte rouge ?",
+   "a": "Le Canada",
+   "w": [
+    "Les États-Unis",
+    "La Chine",
+    "Le Japon"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "qcm",
+   "q": "Dans quelle ville la famille de Riley déménage-t-elle dans Vice-Versa ?",
+   "a": "San Francisco",
+   "w": [
+    "Los Angeles",
+    "New York",
+    "Chicago"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "qcm",
+   "q": "De quel État américain vient Riley ?",
+   "a": "Le Minnesota",
+   "w": [
+    "Le Texas",
+    "La Floride",
+    "L'Alaska"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "qcm",
+   "q": "Comment s'appelle la maison magique de la famille Madrigal ?",
+   "a": "La Casita",
+   "w": [
+    "Le Grand Avant",
+    "Le Palais de glace",
+    "Le Bayou"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "vf",
+   "q": "Dans Hercule, les dieux vivent sur le mont Olympe.",
+   "a": true
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "vf",
+   "q": "La Princesse et la Grenouille se déroule en partie dans le bayou de Louisiane.",
+   "a": true
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "vf",
+   "q": "Le Monde de Nemo se déroule en partie à Sydney.",
+   "a": true
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "vf",
+   "q": "Lilo & Stitch se déroule à Tahiti.",
+   "a": false
+  },
+  {
+   "c": "lieux",
+   "l": 3,
+   "t": "emoji",
+   "q": "🍝🛵🌊",
+   "a": "Luca",
+   "w": [
+    "Ratatouille",
+    "La Belle et le Clochard",
+    "Vaiana"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le royaume de Taram ?",
+   "a": "Prydain",
+   "w": [
+    "Corona",
+    "Arendelle",
+    "Kumandra"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans quelle ville se déroule Basil, détective privé ?",
+   "a": "Londres",
+   "w": [
+    "Paris",
+    "New York",
+    "Édimbourg"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans quelle ville vit Joe Gardner dans Soul ?",
+   "a": "New York",
+   "w": [
+    "Chicago",
+    "La Nouvelle-Orléans",
+    "Los Angeles"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment s'appelle le royaume de Wish ?",
+   "a": "Rosas",
+   "w": [
+    "Corona",
+    "Kumandra",
+    "Prydain"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans quelle ville commence l'aventure de Volt ?",
+   "a": "Hollywood",
+   "w": [
+    "New York",
+    "Paris",
+    "Londres"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "vf",
+   "q": "Dans le film, l'Atlantide se trouve au fond de l'océan Atlantique.",
+   "a": true
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "vf",
+   "q": "Le Grand Avant est un lieu du film Coco.",
+   "a": false
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "vf",
+   "q": "Frère des ours se déroule dans le Grand Nord américain.",
+   "a": true
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "vf",
+   "q": "Dans Raya, Kumandra est divisée en cinq territoires.",
+   "a": true
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "emoji",
+   "q": "🔥💧🏙️",
+   "a": "Élémentaire",
+   "w": [
+    "Soul",
+    "Les Nouveaux Héros",
+    "Zootopie"
+   ]
+  },
+  {
+   "c": "lieux",
+   "l": 4,
+   "t": "emoji",
+   "q": "🌊🏛️💎",
+   "a": "Atlantide, l'empire perdu",
+   "w": [
+    "La Petite Sirène",
+    "Hercule",
+    "Vaiana"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "vf",
+   "q": "Mickey est une souris.",
+   "a": true
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "vf",
+   "q": "Pluto est le chien de Mickey.",
+   "a": true
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "vf",
+   "q": "Dingo est un chat.",
+   "a": false
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appellent les trois neveux de Donald ?",
+   "a": "Riri, Fifi et Loulou",
+   "w": [
+    "Tic et Tac",
+    "Marie, Berlioz et Toulouse",
+    "Flora, Pâquerette et Pimprenelle"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appellent les deux petits tamias de Disney ?",
+   "a": "Tic et Tac",
+   "w": [
+    "Riri et Fifi",
+    "Timon et Pumbaa",
+    "Peine et Panique"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "qcm",
+   "q": "De quelle couleur est le short de Mickey ?",
+   "a": "Rouge",
+   "w": [
+    "Bleu",
+    "Vert",
+    "Jaune"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appelle l'amoureuse de Donald ?",
+   "a": "Daisy",
+   "w": [
+    "Minnie",
+    "Clarabelle",
+    "Mimi"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "qcm",
+   "q": "Comment s'appelle le grand ami un peu maladroit de Mickey ?",
+   "a": "Dingo",
+   "w": [
+    "Pluto",
+    "Donald",
+    "Pat Hibulaire"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis un canard colérique qu'on a du mal à comprendre quand je parle.",
+   "a": "Donald",
+   "w": [
+    "Picsou",
+    "Daisy",
+    "Riri"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "perso",
+   "q": "Je suis le chien jaune de Mickey et je ne parle pas.",
+   "a": "Pluto",
+   "w": [
+    "Dingo",
+    "Max",
+    "Doug"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 1,
+   "t": "qcm",
+   "q": "Dans quel pays a ouvert le tout premier Disneyland ?",
+   "a": "Les États-Unis",
+   "w": [
+    "La France",
+    "Le Japon",
+    "Le Canada"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "qcm",
+   "q": "En quelle année naît Mickey ?",
+   "a": "1928",
+   "w": [
+    "1937",
+    "1915",
+    "1950"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "qcm",
+   "q": "Dans quelle ville californienne ouvre le premier Disneyland ?",
+   "a": "Anaheim",
+   "w": [
+    "San Diego",
+    "San Francisco",
+    "Sacramento"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "qcm",
+   "q": "En quelle année ouvre le premier Disneyland ?",
+   "a": "1955",
+   "w": [
+    "1928",
+    "1971",
+    "1983"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle la plateforme de streaming de Disney ?",
+   "a": "Disney+",
+   "w": [
+    "Disney Max",
+    "DisneyFlix",
+    "Disney Play"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "vf",
+   "q": "Disney a racheté Marvel.",
+   "a": true
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "vf",
+   "q": "Disney possède Star Wars.",
+   "a": true
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "vf",
+   "q": "Pixar a toujours fait partie de Disney.",
+   "a": false
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "vf",
+   "q": "Le château de Disneyland Paris est celui de la Belle au bois dormant.",
+   "a": true
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "qcm",
+   "q": "Comment s'appelle le gros chat ennemi de Mickey ?",
+   "a": "Pat Hibulaire",
+   "w": [
+    "Picsou",
+    "Gontran",
+    "Dingo"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "qcm",
+   "q": "Quel personnage a un fils nommé Max ?",
+   "a": "Dingo",
+   "w": [
+    "Donald",
+    "Mickey",
+    "Pluto"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 2,
+   "t": "perso",
+   "q": "Je suis le cousin de Donald qui a toujours de la chance.",
+   "a": "Gontran",
+   "w": [
+    "Picsou",
+    "Riri",
+    "Géo Trouvetou"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "qcm",
+   "q": "En quelle année meurt Walt Disney ?",
+   "a": "1966",
+   "w": [
+    "1955",
+    "1975",
+    "1980"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "qcm",
+   "q": "Près de quelle ville se trouve Walt Disney World ?",
+   "a": "Orlando",
+   "w": [
+    "Anaheim",
+    "Los Angeles",
+    "Miami"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quel parc Disney ouvre en 2016 ?",
+   "a": "Shanghai Disneyland",
+   "w": [
+    "Disneyland Paris",
+    "Tokyo Disneyland",
+    "Hong Kong Disneyland"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "qcm",
+   "q": "Quel est le premier film Pixar à gagner l'Oscar du meilleur film d'animation ?",
+   "a": "Le Monde de Nemo",
+   "w": [
+    "Toy Story",
+    "Monstres & Cie",
+    "Les Indestructibles"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "qcm",
+   "q": "Combien de doigts ont Mickey et ses amis à chaque main ?",
+   "a": "4",
+   "w": [
+    "5",
+    "3",
+    "6"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "vf",
+   "q": "Walt Disney a lui-même prêté sa voix à Mickey à ses débuts.",
+   "a": true
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "vf",
+   "q": "Toy Story est le premier long métrage entièrement en images de synthèse.",
+   "a": true
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "vf",
+   "q": "Le Roi Lion de 1994 a été tourné avec de vrais animaux.",
+   "a": false
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "vf",
+   "q": "Mickey a failli s'appeler Mortimer.",
+   "a": true
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "Steamboat Willie, premier succès de Mickey",
+     "y": 1928
+    },
+    {
+     "n": "Sortie de Blanche-Neige",
+     "y": 1937
+    },
+    {
+     "n": "Ouverture de Disneyland",
+     "y": 1955
+    },
+    {
+     "n": "Ouverture de Disneyland Paris",
+     "y": 1992
+    }
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 3,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "Blanche-Neige et les Sept Nains",
+     "y": 1937
+    },
+    {
+     "n": "La Petite Sirène",
+     "y": 1989
+    },
+    {
+     "n": "Le Roi Lion",
+     "y": 1994
+    },
+    {
+     "n": "La Reine des neiges",
+     "y": 2013
+    }
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "qcm",
+   "q": "Quel était le premier nom du studio fondé en 1923 ?",
+   "a": "Disney Brothers Cartoon Studio",
+   "w": [
+    "Laugh-O-Gram",
+    "Silly Symphonies",
+    "Mickey Studio"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "qcm",
+   "q": "Dans quelle ville Walt et Roy Disney fondent-ils leur studio en 1923 ?",
+   "a": "Los Angeles",
+   "w": [
+    "New York",
+    "Chicago",
+    "Kansas City"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "qcm",
+   "q": "Comment appelle-t-on les feuilles transparentes peintes à la main des anciens dessins animés ?",
+   "a": "Les cellulos",
+   "w": [
+    "Les storyboards",
+    "Les rotoscopes",
+    "Les calques 3D"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "qcm",
+   "q": "En quelle année sort La Reine des neiges ?",
+   "a": "2013",
+   "w": [
+    "2010",
+    "2016",
+    "2019"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "qcm",
+   "q": "En quelle année sort Le Roi Lion en dessin animé ?",
+   "a": "1994",
+   "w": [
+    "1989",
+    "1998",
+    "2001"
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "vf",
+   "q": "Steve Jobs a dirigé Pixar avant son rachat par Disney.",
+   "a": true
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "vf",
+   "q": "Disney a finalisé le rachat de 21st Century Fox en 2019.",
+   "a": true
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "vf",
+   "q": "Blanche-Neige a été un échec au cinéma en 1937.",
+   "a": false
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "Rachat de Pixar",
+     "y": 2006
+    },
+    {
+     "n": "Rachat de Marvel",
+     "y": 2009
+    },
+    {
+     "n": "Rachat de Lucasfilm",
+     "y": 2012
+    },
+    {
+     "n": "Rachat de 21st Century Fox",
+     "y": 2019
+    }
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "La Belle et la Bête",
+     "y": 1991
+    },
+    {
+     "n": "Aladdin",
+     "y": 1992
+    },
+    {
+     "n": "Pocahontas",
+     "y": 1995
+    },
+    {
+     "n": "Hercule",
+     "y": 1997
+    }
+   ]
+  },
+  {
+   "c": "coulisses",
+   "l": 4,
+   "t": "ordre",
+   "q": "Remets dans l'ordre chronologique, du plus ancien au plus récent",
+   "items": [
+    {
+     "n": "Lilo & Stitch",
+     "y": 2002
+    },
+    {
+     "n": "Volt, star malgré lui",
+     "y": 2008
+    },
+    {
+     "n": "Raiponce",
+     "y": 2010
+    },
+    {
+     "n": "Zootopie",
+     "y": 2016
+    }
+   ]
+  }
+ ],
+ "imp": {
+  "films": [
+   [
+    "La Reine des neiges",
+    "Raiponce"
+   ],
+   [
+    "Le Roi Lion",
+    "Le Livre de la jungle"
+   ],
+   [
+    "La Petite Sirène",
+    "Vaiana"
+   ],
+   [
+    "Toy Story",
+    "Monstres & Cie"
+   ],
+   [
+    "Le Monde de Nemo",
+    "Luca"
+   ],
+   [
+    "Cendrillon",
+    "La Belle au bois dormant"
+   ],
+   [
+    "Blanche-Neige et les Sept Nains",
+    "Pinocchio"
+   ],
+   [
+    "Coco",
+    "Encanto"
+   ],
+   [
+    "Ratatouille",
+    "Les Aristochats"
+   ],
+   [
+    "Les 101 Dalmatiens",
+    "La Belle et le Clochard"
+   ],
+   [
+    "Zootopie",
+    "Robin des Bois"
+   ],
+   [
+    "Les Indestructibles",
+    "Les Nouveaux Héros"
+   ],
+   [
+    "Là-haut",
+    "WALL-E"
+   ],
+   [
+    "Hercule",
+    "Mulan"
+   ],
+   [
+    "Pocahontas",
+    "Frère des ours"
+   ],
+   [
+    "Peter Pan",
+    "Alice au pays des merveilles"
+   ],
+   [
+    "Dumbo",
+    "Bambi"
+   ],
+   [
+    "Cars",
+    "Les Mondes de Ralph"
+   ],
+   [
+    "Vice-Versa",
+    "Soul"
+   ],
+   [
+    "Lilo & Stitch",
+    "Volt, star malgré lui"
+   ],
+   [
+    "La Belle et la Bête",
+    "Le Bossu de Notre-Dame"
+   ],
+   [
+    "Tarzan",
+    "Kuzco, l'empereur mégalo"
+   ],
+   [
+    "Atlantide, l'empire perdu",
+    "La Planète au trésor"
+   ],
+   [
+    "Alerte rouge",
+    "Rebelle"
+   ],
+   [
+    "Élémentaire",
+    "En avant"
+   ],
+   [
+    "Aladdin",
+    "Raya et le dernier dragon"
+   ]
+  ],
+  "persos": [
+   [
+    "Olaf",
+    "Sven"
+   ],
+   [
+    "Mushu",
+    "Sisu"
+   ],
+   [
+    "Timon",
+    "Pumbaa"
+   ],
+   [
+    "Ursula",
+    "Maléfique"
+   ],
+   [
+    "Jafar",
+    "Hadès"
+   ],
+   [
+    "Scar",
+    "Shere Khan"
+   ],
+   [
+    "Woody",
+    "Buzz l'Éclair"
+   ],
+   [
+    "Sulli",
+    "Bob Razowski"
+   ],
+   [
+    "Elsa",
+    "Anna"
+   ],
+   [
+    "Ariel",
+    "Vaiana"
+   ],
+   [
+    "Aladdin",
+    "Flynn Rider"
+   ],
+   [
+    "Gaston",
+    "Hans"
+   ],
+   [
+    "Dory",
+    "Nemo"
+   ],
+   [
+    "Stitch",
+    "Baymax"
+   ],
+   [
+    "Pascal",
+    "Abu"
+   ],
+   [
+    "Mickey",
+    "Donald"
+   ],
+   [
+    "Cruella",
+    "Mère Gothel"
+   ],
+   [
+    "Rémy",
+    "Linguini"
+   ],
+   [
+    "Baloo",
+    "Petit Jean"
+   ],
+   [
+    "Lumière",
+    "Big Ben"
+   ],
+   [
+    "Mérida",
+    "Mulan"
+   ],
+   [
+    "Iago",
+    "Zazu"
+   ],
+   [
+    "Joie",
+    "Tristesse"
+   ],
+   [
+    "Peter Pan",
+    "La Fée Clochette"
+   ],
+   [
+    "Le Capitaine Crochet",
+    "Ratigan"
+   ],
+   [
+    "Belle",
+    "Cendrillon"
+   ]
+  ]
+ },
+ "dt": {
+  "films": [
+   "Aladdin",
+   "Alerte rouge",
+   "Alice au pays des merveilles",
+   "Atlantide, l'empire perdu",
+   "Bambi",
+   "Blanche-Neige et les Sept Nains",
+   "Cars",
+   "Cendrillon",
+   "Coco",
+   "Dumbo",
+   "En avant",
+   "Encanto",
+   "Frère des ours",
+   "Hercule",
+   "Kuzco, l'empereur mégalo",
+   "La Belle au bois dormant",
+   "La Belle et la Bête",
+   "La Belle et le Clochard",
+   "La Petite Sirène",
+   "La Planète au trésor",
+   "La Reine des neiges",
+   "Le Bossu de Notre-Dame",
+   "Le Livre de la jungle",
+   "Le Monde de Nemo",
+   "Le Roi Lion",
+   "Les 101 Dalmatiens",
+   "Les Aristochats",
+   "Les Indestructibles",
+   "Les Mondes de Ralph",
+   "Les Nouveaux Héros",
+   "Lilo & Stitch",
+   "Luca",
+   "Là-haut",
+   "Monstres & Cie",
+   "Mulan",
+   "Peter Pan",
+   "Pinocchio",
+   "Pocahontas",
+   "Raiponce",
+   "Ratatouille",
+   "Raya et le dernier dragon",
+   "Rebelle",
+   "Robin des Bois",
+   "Soul",
+   "Tarzan",
+   "Toy Story",
+   "Vaiana",
+   "Vice-Versa",
+   "Volt, star malgré lui",
+   "WALL-E",
+   "Zootopie",
+   "Élémentaire"
+  ],
+  "persos": [
+   "Simba",
+   "Mufasa",
+   "Nala",
+   "Rafiki",
+   "Zazu",
+   "Timon",
+   "Pumbaa",
+   "Scar",
+   "Bambi",
+   "Panpan",
+   "Pinocchio",
+   "Jiminy Cricket",
+   "Geppetto",
+   "Peter Pan",
+   "Wendy",
+   "La Fée Clochette",
+   "Le Capitaine Crochet",
+   "Alice",
+   "Le Chapelier fou",
+   "Le Lapin blanc",
+   "La Reine de cœur",
+   "Cendrillon",
+   "La marraine de Cendrillon",
+   "Aurore",
+   "Maléfique",
+   "Blanche-Neige",
+   "Grincheux",
+   "Ariel",
+   "Sébastien",
+   "Polochon",
+   "Ursula",
+   "Le roi Triton",
+   "Belle",
+   "La Bête",
+   "Lumière",
+   "Mme Samovar",
+   "Gaston",
+   "Aladdin",
+   "Jasmine",
+   "Le Génie",
+   "Jafar",
+   "Abu",
+   "Pocahontas",
+   "Meeko",
+   "Mulan",
+   "Mushu",
+   "Hercule",
+   "Hadès",
+   "Tarzan",
+   "Kuzco",
+   "Kronk",
+   "Yzma",
+   "Lilo",
+   "Stitch",
+   "Tiana",
+   "Raiponce",
+   "Flynn Rider",
+   "Maximus",
+   "Pascal",
+   "Elsa",
+   "Anna",
+   "Olaf",
+   "Kristoff",
+   "Sven",
+   "Vaiana",
+   "Maui",
+   "Hei Hei",
+   "Mirabel",
+   "Bruno",
+   "Judy Hopps",
+   "Nick Wilde",
+   "Baymax",
+   "Ralph",
+   "Vanellope",
+   "Woody",
+   "Buzz l'Éclair",
+   "Jessie",
+   "Rex",
+   "Monsieur Patate",
+   "Bob Razowski",
+   "Sulli",
+   "Bouh",
+   "Nemo",
+   "Dory",
+   "Marin",
+   "Flash McQueen",
+   "Martin",
+   "Rémy",
+   "Carl",
+   "Russell",
+   "WALL-E",
+   "EVE",
+   "Joie",
+   "Tristesse",
+   "Colère",
+   "Miguel",
+   "Héctor",
+   "Mickey",
+   "Minnie",
+   "Donald",
+   "Dingo",
+   "Pluto",
+   "Picsou",
+   "Baloo",
+   "Bagheera",
+   "Mowgli",
+   "Cruella",
+   "Robin des Bois",
+   "Dumbo",
+   "Edna Mode"
+  ]
+ }
+}
