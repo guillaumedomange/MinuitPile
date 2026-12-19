@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DisneyQuiz</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DisneyQuiz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="description" content="DisneyQuiz : quiz Disney et Pixar, Tu préfères, Mort subite, Imposteur et Devine-tête, à jouer seul ou entre amis.">
 <meta name="theme-color" content="#0b1038">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,6 +35,8 @@
 <p class="tag">Es-tu un(e) vrai(e) fan de Disney ?</p>
 <p class="list">Quiz · Tu préfères · Mort subite · Imposteur · Devine-tête</p>
 <button id="play">Jouer ✦</button>
+<button id="install" class="btn" hidden>📲 Installer l'appli</button>
+<p id="ioshint" class="list" hidden>Pour l'installer sur iPhone : touche <b>Partager</b> ⬆️ puis <b>« Sur l'écran d'accueil »</b>.</p>
 </section>
 <section id="hello" class="panel" hidden>
 <h2>Qui joue ?</h2>
@@ -110,6 +119,7 @@
 <script src="js/imposteur.js"></script>
 <script src="js/devine-tete.js"></script>
 <script src="js/en-ligne.js"></script>
+<script src="js/appli.js"></script>
 <script src="js/navigation.js"></script>
 <script src="js/evenements.js"></script>
 <script src="js/main.js"></script>

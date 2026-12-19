@@ -31,6 +31,8 @@ Puis ouvre http://localhost:8000 dans le navigateur.
 DisneyQuiz/
 ├── index.html              Page unique : tous les écrans du jeu
 ├── lancer.bat              Double-clic pour lancer le jeu en local
+├── manifest.webmanifest    Fiche de l'appli (nom, icônes, couleurs) pour l'installer
+├── sw.js                   Service worker : jeu en cache, marche sans connexion
 ├── css/
 │   └── style.css           Tous les styles (couleurs, mise en page, animations)
 ├── js/                     Scripts, chargés dans cet ordre par index.html
@@ -44,6 +46,7 @@ DisneyQuiz/
 │   ├── imposteur.js        Jeu de l'Imposteur
 │   ├── devine-tete.js      Jeu Devine-tête (équipes, inclinaison du téléphone)
 │   ├── en-ligne.js         Partie en ligne : QR code, chacun joue sur son téléphone
+│   ├── appli.js            Bouton « Installer l'appli » et enregistrement du service worker
 │   ├── navigation.js       Bouton Retour et confirmation
 │   ├── evenements.js       Clics, clavier, boutons
 │   └── main.js             Démarrage du jeu
@@ -51,6 +54,7 @@ DisneyQuiz/
 │   └── questions.json      Toutes les questions et listes de mots
 └── assets/
     ├── audio/              bonne.mp3, mauvaise.mp3, musique.mp3
+    ├── icons/              Logo DQ : icônes de l'appli et favicon
     └── images/chateau.svg  Château en fond
 ```
 
@@ -67,6 +71,16 @@ au **Quiz** ou à **l'Imposteur**.
 - Les téléphones se connectent directement entre eux (WebRTC) grâce au serveur public gratuit PeerJS.
 - Ça marche sur le site en ligne (github.io) ; pas dans l'aperçu de Claude.
 - Si certains réseaux (4G, Wi-Fi d'école…) bloquent la connexion, essayer tous sur le même Wi-Fi.
+
+## Appli installable (PWA)
+
+Sur le site en ligne, le jeu peut être ajouté à l'écran d'accueil :
+- **Android / Chrome** : bouton « 📲 Installer l'appli » sur l'écran d'accueil du jeu (ou menu ⋮ → Installer l'application).
+- **iPhone / Safari** : bouton Partager → « Sur l'écran d'accueil ».
+
+Après une mise à jour, l'appli affiche la nouvelle version à l'ouverture suivante.
+Pour forcer tout le monde à tout recharger, change `CACHE = "dq-v1"` en `"dq-v2"` dans `sw.js`.
+Si tu ajoutes un fichier au jeu, ajoute-le aussi à la liste `FILES` de `sw.js`.
 
 ## Ajouter des questions (`data/questions.json`)
 
