@@ -255,3 +255,7 @@ h3.sec{font:700 20px/1.2 "Cinzel Decorative",serif;color:var(--gold);margin:22px
 .qrbox svg{display:block;width:100%;height:auto}
 .code{font:700 26px/1 "Cinzel Decorative",serif;color:var(--gold);letter-spacing:.12em}
 #online .pl input{text-align:center}
+#oncode{font:700 30px/1 "Cinzel Decorative",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+#online .lbl{display:block;font-weight:800;margin:14px 0 6px}
+#joinbtn{margin-top:6px}
+.shared{color:var(--ok);font-weight:800;min-height:1.5em;margin:6px 0 0}

@@ -154,7 +154,7 @@ function onJoin(code,name){
     c.on("data",m=>{if(m&&m.t==="view"){ON.view=m.v;onRender()}});
     c.on("close",()=>{if(ON.role==="guest"){ON.view={scr:"lost"};onRender()}});
   });
-  peer.on("error",e=>onErr(e.type==="peer-unavailable"?"Partie introuvable. Vérifie le code, ou demande à l'hôte de rouvrir son QR code.":"Connexion impossible ("+e.type+"). Vérifie ta connexion internet."));
+  peer.on("error",e=>onErr(e.type==="peer-unavailable"?"Partie introuvable. Vérifie le code (5 lettres), et que l'hôte a bien laissé son salon ouvert.":"Connexion impossible ("+e.type+"). Vérifie ta connexion internet."));
 }
 /* ----- affichage commun (hôte et invités) ----- */
 let onSel=null,onKey="";
@@ -167,18 +167,22 @@ function onRender(){
   const board=v.players&&v.players.some(p=>p.sc)?`<h3 class="sec">Scores de l'Imposteur</h3><ol class="isc">${v.players.slice().sort((a,c)=>c.sc-a.sc).map(p=>`<li><span>${who(p.k,p.n)}</span><span>${p.sc} pt${p.sc>1?"s":""}</span></li>`).join("")}</ol>`:"";
   const wait=t=>`<p class="lead">${t}</p><div class="drum"><i></i><i></i><i></i></div>`;
   const first=v.scr!==ON.lastScr;ON.lastScr=v.scr;
+  if(v.scr==="joincode"){
+    b.innerHTML=`<h2>Rejoindre une partie</h2><p class="lead">Demande le code à 5 lettres à la personne qui a créé la partie (il s'affiche dans son salon).</p><form id="onjf"><label class="lbl" for="oncode">Code de la partie</label><div class="pl"><input id="oncode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" value="${esc(ON.joinCode||"")}"></div><label class="lbl" for="onname">Ton prénom</label><div class="pl"><input id="onname" maxlength="20" placeholder="Ton prénom" value="${esc(P()[0]||"")}"></div><p class="err" id="onerr" hidden></p><div class="acts"><button class="main" type="submit">Rejoindre ✦</button></div></form>`;
+    return;
+  }
   if(v.scr==="join"){
     b.innerHTML=`<h2>Rejoindre la partie</h2><p class="lead">Code de la partie : <b>${esc(ON.joinCode||"")}</b></p><form id="onjf"><div class="pl"><input id="onname" maxlength="20" placeholder="Ton prénom" value="${esc(P()[0]||"")}" aria-label="Ton prénom"></div><div class="acts"><button class="main" type="submit">Rejoindre ✦</button></div></form>`;
     return;
   }
   if(v.scr==="connecting"){b.innerHTML=`<h2>Connexion…</h2>${wait("Connexion à la partie en cours.")}`;return}
-  if(v.scr==="error"){b.innerHTML=`<h2>Oups</h2><p class="lead">${esc(v.msg)}</p><div class="acts"><button class="main" data-a="leave">Retour</button></div>`;return}
+  if(v.scr==="error"){b.innerHTML=`<h2>Oups</h2><p class="lead">${esc(v.msg)}</p><div class="acts">${ON.role==="guest"?'<button class="main" data-a="retry">Réessayer avec un code</button>':""}<button${ON.role==="guest"?"":' class="main"'} data-a="leave">Retour</button></div>`;return}
   if(v.scr==="lost"){b.innerHTML=`<h2>Connexion perdue</h2><p class="lead">L'hôte a quitté la partie ou la connexion a été coupée.</p><div class="acts"><button class="main" data-a="rejoin">Se reconnecter</button><button data-a="leave">Quitter</button></div>`;return}
   if(v.scr==="lobby"){
     const st=v.set,seg=(k,opts)=>`<div class="seg" data-o="${k}">${opts.map(([val,t])=>`<button data-v="${val}" class="${String(st[k])===String(val)?"on":""}">${t}</button>`).join("")}</div>`;
     let h=`<h2>Salon de jeu</h2>`;
     if(v.host){
-      h+=v.ready?`<p class="lead">Les autres joueurs scannent ce QR code avec l'appareil photo de leur téléphone.</p><div class="qrbox">${onQR()}</div><p class="lead" style="margin-top:10px">ou vont sur <b>${esc(onURL())}</b><br>Code : <b class="code">${esc(v.code)}</b></p>`:wait("Création de la partie…");
+      h+=v.ready?`<p class="lead">Les autres joueurs scannent ce QR code avec l'appareil photo de leur téléphone.</p><div class="qrbox">${onQR()}</div><p class="lead" style="margin-top:10px">Pas à côté de toi ? Envoie-leur le lien, ou donne-leur le code à taper dans « Rejoindre une partie » :<br><b class="code">${esc(v.code)}</b></p><div class="acts" style="margin-top:6px"><button data-a="share">📤 Partager le lien</button><button data-a="copycode">Copier le code</button></div><p class="shared" id="shared"></p>`:wait("Création de la partie…");
       h+=`<h3 class="sec">Joueurs (${v.players.filter(p=>p.on).length})</h3>${plist}`;
       h+=`<div class="opts"><div><h3>Jeu</h3>${seg("game",[["qz","Quiz Disney"],["imp","L'Imposteur"]])}</div>`;
       if(st.game==="qz")h+=`<div><h3>Niveau</h3>${seg("lvl",LV.slice(0,4).map((l,k)=>[k,l.n]))}</div><div><h3>Catégorie</h3>${seg("cat",[["tout","Toutes"]].concat(Object.entries(CATS.qz).map(([k,c])=>[k,c[0]])))}</div><div><h3>Questions</h3>${seg("n",[[10,"10"],[20,"20"],[50,"50"]])}</div>`;
@@ -245,7 +249,14 @@ function onCount(v){
 function onQR(){
   try{const q=qrcode(0,"M");q.addData(onURL());q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){return "<p>QR code indisponible</p>"}
 }
-$("onb").addEventListener("submit",e=>{e.preventDefault();const n=$("onname").value.trim();if(!n)return;if(!P()[0]){S.players=[n];LS.set("dq-players",S.players)}onJoin(ON.joinCode,n)});
+$("onb").addEventListener("submit",e=>{e.preventDefault();
+  const c=$("oncode")?$("oncode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""):ON.joinCode,n=$("onname").value.trim(),er=$("onerr");
+  const bad=!c||c.length<4?"Tape le code de la partie (5 lettres).":!n?"Écris ton prénom.":"";
+  if(er){er.textContent=bad;er.hidden=!bad}if(bad)return;
+  ON.joinCode=c;if(!P()[0]){S.players=[n];LS.set("dq-players",S.players)}onJoin(c,n)});
+$("onb").addEventListener("input",e=>{if(e.target.id==="oncode"){const v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(v!==e.target.value)e.target.value=v}});
+function onShared(t){const el=$("shared");if(el){el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent="",3000)}}
+async function onCopy(txt,msg){try{await navigator.clipboard.writeText(txt);onShared(msg)}catch(e){onShared("Code : "+ON.code)}}
 $("onb").addEventListener("click",e=>{
   const bt=e.target.closest("button");if(!bt||bt.disabled||bt.closest("form"))return;
   const v=ON.view||{};
@@ -264,8 +275,15 @@ $("onb").addEventListener("click",e=>{
   else if(a==="reveal"){onSel="show";onRender()}
   else if(a==="ready")onSend({t:"ready"});
   else if(a==="g1"||a==="g0")onSend({t:"guess",v:a==="g1"});
+  else if(a==="share"){const url=onURL(),text=`Rejoins ma partie DisneyQuiz ! Code : ${ON.code}`;
+    if(navigator.share){navigator.share({title:"DisneyQuiz",text,url}).catch(()=>{})}else onCopy(text+"\n"+url,"Lien copié ! Colle-le dans ta conversation.")}
+  else if(a==="copycode")onCopy(ON.code,"Code copié !");
+  else if(a==="retry"){try{ON.peer&&ON.peer.destroy()}catch(e){}ON.role=null;ON.peer=null;onJoinScreen()}
   else if(a==="leave")onLeave();
   else if(a==="rejoin"){const n=ON.myName||P()[0]||"Joueur";try{ON.peer&&ON.peer.destroy()}catch(e){}onJoin(ON.code,n)}
   else if(a)onSend({t:a});
 });
 $("onhost").addEventListener("click",()=>{onHost()});
+function onJoinScreen(){ON.view={scr:"joincode"};S.scr="online";draw();scrollTo(0,0);setTimeout(()=>{const c=$("oncode");if(c&&!c.value)c.focus()},50)}
+$("joinbtn").addEventListener("click",onJoinScreen);
+$("onjoin2").addEventListener("click",onJoinScreen);
