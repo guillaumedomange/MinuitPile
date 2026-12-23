@@ -2,8 +2,7 @@
 
 /* ---------- l'imposteur ---------- */
 function impStart(){
-  const I=S.imp,np=P().length,list=I.kind==="mix"?DATA.imp.films.concat(DATA.imp.persos):DATA.imp[I.kind];
-  const pair=shuffle(list[Math.random()*list.length|0]);
+  const I=S.imp,np=P().length,pair=pickPair(I.kind);
   Object.assign(I,{ph:"deal",word:pair[0],fake:pair[1],bad:Math.random()*np|0,k:0,seen:false,first:Math.random()*np|0,pick:null,guess:null,done:false});
   draw();scrollTo(0,0);
 }

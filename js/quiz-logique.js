@@ -13,15 +13,16 @@ function sol(q){if(q.t==="vf")return q.a?"Vrai":"Faux";if(q.t==="ordre")return q
 /* ---------- partie ---------- */
 function sdPick(){
   const d=SDL(),tries=[d,d-1,d-2,d-3,d+1,d+2,d+3].filter(x=>x>=1&&x<=4);
-  for(const x of tries){const a=S.pools[x];if(a&&a.length){S.order.push(a.pop());S.opts.push(shuffle([0,1,2,3]));S.k=S.order.length-1;return true}}
+  for(const x of tries){const a=S.pools[x];if(a&&a.length){const q=a.pop();markSeen("qz",[q],FK.qz);S.order.push(q);S.opts.push(shuffle([0,1,2,3]));S.k=S.order.length-1;return true}}
   return false;
 }
 function deal(cat){
-  if(SD()){const all=shuffle(pool(cat)),pools={1:[],2:[],3:[],4:[]};all.forEach(i=>pools[D()[i].l].push(i));
+  if(SD()){const all=fresh("qz",pool(cat),FK.qz).reverse(),pools={1:[],2:[],3:[],4:[]};all.forEach(i=>pools[D()[i].l].push(i));
     Object.assign(S,{scr:"play",cat,order:[],opts:[],pools,k:0,alive:P().map(()=>true),pos:0,turn:0,cur:[],sel:null,shown:false,hist:[],saved:false,revealed:false});
     sdPick();S.left=T();return}
-  let order=shuffle(pool(cat));const np=P().length;
+  let order=fresh(S.mode,pool(cat),FK[S.mode]);const np=P().length;
   if(SPLIT()){const per=Math.max(1,Math.min(S.len||1e9,Math.floor(order.length/np)));order=order.slice(0,per*np)}else if(S.len)order=order.slice(0,S.len);
+  markSeen(S.mode,order,FK[S.mode]);order=shuffle(order);
   Object.assign(S,{scr:"play",cat,order,opts:order.map(()=>shuffle([0,1,2,3])),pos:0,turn:0,cur:[],sel:null,shown:false,hist:[],left:T(),saved:false,revealed:false});
 }
 function stopT(){clearInterval(tick);tick=null}

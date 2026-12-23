@@ -6541,6 +6541,46 @@
    [
     "Aladdin",
     "Raya et le dernier dragon"
+   ],
+   [
+    "Merlin l'enchanteur",
+    "Taram et le Chaudron magique"
+   ],
+   [
+    "Oliver & Compagnie",
+    "Rox et Rouky"
+   ],
+   [
+    "Basil, détective privé",
+    "Les Aventures de Bernard et Bianca"
+   ],
+   [
+    "1001 pattes",
+    "Le Voyage d'Arlo"
+   ],
+   [
+    "Toy Story 4",
+    "Buzz l'Éclair"
+   ],
+   [
+    "Le Monde de Dory",
+    "Vaiana 2"
+   ],
+   [
+    "Monstres Academy",
+    "Vice-Versa 2"
+   ],
+   [
+    "Wish",
+    "La Reine des neiges 2"
+   ],
+   [
+    "Cars 2",
+    "Les Indestructibles 2"
+   ],
+   [
+    "Fantasia",
+    "Fantasia 2000"
    ]
   ],
   "persos": [
@@ -6647,23 +6687,77 @@
    [
     "Belle",
     "Cendrillon"
+   ],
+   [
+    "Grincheux",
+    "Simplet"
+   ],
+   [
+    "Flora",
+    "Pâquerette"
+   ],
+   [
+    "Bagheera",
+    "Rajah"
+   ],
+   [
+    "Mme Samovar",
+    "Zip"
+   ],
+   [
+    "Rafiki",
+    "Le roi Louie"
+   ],
+   [
+    "Mufasa",
+    "Simba"
+   ],
+   [
+    "Yzma",
+    "Madame Mim"
+   ],
+   [
+    "M. Indestructible",
+    "Hercule"
+   ],
+   [
+    "Edna Mode",
+    "La marraine de Cendrillon"
+   ],
+   [
+    "Jiminy Cricket",
+    "Mushu"
+   ],
+   [
+    "Judy Hopps",
+    "Nick Wilde"
+   ],
+   [
+    "Miguel",
+    "Mirabel"
    ]
   ]
  },
  "dt": {
   "films": [
+   "1001 pattes",
    "Aladdin",
    "Alerte rouge",
    "Alice au pays des merveilles",
    "Atlantide, l'empire perdu",
    "Bambi",
+   "Basil, détective privé",
    "Blanche-Neige et les Sept Nains",
+   "Buzz l'Éclair",
    "Cars",
+   "Cars 2",
    "Cendrillon",
    "Coco",
    "Dumbo",
    "En avant",
    "Encanto",
+   "Fantasia",
+   "Fantasia 2000",
    "Frère des ours",
    "Hercule",
    "Kuzco, l'empereur mégalo",
@@ -6673,20 +6767,28 @@
    "La Petite Sirène",
    "La Planète au trésor",
    "La Reine des neiges",
+   "La Reine des neiges 2",
    "Le Bossu de Notre-Dame",
    "Le Livre de la jungle",
+   "Le Monde de Dory",
    "Le Monde de Nemo",
    "Le Roi Lion",
+   "Le Voyage d'Arlo",
    "Les 101 Dalmatiens",
    "Les Aristochats",
+   "Les Aventures de Bernard et Bianca",
    "Les Indestructibles",
+   "Les Indestructibles 2",
    "Les Mondes de Ralph",
    "Les Nouveaux Héros",
    "Lilo & Stitch",
    "Luca",
    "Là-haut",
+   "Merlin l'enchanteur",
    "Monstres & Cie",
+   "Monstres Academy",
    "Mulan",
+   "Oliver & Compagnie",
    "Peter Pan",
    "Pinocchio",
    "Pocahontas",
@@ -6695,13 +6797,19 @@
    "Raya et le dernier dragon",
    "Rebelle",
    "Robin des Bois",
+   "Rox et Rouky",
    "Soul",
+   "Taram et le Chaudron magique",
    "Tarzan",
    "Toy Story",
+   "Toy Story 4",
    "Vaiana",
+   "Vaiana 2",
    "Vice-Versa",
+   "Vice-Versa 2",
    "Volt, star malgré lui",
    "WALL-E",
+   "Wish",
    "Zootopie",
    "Élémentaire"
   ],

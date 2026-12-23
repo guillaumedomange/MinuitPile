@@ -2,53 +2,82 @@
 
 /* ---------- partie en ligne (QR code) ---------- */
 /* L'hôte garde tout l'état de la partie et envoie à chaque téléphone ce qu'il doit voir.
-   Les téléphones envoient seulement leurs actions (réponse, vote…). Connexion directe via PeerJS. */
-const ON={role:null,peer:null,code:null,host:null,H:null,view:null,tick:null,cd:null,lock:null,lastScr:"",joinCode:null};
-const PEER_OPT=()=>LS.get("dq-peer-server",undefined)||undefined; /* serveur PeerJS perso (tests) : laisser vide = serveur public */
-const onPid=()=>{let id=LS.get("dq-pid",null);if(!id){id=Math.random().toString(36).slice(2,10);LS.set("dq-pid",id)}return id};
-const roomId=c=>"disneyquiz-room-"+c.toLowerCase();
+   Les téléphones envoient seulement leurs actions (réponse, vote…).
+   Les messages passent par un relais public (MQTT sur WebSocket) : ça marche entre réseaux
+   différents (4G, Wi-Fi…), et on se reconnecte tout seul si l'appli passe en arrière-plan. */
+const ON={role:null,cli:null,code:null,H:null,view:null,tick:null,cd:null,lock:null,lastScr:"",joinCode:null,seq:0,lastHost:0,away:false};
+const BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081"];
+const CODEA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+/* la 1re lettre du code dit quel relais l'hôte utilise, pour que les invités aillent au même */
+const brokerOf=c=>CODEA.indexOf(c[0])%BROKERS.length;
+const TOP=c=>"disneyquiz/v2/"+c;
+/* identifiant du joueur : propre à l'onglet (deux onglets = deux joueurs), gardé si on recharge */
+const onPid=()=>{let id=null;try{id=sessionStorage.getItem("dq-pid")}catch(e){}if(!id){id=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem("dq-pid",id)}catch(e){}}return id};
 const onURL=()=>location.origin+location.pathname+"?salle="+ON.code;
 const WHAT=k=>k==="films"?"film":k==="persos"?"personnage":"film ou personnage";
-function onOK(){return typeof RTCPeerConnection!=="undefined"&&typeof Peer!=="undefined"}
+function onOK(){return typeof mqtt!=="undefined"&&typeof WebSocket!=="undefined"}
 function onWake(){try{navigator.wakeLock?.request("screen").then(l=>ON.lock=l).catch(()=>{})}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ON.role)onWake()});
 function onErr(msg){ON.view={scr:"error",msg};S.scr="online";draw()}
+function mqConnect(url){
+  return new Promise((res,rej)=>{
+    let c;try{c=mqtt.connect(LS.get("dq-broker",null)||url,{clientId:"dq_"+onPid()+"_"+Math.random().toString(36).slice(2,6),keepalive:20,reconnectPeriod:2000,connectTimeout:7000,clean:true})}catch(e){return rej(e)}
+    const t=setTimeout(()=>{try{c.end(true)}catch(e){}rej(new Error("timeout"))},8000);
+    c.once("connect",()=>{clearTimeout(t);res(c)});c.on("error",()=>{});
+  });
+}
+function onClose(){try{ON.cli&&ON.cli.end(true)}catch(e){}ON.cli=null;clearInterval(ON.tick);clearInterval(ON.cd)}
 function onLeave(){
-  try{ON.peer&&ON.peer.destroy()}catch(e){}
-  clearInterval(ON.tick);clearInterval(ON.cd);try{ON.lock&&ON.lock.release()}catch(e){}
-  const wasGuest=ON.role!=="host";Object.assign(ON,{role:null,peer:null,host:null,H:null,view:null,lastScr:""});
+  if(ON.role==="host"&&ON.H&&ON.cli)ON.H.players.forEach((p,i)=>{if(i>0)mqPub(p.pid,{t:"closed"})});
+  setTimeout(onClose,300);try{ON.lock&&ON.lock.release()}catch(e){}
+  const wasGuest=ON.role!=="host";Object.assign(ON,{role:null,H:null,view:null,lastScr:"",seq:0,away:false});
   if(location.search)history.replaceState(null,"",location.pathname);
   go(wasGuest&&!P().filter(Boolean).length?"splash":"modes");
 }
+const mqPub=(pid,o)=>{try{ON.cli&&ON.cli.publish(TOP(ON.code)+"/p/"+pid,JSON.stringify(o),{qos:1})}catch(e){}};
 /* ----- côté hôte ----- */
-function onHost(){
+async function onHost(){
   if(!onOK())return onErr("Le jeu en ligne ne marche pas ici. Ouvre DisneyQuiz depuis ton site (adresse en github.io).");
-  const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789";ON.code=Array.from({length:5},()=>a[Math.random()*a.length|0]).join("");
-  ON.role="host";ON.H={ready:false,players:[{pid:onPid(),name:P()[0]||"Hôte",on:true}],g:null,sc:{},set:{game:"qz",lvl:0,cat:"tout",n:10,kind:"films",hard:false}};
+  onClose();ON.role="host";ON.code=null;
+  ON.H={ready:false,seq:0,players:[{pid:onPid(),name:P()[0]||"Hôte",on:true}],g:null,sc:{},set:{game:"qz",lvl:0,cat:"tout",n:10,kind:"films",hard:false}};
   S.scr="online";onPush();onWake();
-  const peer=new Peer(roomId(ON.code),PEER_OPT());ON.peer=peer;
-  peer.on("open",()=>{ON.H.ready=true;onPush()});
-  peer.on("error",e=>{if(e.type==="unavailable-id"){peer.destroy();onHost()}else if(e.type!=="peer-unavailable")onErr("Connexion au serveur impossible ("+e.type+"). Vérifie ta connexion internet et réessaie.")});
-  peer.on("disconnected",()=>{try{peer.reconnect()}catch(e){}});
-  peer.on("connection",c=>{
-    c.on("data",m=>onHostMsg(c,m));
-    c.on("close",()=>{const p=ON.H&&ON.H.players.find(x=>x.conn===c);if(p){p.on=false;p.conn=null;onCheck();onPush()}});
-  });
-  clearInterval(ON.tick);ON.tick=setInterval(()=>{const g=ON.H&&ON.H.g;if(g&&g.type==="qz"&&!g.done&&g.deadline&&Date.now()>g.deadline)qzNext(g.pos)},500);
+  let cli=null,b=-1;
+  for(let k=0;k<BROKERS.length&&!cli;k++){try{cli=await mqConnect(BROKERS[k]);b=k}catch(e){}}
+  if(ON.role!=="host"){cli&&cli.end(true);return}
+  if(!cli)return onErr("Impossible de joindre le serveur de jeu. Vérifie ta connexion internet et réessaie.");
+  let code;do{code=Array.from({length:5},()=>CODEA[Math.random()*CODEA.length|0]).join("")}while(brokerOf(code)!==b);
+  ON.code=code;ON.cli=cli;
+  cli.subscribe(TOP(code)+"/h",{qos:1});
+  cli.on("message",(t,buf)=>{let m;try{m=JSON.parse(buf.toString())}catch(e){return}onHostMsg(m)});
+  cli.on("connect",()=>{ON.H&&onPush()}); /* après une reconnexion : tout le monde reçoit l'état à jour */
+  cli.on("offline",()=>{if(S.scr==="online")onRender()});
+  ON.H.ready=true;onPush();
+  clearInterval(ON.tick);ON.tick=setInterval(()=>{
+    const H=ON.H;if(!H)return;const g=H.g;
+    if(g&&g.type==="qz"&&!g.done&&g.deadline&&Date.now()>g.deadline)qzNext(g.pos);
+    let ch=false;H.players.forEach((p,i)=>{if(i>0&&p.on&&Date.now()-(p.seen||0)>20000){p.on=false;ch=true}});
+    if(ch){onCheck();onPush()}
+  },1000);
 }
-function onHostMsg(c,m){
-  const H=ON.H;if(!H||!m)return;
+function onHostMsg(m){
+  const H=ON.H;if(!H||!m||!m.from)return;
+  const pid=String(m.from).slice(0,20);let i=H.players.findIndex(x=>x.pid===pid);
   if(m.t==="hello"){
     const name=String(m.name||"").trim().slice(0,20)||"Joueur";
-    let p=H.players.find(x=>x.pid===m.pid);
-    if(!p){if(H.players.length>=12){c.send({t:"view",v:{scr:"error",msg:"La partie est pleine (12 joueurs maximum)."}});return}p={pid:String(m.pid),name,on:true};H.players.push(p)}
-    p.conn=c;p.on=true;p.name=name;onPush();return;
+    if(i<0){if(H.players.length>=12){mqPub(pid,{t:"view",v:{scr:"error",msg:"La partie est pleine (12 joueurs maximum).",seq:-1}});return}H.players.push({pid,name,on:true,seen:Date.now()});i=H.players.length-1}
+    const p=H.players[i];p.name=name;p.on=true;p.seen=Date.now();onPush();return;
   }
-  const i=H.players.findIndex(x=>x.conn===c);if(i>0)onAct(i,m);
+  if(i<0){mqPub(pid,{t:"who"});return}
+  const p=H.players[i];p.seen=Date.now();
+  if(!p.on){p.on=true;onPush();return}
+  if(m.t==="ping"){if(m.seq!==p.seq)sendView(i);else mqPub(pid,{t:"pong"});return}
+  if(i>0)onAct(i,m);
 }
-function onSend(m){if(ON.role==="host")onAct(0,m);else if(ON.host&&ON.host.open)ON.host.send(m)}
+function sendView(i){const H=ON.H,p=H.players[i],v=viewFor(i);v.seq=p.seq=++H.seq;mqPub(p.pid,{t:"view",v})}
+function onSend(m){if(ON.role==="host")onAct(0,m);else gSend(m)}
 function onPush(){
   const H=ON.H;if(!H)return;
-  H.players.forEach((p,i)=>{const v=viewFor(i);if(i===0){ON.view=v;if(S.scr==="online")onRender()}else if(p.conn&&p.on){try{p.conn.send({t:"view",v})}catch(e){}}});
+  H.players.forEach((p,i)=>{if(i===0){ON.view=viewFor(0);if(S.scr==="online")onRender()}else if(ON.cli)sendView(i)});
 }
 const onlineIds=()=>ON.H.players.map((p,i)=>p.on?i:-1).filter(i=>i>=0);
 function onAct(i,m){
@@ -89,7 +118,7 @@ function onCheck(){
 function qzStart(){
   const H=ON.H,st=H.set,ids=onlineIds();
   let pool=DATA.qz.map((q,i)=>i).filter(i=>DATA.qz[i].l===st.lvl+1&&(st.cat==="tout"||DATA.qz[i].c===st.cat));
-  const order=shuffle(pool).slice(0,st.n);
+  let order=fresh("qz",pool,FK.qz).slice(0,st.n);markSeen("qz",order,FK.qz);order=shuffle(order);
   H.g={type:"qz",ids,order,opts:order.map(()=>shuffle([0,1,2,3])),pos:0,ans:{},hist:[],lvl:st.lvl,cat:st.cat,deadline:0,done:false};
   qzArm();onPush();
 }
@@ -103,8 +132,7 @@ function qzNext(pos){
 }
 function impStart2(){
   const H=ON.H,st=H.set,ids=onlineIds();if(ids.length<3)return;
-  const list=st.kind==="mix"?DATA.imp.films.concat(DATA.imp.persos):DATA.imp[st.kind];
-  const pair=shuffle(list[Math.random()*list.length|0]);
+  const pair=pickPair(st.kind);
   H.g={type:"imp",ids,word:pair[0],fake:pair[1],bad:ids[Math.random()*ids.length|0],hard:st.hard,kind:st.kind,ph:"role",ready:{},votes:{},first:Math.random()*ids.length|0,pick:null,guess:null,tally:null};
   onPush();
 }
@@ -144,21 +172,44 @@ function viewFor(i){
   return {...base,scr:"imp-end",caught:g.pick===g.bad,guess:g.guess,pick:g.pick,pickN:g.pick>=0?nm(g.pick):null,bad:nm(g.bad),badK:g.bad,word:g.word,fake:g.hard?null:g.fake,what,tally:g.ids.map(k=>({k,n:nm(k),v:(g.tally&&g.tally[k])||0}))};
 }
 /* ----- côté invité ----- */
-function onJoin(code,name){
+function gSend(m){try{ON.cli&&ON.cli.publish(TOP(ON.code)+"/h",JSON.stringify({...m,from:onPid()}),{qos:1})}catch(e){}}
+async function onJoin(code,name){
   if(!onOK())return onErr("Le jeu en ligne ne marche pas sur ce navigateur.");
-  ON.role="guest";ON.myName=name;ON.code=code.toUpperCase();ON.view={scr:"connecting"};onRender();onWake();
-  const peer=new Peer(PEER_OPT());ON.peer=peer;
-  peer.on("open",()=>{
-    const c=peer.connect(roomId(ON.code),{reliable:true});ON.host=c;
-    c.on("open",()=>{c.send({t:"hello",pid:onPid(),name})});
-    c.on("data",m=>{if(m&&m.t==="view"){ON.view=m.v;onRender()}});
-    c.on("close",()=>{if(ON.role==="guest"){ON.view={scr:"lost"};onRender()}});
+  code=code.toUpperCase();if(CODEA.indexOf(code[0])<0)return onErr("Ce code n'existe pas. Vérifie les 5 lettres.");
+  onClose();ON.role="guest";ON.myName=name;ON.code=code;ON.seq=0;ON.away=false;ON.view={scr:"connecting"};onRender();onWake();
+  let cli;try{cli=await mqConnect(BROKERS[brokerOf(code)])}catch(e){return onErr("Impossible de joindre le serveur de jeu. Vérifie ta connexion internet et réessaie.")}
+  if(ON.role!=="guest"||ON.code!==code){cli.end(true);return}
+  ON.cli=cli;ON.lastHost=Date.now();
+  cli.subscribe(TOP(code)+"/p/"+onPid(),{qos:1});
+  cli.on("message",(t,buf)=>{
+    let m;try{m=JSON.parse(buf.toString())}catch(e){return}
+    ON.lastHost=Date.now();if(ON.away){ON.away=false;onRender()}
+    if(m.t==="view"){ON.seq=m.v.seq;ON.view=m.v;onRender()}
+    else if(m.t==="who")gSend({t:"hello",name});
+    else if(m.t==="closed"){onClose();ON.view={scr:"lost",closed:true};onRender()}
   });
-  peer.on("error",e=>onErr(e.type==="peer-unavailable"?"Partie introuvable. Vérifie le code (5 lettres), et que l'hôte a bien laissé son salon ouvert.":"Connexion impossible ("+e.type+"). Vérifie ta connexion internet."));
+  cli.on("connect",()=>{if(ON.seq)gSend({t:"ping",seq:-1})}); /* reconnexion : on redemande l'état */
+  const t0=Date.now();gSend({t:"hello",name});
+  clearInterval(ON.tick);ON.tick=setInterval(()=>{
+    if(!ON.seq){
+      if(Date.now()-t0>15000){onClose();onErr("Partie introuvable. Vérifie le code (5 lettres) et que l'hôte a bien laissé son salon ouvert.")}
+      else gSend({t:"hello",name});
+      return;
+    }
+    gSend({t:"ping",seq:ON.seq});
+    const away=Date.now()-ON.lastHost>9000;if(away!==ON.away){ON.away=away;onRender()}
+  },2500);
 }
 /* ----- affichage commun (hôte et invités) ----- */
 let onSel=null,onKey="";
 function onRender(){
+  onRender0();
+  const st=ON.view&&ON.view.scr,b=$("onb");
+  if(["connecting","error","lost","join","joincode"].includes(st)||!b)return;
+  const down=ON.role==="guest"?ON.away:ON.role==="host"&&ON.cli&&!ON.cli.connected;
+  if(down)b.insertAdjacentHTML("afterbegin",`<p class="netwarn">${ON.role==="guest"?"Connexion avec l'hôte perdue… reconnexion automatique en cours.":"Connexion au serveur perdue… reconnexion automatique en cours."}</p>`);
+}
+function onRender0(){
   show("online");const v=ON.view||{scr:"connecting"},b=$("onb");
   const key=v.scr+"|"+(v.n||"");if(key!==onKey){onKey=key;onSel=null}
   clearInterval(ON.cd);
@@ -177,12 +228,12 @@ function onRender(){
   }
   if(v.scr==="connecting"){b.innerHTML=`<h2>Connexion…</h2>${wait("Connexion à la partie en cours.")}`;return}
   if(v.scr==="error"){b.innerHTML=`<h2>Oups</h2><p class="lead">${esc(v.msg)}</p><div class="acts">${ON.role==="guest"?'<button class="main" data-a="retry">Réessayer avec un code</button>':""}<button${ON.role==="guest"?"":' class="main"'} data-a="leave">Retour</button></div>`;return}
-  if(v.scr==="lost"){b.innerHTML=`<h2>Connexion perdue</h2><p class="lead">L'hôte a quitté la partie ou la connexion a été coupée.</p><div class="acts"><button class="main" data-a="rejoin">Se reconnecter</button><button data-a="leave">Quitter</button></div>`;return}
+  if(v.scr==="lost"){b.innerHTML=`<h2>${v.closed?"Partie terminée":"Connexion perdue"}</h2><p class="lead">${v.closed?"L'hôte a fermé la partie.":"L'hôte a quitté la partie ou la connexion a été coupée."}</p><div class="acts"><button class="main" data-a="rejoin">Se reconnecter</button><button data-a="leave">Quitter</button></div>`;return}
   if(v.scr==="lobby"){
     const st=v.set,seg=(k,opts)=>`<div class="seg" data-o="${k}">${opts.map(([val,t])=>`<button data-v="${val}" class="${String(st[k])===String(val)?"on":""}">${t}</button>`).join("")}</div>`;
     let h=`<h2>Salon de jeu</h2>`;
     if(v.host){
-      h+=v.ready?`<p class="lead">Les autres joueurs scannent ce QR code avec l'appareil photo de leur téléphone.</p><div class="qrbox">${onQR()}</div><p class="lead" style="margin-top:10px">Pas à côté de toi ? Envoie-leur le lien, ou donne-leur le code à taper dans « Rejoindre une partie » :<br><b class="code">${esc(v.code)}</b></p><div class="acts" style="margin-top:6px"><button data-a="share">📤 Partager le lien</button><button data-a="copycode">Copier le code</button></div><p class="shared" id="shared"></p>`:wait("Création de la partie…");
+      h+=v.ready?`<p class="lead">Les autres joueurs scannent ce QR code avec l'appareil photo de leur téléphone.</p><div class="qrbox">${onQR()}</div><p class="lead" style="margin-top:10px">Pas à côté de toi ? Envoie-leur le lien, ou donne-leur le code à taper dans « Rejoindre une partie » :<br><b class="code">${esc(v.code)}</b></p><div class="acts" style="margin-top:6px"><button data-a="share">📤 Partager</button><button data-a="copylink">🔗 Copier le lien</button><button data-a="copycode">Copier le code</button></div><p class="shared" id="shared"></p>`:wait("Création de la partie…");
       h+=`<h3 class="sec">Joueurs (${v.players.filter(p=>p.on).length})</h3>${plist}`;
       h+=`<div class="opts"><div><h3>Jeu</h3>${seg("game",[["qz","Quiz Disney"],["imp","L'Imposteur"]])}</div>`;
       if(st.game==="qz")h+=`<div><h3>Niveau</h3>${seg("lvl",LV.slice(0,4).map((l,k)=>[k,l.n]))}</div><div><h3>Catégorie</h3>${seg("cat",[["tout","Toutes"]].concat(Object.entries(CATS.qz).map(([k,c])=>[k,c[0]])))}</div><div><h3>Questions</h3>${seg("n",[[10,"10"],[20,"20"],[50,"50"]])}</div>`;
@@ -256,7 +307,7 @@ $("onb").addEventListener("submit",e=>{e.preventDefault();
   ON.joinCode=c;if(!P()[0]){S.players=[n];LS.set("dq-players",S.players)}onJoin(c,n)});
 $("onb").addEventListener("input",e=>{if(e.target.id==="oncode"){const v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(v!==e.target.value)e.target.value=v}});
 function onShared(t){const el=$("shared");if(el){el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent="",3000)}}
-async function onCopy(txt,msg){try{await navigator.clipboard.writeText(txt);onShared(msg)}catch(e){onShared("Code : "+ON.code)}}
+async function onCopy(txt,msg){try{await navigator.clipboard.writeText(txt);onShared(msg)}catch(e){onShared("À copier : "+txt)}}
 $("onb").addEventListener("click",e=>{
   const bt=e.target.closest("button");if(!bt||bt.disabled||bt.closest("form"))return;
   const v=ON.view||{};
@@ -278,9 +329,10 @@ $("onb").addEventListener("click",e=>{
   else if(a==="share"){const url=onURL(),text=`Rejoins ma partie DisneyQuiz ! Code : ${ON.code}`;
     if(navigator.share){navigator.share({title:"DisneyQuiz",text,url}).catch(()=>{})}else onCopy(text+"\n"+url,"Lien copié ! Colle-le dans ta conversation.")}
   else if(a==="copycode")onCopy(ON.code,"Code copié !");
-  else if(a==="retry"){try{ON.peer&&ON.peer.destroy()}catch(e){}ON.role=null;ON.peer=null;onJoinScreen()}
+  else if(a==="copylink")onCopy(onURL(),"Lien copié ! Colle-le dans ta conversation.");
+  else if(a==="retry"){onClose();ON.role=null;onJoinScreen()}
   else if(a==="leave")onLeave();
-  else if(a==="rejoin"){const n=ON.myName||P()[0]||"Joueur";try{ON.peer&&ON.peer.destroy()}catch(e){}onJoin(ON.code,n)}
+  else if(a==="rejoin"){const n=ON.myName||P()[0]||"Joueur";onJoin(ON.code,n)}
   else if(a)onSend({t:a});
 });
 $("onhost").addEventListener("click",()=>{onHost()});

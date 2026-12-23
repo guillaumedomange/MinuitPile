@@ -259,3 +259,4 @@ h3.sec{font:700 20px/1.2 "Cinzel Decorative",serif;color:var(--gold);margin:22px
 #online .lbl{display:block;font-weight:800;margin:14px 0 6px}
 #joinbtn{margin-top:6px}
 .shared{color:var(--ok);font-weight:800;min-height:1.5em;margin:6px 0 0}
+.netwarn{background:#ff9f5c26;border:1px solid #ff9f5c66;color:#ffd2b0;border-radius:14px;padding:8px 12px;font-weight:700;margin:0 0 14px}

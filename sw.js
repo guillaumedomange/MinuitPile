@@ -1,6 +1,6 @@
 // sw.js — Service worker : garde le jeu en mémoire pour qu'il s'ouvre vite et marche sans connexion.
 // Change CACHE (dq-v2, dq-v3…) si tu veux forcer tout le monde à recharger tous les fichiers.
-const CACHE = "dq-v1";
+const CACHE = "dq-v2";
 const FILES = [
   "./",
   "assets/icons/apple-touch-icon.png",
@@ -27,7 +27,7 @@ const FILES = [
   "js/navigation.js",
   "js/quiz-logique.js",
   "js/vendor/confetti.js",
-  "js/vendor/peerjs.min.js",
+  "js/vendor/mqtt.min.js",
   "js/vendor/qrcode.js",
   "manifest.webmanifest",
 ];

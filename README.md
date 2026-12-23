@@ -36,7 +36,7 @@ DisneyQuiz/
 ├── css/
 │   └── style.css           Tous les styles (couleurs, mise en page, animations)
 ├── js/                     Scripts, chargés dans cet ordre par index.html
-│   ├── vendor/             Bibliothèques : confettis, PeerJS (connexion entre téléphones), QR codes
+│   ├── vendor/             Bibliothèques : confettis, MQTT (relais de la partie en ligne), QR codes
 │   ├── config.js           Niveaux, catégories, couleurs des joueurs, petits outils
 │   ├── effets.js           Confettis, paillettes, secousses
 │   ├── audio.js            Musique de fond et bruitages
@@ -68,9 +68,11 @@ Les autres le scannent (ou tapent l'adresse avec `?salle=CODE`) et jouent depuis
 au **Quiz** ou à **l'Imposteur**.
 
 - Le téléphone de l'hôte garde la partie : il doit rester allumé et sur la page du jeu.
-- Les téléphones se connectent directement entre eux (WebRTC) grâce au serveur public gratuit PeerJS.
+- Les messages passent par un relais public gratuit (MQTT sur WebSocket : broker.emqx.io, avec HiveMQ et Mosquitto en secours). Ça marche même si les joueurs sont sur des réseaux différents (4G, Wi-Fi…).
+- Si un téléphone perd la connexion quelques secondes (appli en arrière-plan, métro…), il se reconnecte tout seul et retrouve la partie.
+- Les messages passent par un serveur public : n'y mets rien de secret (ce ne sont que des prénoms et des réponses de jeu).
 - Ça marche sur le site en ligne (github.io) ; pas dans l'aperçu de Claude.
-- Si certains réseaux (4G, Wi-Fi d'école…) bloquent la connexion, essayer tous sur le même Wi-Fi.
+- L'hôte peut partager le lien (📤 Partager / 🔗 Copier le lien) ou dicter le code à 5 lettres (« Rejoindre une partie avec un code »).
 
 ## Appli installable (PWA)
 
@@ -81,6 +83,10 @@ Sur le site en ligne, le jeu peut être ajouté à l'écran d'accueil :
 Après une mise à jour, l'appli affiche la nouvelle version à l'ouverture suivante.
 Pour forcer tout le monde à tout recharger, change `CACHE = "dq-v1"` en `"dq-v2"` dans `sw.js`.
 Si tu ajoutes un fichier au jeu, ajoute-le aussi à la liste `FILES` de `sw.js`.
+
+## Variété
+
+Le jeu retient (sur chaque téléphone) les questions, dilemmes, paires de l'Imposteur et mots du Devine-tête déjà joués : ce qui a été vu récemment ne revient qu'une fois tout le reste joué.
 
 ## Ajouter des questions (`data/questions.json`)
 

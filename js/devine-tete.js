@@ -1,24 +1,25 @@
 // devine-tete.js — Jeu Devine-tête (équipes, inclinaison du téléphone)
 
 /* ---------- devine-tête ---------- */
-let dtTick=null,mot=null,armed=true,calib=null,hasMotion=false;
+let dtTick=null,mot=null,armed=true,calib=null,hasMotion=false,dtLast=0,dtShown=0,sm=null,beyond=0,calS=[];
 function dtTeams(){const ps=shuffle(P().map((_,i)=>i)),t=[];for(let k=0;k+1<ps.length;k+=2)t.push([ps[k],ps[k+1]]);if(ps.length%2)t.length?t[t.length-1].push(ps[ps.length-1]):t.push([ps[0]]);return t}
 function dtSetup(){const o=S.dt||{};S.dt={ph:"setup",inv:o.inv??LS.get("dq-dt-inv",false),kind:o.kind||"mix",dur:o.dur||60,laps:o.laps||2,teams:(o.teams&&o.teams.flat().length===P().length&&Math.max(...o.teams.flat())<P().length)?o.teams:dtTeams()}}
-function dtWords(){const D2=DATA.dt;return shuffle(S.dt.kind==="films"?D2.films:S.dt.kind==="persos"?D2.persos:D2.films.concat(D2.persos))}
+function dtWords(){const D2=DATA.dt,w=S.dt.kind==="films"?D2.films:S.dt.kind==="persos"?D2.persos:D2.films.concat(D2.persos);return fresh("dt",w.map((_,i)=>i),i=>hid(w[i])).reverse().map(i=>w[i])}
 function dtTurn(){const T2=S.dt,team=T2.teams[T2.t];const g=team[T2.r%team.length];return{team,g,others:team.filter(x=>x!==g)}}
-function dtNextWord(){const T2=S.dt;if(!T2.pool.length)T2.pool=dtWords();T2.word=T2.pool.pop()}
+function dtNextWord(){const T2=S.dt;if(!T2.pool.length)T2.pool=dtWords();T2.word=T2.pool.pop();dtShown=performance.now();markSeen("dt",[T2.word],w=>hid(w))}
 function dtStop(){clearInterval(dtTick);dtTick=null;$("dt").classList.remove("full","ok","ko")}
 function dtCount(){
   const T2=S.dt;T2.ph="count";T2.cd=3;draw();
   clearInterval(dtTick);dtTick=setInterval(()=>{T2.cd--;if(T2.cd<=0){clearInterval(dtTick);dtPlay()}else draw()},1000);
 }
 function dtPlay(){
-  const T2=S.dt;T2.ph="play";T2.left=T2.dur;T2.found=[];T2.passed=[];dtNextWord();calib=null;armed=true;draw();
-  setTimeout(()=>{calib=null},50);
+  const T2=S.dt;T2.ph="play";T2.left=T2.dur;T2.found=[];T2.passed=[];dtNextWord();calib=null;calS=[];sm=null;armed=true;beyond=0;dtLast=0;draw();
   dtTick=setInterval(()=>{T2.left--;if(T2.left<=0){dtEndTurn()}else{const b=document.querySelector(".dtbar i");if(b)b.style.width=(T2.left/T2.dur*100)+"%";const t=document.querySelector(".dtbar b");if(t)t.textContent=T2.left+" s"}},1000);
 }
 function dtAct(ok){
-  const T2=S.dt;if(T2.ph!=="play")return;
+  const T2=S.dt,now=performance.now();if(T2.ph!=="play")return;
+  /* anti double-déclenchement : un mot doit rester affiché un instant avant de compter */
+  if(now-dtLast<900||now-dtShown<600)return;dtLast=now;
   (ok?T2.found:T2.passed).push(T2.word);play(ok?"good":"bad");
   const el=$("dt");el.classList.remove("ok","ko");void el.offsetWidth;el.classList.add(ok?"ok":"ko");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("ok","ko"),350);
   dtNextWord();draw();
@@ -41,10 +42,17 @@ async function dtAskMotion(){
     const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
     const sg=(ios?-1:1)*(S.dt.inv?-1:1);
     const n=Math.hypot(a.x,a.y,a.z)||1,v=sg*Math.asin(Math.max(-1,Math.min(1,a.z/n)))*57.3;
-    if(calib==null){calib=v;return}
-    const dv=v-calib;
-    if(!armed){if(Math.abs(dv)<15)armed=true;return}
-    if(dv<-40){armed=false;dtAct(true)}else if(dv>40){armed=false;dtAct(false)}
+    sm=sm==null?v:sm*.7+v*.3; /* lissage : ignore les secousses */
+    const now=performance.now();
+    /* calibrage sur la position de départ (téléphone sur le front) */
+    if(calib==null){calS.push(sm);if(calS.length>=8){const c=calS.slice().sort((x,y)=>x-y);calib=c[c.length>>1]}return}
+    const dv=sm-calib;
+    if(!armed){if(Math.abs(dv)<20){armed=true;beyond=0}return}
+    const dir=dv<-35?1:dv>35?-1:0;
+    if(!dir||now-dtLast<900||now-dtShown<600){beyond=0;return}
+    /* l'inclinaison doit être tenue un court instant */
+    if(!beyond){beyond=now;return}
+    if(now-beyond>160){armed=false;beyond=0;dtAct(dir>0)}
   };addEventListener("devicemotion",mot)}
 }
 function drawDt(){
@@ -72,7 +80,7 @@ function drawDt(){
   }
   if(T2.ph==="count"){b.innerHTML=`<div class="dtw"><p class="lead">Téléphone sur le front !</p><div class="cd">${T2.cd}</div></div>`;return}
   if(T2.ph==="play"){
-    b.innerHTML=`<div class="dtbar"><span>✓ ${T2.found.length}</span><div><i style="width:${T2.left/T2.dur*100}%"></i></div><b>${T2.left} s</b></div><div class="dtw"><div class="w">${esc(T2.word)}</div></div><div class="zones"><button class="n" data-a="no">⬆️ Passer</button><button class="y" data-a="yes">Trouvé ✓</button></div>`;
+    b.innerHTML=`<div class="dtbar"><span>✓ ${T2.found.length}</span><div><i style="width:${T2.left/T2.dur*100}%"></i></div><b>${T2.left} s</b></div><div class="dtw"><div class="w">${esc(T2.word)}</div></div>${hasMotion&&!T2.btns?'<div class="acts" style="margin:0"><button data-a="btns" style="opacity:.75">Inclinaison active · afficher les boutons</button></div>':'<div class="zones"><button class="n" data-a="no">⬆️ Passer</button><button class="y" data-a="yes">Trouvé ✓</button></div>'}`;
     return;
   }
   if(T2.ph==="turnEnd"){
@@ -94,6 +102,7 @@ $("dtb").addEventListener("click",async e=>{
   else if(a==="setup"){T2.ph="setup";draw()}
   else if(a==="start"||a==="restart"){Object.assign(T2,{ph:"ready",t:0,r:0,sc:T2.teams.map(()=>0),pool:dtWords()});draw();scrollTo(0,0)}
   else if(a==="go"){await dtAskMotion();dtCount()}
+  else if(a==="btns"){T2.btns=true;draw()}
   else if(a==="yes")dtAct(true);
   else if(a==="no")dtAct(false);
   else if(a==="next")dtAdvance();
