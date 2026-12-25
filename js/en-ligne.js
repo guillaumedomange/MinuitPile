@@ -11,8 +11,9 @@ const CODEA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 /* la 1re lettre du code dit quel relais l'hôte utilise, pour que les invités aillent au même */
 const brokerOf=c=>CODEA.indexOf(c[0])%BROKERS.length;
 const TOP=c=>"disneyquiz/v2/"+c;
-/* identifiant du joueur : propre à l'onglet (deux onglets = deux joueurs), gardé si on recharge */
-const onPid=()=>{let id=null;try{id=sessionStorage.getItem("dq-pid")}catch(e){}if(!id){id=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem("dq-pid",id)}catch(e){}}return id};
+/* identifiant du joueur : propre à l'onglet (deux onglets = deux joueurs), gardé si on recharge.
+   Aussi gardé en mémoire (ON.pid) : certains navigateurs ouverts par un scanner de QR code bloquent sessionStorage. */
+const onPid=()=>{if(ON.pid)return ON.pid;let id=null;try{id=sessionStorage.getItem("dq-pid")}catch(e){}if(!id){id=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem("dq-pid",id)}catch(e){}}return ON.pid=id};
 const onURL=()=>location.origin+location.pathname+"?salle="+ON.code;
 const WHAT=k=>k==="films"?"film":k==="persos"?"personnage":"film ou personnage";
 function onOK(){return typeof mqtt!=="undefined"&&typeof WebSocket!=="undefined"}
@@ -297,8 +298,9 @@ function onCount(v){
   if(!v.left)return;let l=v.left;const t=LV[v.lvl].t;
   ON.cd=setInterval(()=>{l=Math.max(0,l-1);const bi=$("ontb"),bt=$("ontt");if(bi)bi.style.width=l/t*100+"%";if(bt)bt.textContent=l+" s";if(!l)clearInterval(ON.cd)},1000);
 }
+/* marge blanche de 4 cases tout autour (4 × 6 = 24) : la norme des QR codes, sans elle certains téléphones ne le lisent pas */
 function onQR(){
-  try{const q=qrcode(0,"M");q.addData(onURL());q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){return "<p>QR code indisponible</p>"}
+  try{const q=qrcode(0,"M");q.addData(onURL());q.make();return q.createSvgTag({cellSize:6,margin:24,scalable:true})}catch(e){return "<p>QR code indisponible</p>"}
 }
 $("onb").addEventListener("submit",e=>{e.preventDefault();
   const c=$("oncode")?$("oncode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""):ON.joinCode,n=$("onname").value.trim(),er=$("onerr");
