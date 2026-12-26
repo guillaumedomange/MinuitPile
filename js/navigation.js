@@ -7,7 +7,7 @@ function closeAsk(){$("conf").hidden=true;confYes=null}
 function back(){
   const sc=S.scr;
   if(sc==="online"){if(ON.role&&ON.view&&!["error","lost"].includes(ON.view.scr))return ask("Quitter la partie en ligne ?",onLeave);return onLeave()}
-  if(sc==="hello")return go("splash");
+  if(sc==="hello"||sc==="scores")return go("splash");
   if(sc==="modes")return go("hello");
   if(sc==="menu"||sc==="recap")return go(sc==="menu"?"modes":"menu");
   if(sc==="play")return ask("Quitter la partie ?",()=>go("menu"));

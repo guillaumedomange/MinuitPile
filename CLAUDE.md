@@ -55,7 +55,7 @@ Règles importantes :
   `<script>` dans `index.html` compte. Un nouveau fichier JS doit être ajouté à `index.html` au bon endroit
   **et** à la liste `FILES` de `sw.js`.
 - Pas de framework, pas de bundler : garde du JS « vanilla » lisible.
-- Écrans : `S.scr` vaut `splash | hello | modes | menu | play | recap | imp | dt | online`.
+- Écrans : `S.scr` vaut `splash | hello | modes | menu | play | recap | imp | dt | online | scores`.
   `draw()` choisit l'écran, `show(id)` affiche la bonne section, `go(scr)` change d'écran.
   Pense à gérer le nouvel écran dans `back()` (navigation.js) si tu en ajoutes un.
 - Tout texte venant des données ou des joueurs passe par `esc()` avant d'aller dans du HTML.
@@ -100,7 +100,7 @@ Ne fonctionne qu'en HTTPS (le site github.io) ; sur iPhone une autorisation est 
 - `sw.js` met le jeu en cache (réponse immédiate depuis le cache, mise à jour en arrière-plan).
   Les `.mp3` ne passent pas par le cache.
 - Tout nouveau fichier du jeu → l'ajouter à `FILES` dans `sw.js`.
-- Pour une grosse mise à jour, incrémenter `CACHE` (`"dq-v4"` → `"dq-v5"`) pour forcer le rechargement de tout.
+- Pour une grosse mise à jour, incrémenter `CACHE` (`"dq-v5"` → `"dq-v6"`) pour forcer le rechargement de tout.
 
 ## Avant de dire « c'est fait »
 - Ouvrir le jeu en local et essayer le parcours modifié (au moins : accueil → joueurs → mode → partie → résultats).

@@ -1,23 +1,28 @@
 // affichage.js — Affichage des écrans : accueil, joueurs, modes, menu, partie, résultats
 
 /* ---------- affichage ---------- */
-function show(s){for(const x of["splash","hello","modes","menu","game","recap","imp","dt","online"])$(x).hidden=x!==s;$("hdr").hidden=s==="splash";$("back").hidden=$("topbar").hidden=s==="splash"}
+function show(s){for(const x of["splash","hello","modes","menu","game","recap","imp","dt","online","scores"])$(x).hidden=x!==s;$("hdr").hidden=s==="splash";$("back").hidden=$("topbar").hidden=s==="splash"}
 function names(){return P().map((n,i)=>`${dot(i)}<b>${esc(n)}</b>`).join(" · ")}
-function board(){
-  const b=LS.get("dq-best",[]),d=LS.get("dq-sd",[]);
-  $("lb").innerHTML=(b.length?`<h3>Meilleurs scores au quiz sur cet appareil</h3><ol>${b.slice(0,5).map(r=>`<li><b>${esc(r.n)}</b> — ${esc(r.s)}/${esc(r.t)} <span>(${esc(r.l)} · ${esc(r.c)})</span></li>`).join("")}</ol>`:"")+(d.length?`<h3 style="margin-top:14px">☠️ Records en mort subite</h3><ol>${d.slice(0,5).map(r=>`<li><b>${esc(r.n)}</b> — ${esc(r.s)} d'affilée <span>(${esc(r.c)})</span></li>`).join("")}</ol>`:"");
+function drawScores(){
+  show("scores");
+  const b=LS.get("dq-best",[]).slice(0,10),d=LS.get("dq-sd",[]).slice(0,10);
+  const liste=(titre,l,pts)=>l.length?`<h3>${titre}</h3><ol>${l.map(r=>`<li><b>${esc(r.n)}</b> — ${pts(r)}</li>`).join("")}</ol>`:"";
+  $("lb").innerHTML=(liste("✨ Meilleurs scores au quiz",b,r=>`${esc(r.s)}/${esc(r.t)} <span>(${esc(r.l)} · ${esc(r.c)})</span>`)
+    +liste("☠️ Records en mort subite",d,r=>`${esc(r.s)} d'affilée <span>(${esc(r.c)})</span>`)
+    ||"<p>Aucun score pour l'instant. Joue une partie de Quiz pour voir tes résultats ici !</p>")
+    +'<p class="hint">Les scores sont gardés sur cet appareil.</p>';
 }
 function drawHello(){
   show("hello");
   $("plist").innerHTML=P().map((n,i)=>`<div class="pl">${dot(i)}<input id="p${i}" data-i="${i}" maxlength="20" placeholder="Prénom du joueur ${i+1}" value="${esc(n)}" aria-label="Prénom du joueur ${i+1}">${P().length>1?`<button type="button" data-x="${i}" aria-label="Retirer ce joueur">×</button>`:""}</div>`).join("");
   $("addp").hidden=P().length>=10;
-  board();
 }
 function draw(){
   $("tagline").textContent=S.scr==="play"||S.scr==="recap"?(S.mode==="tp"?"Tu préfères… · pas le droit de répondre « les deux » !":"Quiz · 1 point par bonne réponse"):"Es-tu un(e) vrai(e) fan de Disney ?";
   if(S.scr==="splash"){show("splash");return deco()}
   $("deco").innerHTML="";
   if(S.scr==="hello")return drawHello();
+  if(S.scr==="scores")return drawScores();
   const multi=P().length>1;
   if(S.scr==="modes"){
     show("modes");$("hi1").innerHTML=(multi?"Joueurs : ":"Joueur : ")+names();

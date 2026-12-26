@@ -7,6 +7,7 @@ $("addp").addEventListener("click",()=>{if(P().length<10){S.players.push("");dra
 $("hf").addEventListener("submit",e=>{e.preventDefault();const ps=P().map(n=>n.trim()).filter(Boolean);$("herr").hidden=!!ps.length;if(!ps.length)return;S.players=ps;S.isc=null;LS.set("dq-players",ps);go("modes")});
 $("chg").addEventListener("click",()=>go("hello"));
 $("play").addEventListener("click",()=>go("hello"));
+$("scbtn").addEventListener("click",()=>go("scores"));
 document.querySelector(".modes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.m==="dt"){dtSetup();go("dt");return}if(b.dataset.m==="im"){S.imp={ph:"setup",kind:S.imp?.kind||"films",hard:!!S.imp?.hard};if(!S.isc||S.isc.length!==P().length)S.isc=P().map(()=>0);go("imp");return}S.mode=b.dataset.m;go("menu")});
 $("tomodes").addEventListener("click",()=>go("modes"));
 $("lvls").addEventListener("click",e=>{const b=e.target.closest("button");if(b){S.lvl=+b.dataset.l;draw()}});
