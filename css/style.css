@@ -35,6 +35,7 @@ main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:28px 16p
 #topbar:not([hidden])~main{padding-top:80px}
 #topbar{position:fixed;inset:0 0 auto;height:66px;z-index:15;display:grid;place-items:center;background:#11174a;border-bottom:1px solid #39417f;color:var(--gold);font:700 clamp(17px,4.6vw,26px)/1 "Cinzel Decorative",serif}
 body:has(#dt.full) #topbar{display:none}
+#legal{position:fixed;left:0;right:0;bottom:0;margin:0;padding:6px 12px calc(6px + env(safe-area-inset-bottom));font-size:12px;line-height:1.3;text-align:center;color:#e4e0ff;background:#0b1038b3}
 #deco{position:absolute;inset:0 0 auto;z-index:0;overflow:hidden;pointer-events:none}
 #deco svg{position:absolute}
 #deco .lant{animation:flotte 7s ease-in-out infinite}

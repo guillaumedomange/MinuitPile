@@ -101,7 +101,7 @@ Ne fonctionne qu'en HTTPS (le site github.io) ; sur iPhone une autorisation est 
 - `sw.js` met le jeu en cache (réponse immédiate depuis le cache, mise à jour en arrière-plan).
   Les `.mp3` ne passent pas par le cache.
 - Tout nouveau fichier du jeu → l'ajouter à `FILES` dans `sw.js`.
-- **À chaque publication, incrémenter `CACHE`** (`"dq-v8"` → `"dq-v9"`…) : le nouveau service worker télécharge tout,
+- **À chaque publication, incrémenter `CACHE`** (`"dq-v9"` → `"dq-v10"`…) : le nouveau service worker télécharge tout,
   puis la page se recharge seule si elle est sur l'accueil (js/appli.js), sinon au retour sur l'accueil.
 
 ## Avant de dire « c'est fait »
