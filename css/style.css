@@ -107,12 +107,12 @@ h1{font:700 clamp(32px,6.4vw,52px)/1.05 "Cinzel Decorative",serif;margin:0;color
 .len{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-10px 0 24px;color:var(--mut)}
 .len button{min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff0d;font-weight:700}
 .len button.on{background:#fff;color:#1a1440}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}
 .cat{border:1px solid #ffffff2e;background:#ffffff0d;border-radius:16px;padding:16px 14px;text-align:start;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s,background .15s}
 .cat:hover{transform:translateY(-3px);background:#ffffff1c}
 .cat b{font-size:17px}
 .cat span{font-size:13px;color:var(--mut)}
-.cat.all{background:linear-gradient(135deg,var(--gold),#ffb36b);color:#1a1440;border:0}
+.cat.all{grid-column:1/-1;background:linear-gradient(135deg,var(--gold),#ffb36b);color:#1a1440;border:0}
 .cat.all span{color:#3a2f60}
 @media(max-width:600px){.lvls{grid-template-columns:repeat(2,minmax(0,1fr))}.lvl.sd{grid-column:1/-1}}
 

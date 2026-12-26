@@ -99,7 +99,7 @@ Ne fonctionne qu'en HTTPS (le site github.io) ; sur iPhone une autorisation est 
 - `sw.js` met le jeu en cache (réponse immédiate depuis le cache, mise à jour en arrière-plan).
   Les `.mp3` ne passent pas par le cache.
 - Tout nouveau fichier du jeu → l'ajouter à `FILES` dans `sw.js`.
-- Pour une grosse mise à jour, incrémenter `CACHE` (`"dq-v2"` → `"dq-v3"`) pour forcer le rechargement de tout.
+- Pour une grosse mise à jour, incrémenter `CACHE` (`"dq-v3"` → `"dq-v4"`) pour forcer le rechargement de tout.
 
 ## Avant de dire « c'est fait »
 - Ouvrir le jeu en local et essayer le parcours modifié (au moins : accueil → joueurs → mode → partie → résultats).

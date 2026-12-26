@@ -98,7 +98,7 @@ Le jeu retient (sur chaque téléphone) les questions, dilemmes, paires de l'Imp
 | `dt` | Devine-tête | `"persos": ["Olaf", "Stitch", …]` |
 
 Pour le quiz :
-- `c` = catégorie : `heros`, `mechants`, `pixar`, `classiques`, `acolytes`, `musique`, `lieux`, `coulisses`
+- `c` = catégorie : `heros`, `mechants`, `pixar`, `classiques`, `acolytes`, `musique`, `lieux`, `coulisses`, `annees90`, `recents`, `objets`, `parcs`
 - `l` = niveau : 1 Débutant, 2 Medium, 3 Pro, 4 Expert
 - `t` = type :
   - `qcm`, `emoji` (q = émojis), `perso` (q = description) → `a` + 3 mauvaises réponses dans `w`
