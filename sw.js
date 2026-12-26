@@ -1,6 +1,6 @@
 // sw.js — Service worker : garde le jeu en mémoire pour qu'il s'ouvre vite et marche sans connexion.
-// Change CACHE (dq-v2, dq-v3…) si tu veux forcer tout le monde à recharger tous les fichiers.
-const CACHE = "dq-v6";
+// À CHAQUE publication, change CACHE (dq-v7 → dq-v8…) : les téléphones passent alors tout de suite à la nouvelle version.
+const CACHE = "dq-v7";
 const FILES = [
   "./",
   "assets/icons/apple-touch-icon.png",
@@ -34,17 +34,22 @@ const FILES = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: "reload" = toujours les fichiers du site, jamais une vieille copie du navigateur
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+    await self.clients.claim();
+    // Jusqu'à dq-v6, la page ne savait pas se recharger seule (js/appli.js s'en charge maintenant).
+    if (keys.some(k => /^dq-v[1-6]$/.test(k)))
+      (await self.clients.matchAll({ type: "window" })).forEach(c => c.navigate(c.url).catch(() => {}));
+  })());
 });
 
-// Réponse immédiate depuis le cache, puis mise à jour en arrière-plan (la nouvelle version
-// s'affiche à l'ouverture suivante). Les connexions de la partie en ligne ne passent pas par ici.
+// Réponse immédiate depuis le cache, puis mise à jour en arrière-plan. Les connexions de la partie en ligne ne passent pas par ici.
 self.addEventListener("fetch", e => {
   const req = e.request;
   const url = new URL(req.url);
@@ -53,7 +58,7 @@ self.addEventListener("fetch", e => {
   const key = req.mode === "navigate" ? "./" : req;
   e.respondWith(caches.open(CACHE).then(async cache => {
     const hit = await cache.match(key, { ignoreSearch: req.mode === "navigate" });
-    const net = fetch(req).then(res => {
+    const net = fetch(req.mode === "navigate" ? req : new Request(req, { cache: "no-cache" })).then(res => {
       if (res.status === 200) cache.put(key, res.clone());
       return res;
     }).catch(() => hit);

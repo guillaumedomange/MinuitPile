@@ -80,8 +80,7 @@ Sur le site en ligne, le jeu peut être ajouté à l'écran d'accueil :
 - **Android / Chrome** : bouton « 📲 Installer l'appli » sur l'écran d'accueil du jeu (ou menu ⋮ → Installer l'application).
 - **iPhone / Safari** : bouton Partager → « Sur l'écran d'accueil ».
 
-Après une mise à jour, l'appli affiche la nouvelle version à l'ouverture suivante.
-Pour forcer tout le monde à tout recharger, change `CACHE = "dq-v1"` en `"dq-v2"` dans `sw.js`.
+À chaque mise à jour, augmente le numéro de `CACHE` dans `sw.js` (`"dq-v7"` → `"dq-v8"`) : les téléphones passent à la nouvelle version quelques secondes après l'ouverture.
 Si tu ajoutes un fichier au jeu, ajoute-le aussi à la liste `FILES` de `sw.js`.
 
 ## Variété

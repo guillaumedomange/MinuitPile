@@ -20,7 +20,7 @@ Le dossier `.venv/` n'est pas utilisé par le jeu (ignoré par Git).
 Il n'y a **aucune étape de build** : les fichiers du dépôt sont servis tels quels.
 1. Commit (messages en français, courts et clairs).
 2. `git push` → GitHub Pages republie le site en 1 à 2 minutes.
-3. Les téléphones qui ont installé l'appli reçoivent la mise à jour à l'ouverture suivante (voir « Appli installable »).
+3. Les téléphones passent seuls à la nouvelle version quelques secondes après l'ouverture, si `CACHE` a été incrémenté (voir « Appli installable »).
 Demande avant de pousser si l'utilisateur ne l'a pas demandé : le push publie le site pour tout le monde.
 
 ## Organisation du code
@@ -100,7 +100,8 @@ Ne fonctionne qu'en HTTPS (le site github.io) ; sur iPhone une autorisation est 
 - `sw.js` met le jeu en cache (réponse immédiate depuis le cache, mise à jour en arrière-plan).
   Les `.mp3` ne passent pas par le cache.
 - Tout nouveau fichier du jeu → l'ajouter à `FILES` dans `sw.js`.
-- Pour une grosse mise à jour, incrémenter `CACHE` (`"dq-v6"` → `"dq-v7"`) pour forcer le rechargement de tout.
+- **À chaque publication, incrémenter `CACHE`** (`"dq-v7"` → `"dq-v8"`…) : le nouveau service worker télécharge tout,
+  puis la page se recharge seule si elle est sur l'accueil (js/appli.js), sinon au retour sur l'accueil.
 
 ## Avant de dire « c'est fait »
 - Ouvrir le jeu en local et essayer le parcours modifié (au moins : accueil → joueurs → mode → partie → résultats).
