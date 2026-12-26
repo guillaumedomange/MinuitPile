@@ -1,11 +1,11 @@
 # Minuit Pile (ex-DisneyQuiz) — notes pour Claude Code
 
-Le jeu s'appelle « Minuit Pile » à l'écran. Le dépôt, l'adresse du site, le sujet MQTT `disneyquiz/…` et les clés `dq-*`
-gardent l'ancien nom : les changer casserait les liens, les parties en ligne et les scores déjà enregistrés.
+Le jeu s'appelle « Minuit Pile » à l'écran. Le dossier sur l'ordinateur, le sujet MQTT `disneyquiz/…` et les clés `dq-*`
+gardent l'ancien nom : les changer casserait les parties en ligne et les scores déjà enregistrés.
 
 Jeu de fans Disney & Pixar (non officiel, non affilié à Disney), en français, à jouer seul ou entre amis.
-Site en ligne : https://guillaumedomange.github.io/DisneyQuiz/ (GitHub Pages, branche `main`, dossier racine).
-Dépôt : https://github.com/guillaumedomange/DisneyQuiz
+Site en ligne : https://guillaumedomange.github.io/MinuitPile/ (GitHub Pages, branche `main`, dossier racine).
+Dépôt : https://github.com/guillaumedomange/MinuitPile
 
 ## À savoir sur l'utilisateur
 - Réponds **en français**. L'utilisateur est étudiant ; il connaît un peu le web (cours de dev web, Django)
