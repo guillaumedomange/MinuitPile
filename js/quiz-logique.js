@@ -11,13 +11,18 @@ function txt(q,r){
 function sol(q){if(q.t==="vf")return q.a?"Vrai":"Faux";if(q.t==="ordre")return q.items.map(x=>`${x.n} (${x.y})`).join(" → ");return q.a}
 
 /* ---------- partie ---------- */
+/* mort subite : questions rangées par niveau, puis tirage au niveau d (ou au plus proche s'il n'en reste plus) */
+function sdPools(ids){const p={1:[],2:[],3:[],4:[]};fresh("qz",ids,FK.qz).reverse().forEach(i=>p[DATA.qz[i].l].push(i));return p}
+function sdTake(pools,d){
+  const x=[d,d-1,d-2,d-3,d+1,d+2,d+3].find(x=>pools[x]&&pools[x].length);if(!x)return null;
+  const q=pools[x].pop();markSeen("qz",[q],FK.qz);return q;
+}
 function sdPick(){
-  const d=SDL(),tries=[d,d-1,d-2,d-3,d+1,d+2,d+3].filter(x=>x>=1&&x<=4);
-  for(const x of tries){const a=S.pools[x];if(a&&a.length){const q=a.pop();markSeen("qz",[q],FK.qz);S.order.push(q);S.opts.push(shuffle([0,1,2,3]));S.k=S.order.length-1;return true}}
-  return false;
+  const q=sdTake(S.pools,SDL());if(q==null)return false;
+  S.order.push(q);S.opts.push(shuffle([0,1,2,3]));S.k=S.order.length-1;return true;
 }
 function deal(cat){
-  if(SD()){const all=fresh("qz",pool(cat),FK.qz).reverse(),pools={1:[],2:[],3:[],4:[]};all.forEach(i=>pools[D()[i].l].push(i));
+  if(SD()){const pools=sdPools(pool(cat));
     Object.assign(S,{scr:"play",cat,order:[],opts:[],pools,k:0,alive:P().map(()=>true),pos:0,turn:0,cur:[],sel:null,shown:false,hist:[],saved:false,revealed:false});
     sdPick();S.left=T();return}
   let order=fresh(S.mode,pool(cat),FK[S.mode]);const np=P().length;

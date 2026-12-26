@@ -1,11 +1,11 @@
-// en-ligne.js — Partie en ligne : salon avec QR code, chacun joue sur son téléphone (Quiz et Imposteur)
+// en-ligne.js — Partie en ligne : salon avec QR code, chacun joue sur son téléphone (Quiz, Mort subite et Imposteur)
 
 /* ---------- partie en ligne (QR code) ---------- */
 /* L'hôte garde tout l'état de la partie et envoie à chaque téléphone ce qu'il doit voir.
    Les téléphones envoient seulement leurs actions (réponse, vote…).
    Les messages passent par un relais public (MQTT sur WebSocket) : ça marche entre réseaux
    différents (4G, Wi-Fi…), et on se reconnecte tout seul si l'appli passe en arrière-plan. */
-const ON={role:null,cli:null,code:null,H:null,view:null,tick:null,cd:null,lock:null,lastScr:"",joinCode:null,seq:0,lastHost:0,away:false};
+const ON={role:null,cli:null,code:null,H:null,view:null,tick:null,cd:null,lock:null,lastScr:"",joinCode:null,seq:0,lastHost:0,away:false,end:0,endK:""};
 const BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081"];
 const CODEA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 /* la 1re lettre du code dit quel relais l'hôte utilise, pour que les invités aillent au même */
@@ -19,6 +19,12 @@ const WHAT=k=>k==="films"?"film":k==="persos"?"personnage":"film ou personnage";
 function onOK(){return typeof mqtt!=="undefined"&&typeof WebSocket!=="undefined"}
 function onWake(){try{navigator.wakeLock?.request("screen").then(l=>ON.lock=l).catch(()=>{})}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ON.role)onWake()});
+/* nouvelle vue reçue : on note l'heure de fin du chrono sur CE téléphone, pour que redessiner l'écran ne le relance pas */
+function onView(v){
+  const k=[v.scr,v.g,v.n].join("|"),e=v.ms!=null?Date.now()+v.ms:v.left?Date.now()+v.left*1000:0;
+  ON.end=e&&ON.end&&k===ON.endK?Math.min(ON.end,e):e;ON.endK=k;ON.view=v;
+}
+const onLeft=()=>Math.max(0,Math.ceil((ON.end-Date.now())/1000));
 function onErr(msg){ON.view={scr:"error",msg};S.scr="online";draw()}
 function mqConnect(url){
   return new Promise((res,rej)=>{
@@ -80,7 +86,7 @@ function sendView(i){const H=ON.H,p=H.players[i],v=viewFor(i);v.seq=p.seq=++H.se
 function onSend(m){if(ON.role==="host")onAct(0,m);else gSend(m)}
 function onPush(){
   const H=ON.H;if(!H)return;
-  H.players.forEach((p,i)=>{if(i===0){ON.view=viewFor(0);if(S.scr==="online")onRender()}else if(ON.cli)sendView(i)});
+  H.players.forEach((p,i)=>{if(i===0){onView(viewFor(0));if(S.scr==="online")onRender()}else if(ON.cli)sendView(i)});
 }
 const onlineIds=()=>ON.H.players.map((p,i)=>p.on?i:-1).filter(i=>i>=0);
 function onAct(i,m){
@@ -97,7 +103,7 @@ function onAct(i,m){
     if(m.t==="endvote"&&g&&g.type==="imp"&&g.ph==="vote")return impTally();
   }
   if(!g)return;
-  if(g.type==="qz"&&m.t==="ans"&&!g.done&&g.ids.includes(i)&&g.ans[i]==null){
+  if(g.type==="qz"&&m.t==="ans"&&!g.done&&!g.show&&(g.alive||g.ids).includes(i)&&g.ans[i]==null){
     const q=DATA.qz[g.order[g.pos]],perm=g.opts[g.pos];let v=m.v;
     if(q.t==="vf")v=!!v;
     else if(q.t==="ordre"){if(!Array.isArray(v)||v.length!==4||new Set(v).size!==4||v.some(j=>!(j>=0&&j<4)))return;v=v.map(j=>perm[j])}
@@ -113,25 +119,53 @@ function onAct(i,m){
 /* passe à la suite quand tous les joueurs encore connectés ont répondu */
 function onCheck(){
   const H=ON.H,g=H&&H.g;if(!g)return;
-  const live=g.ids.filter(k=>H.players[k].on);
-  if(g.type==="qz"&&!g.done&&live.every(k=>g.ans[k]!=null)){const pos=g.pos;setTimeout(()=>qzNext(pos),900)}
+  const live=(g.alive||g.ids).filter(k=>H.players[k].on);
+  if(g.type==="qz"&&!g.done&&!g.show&&live.every(k=>g.ans[k]!=null)){const pos=g.pos;setTimeout(()=>{if(H.g===g)g.sd?sdEnd(pos):qzNext(pos)},900)}
   if(g.type==="imp"&&g.ph==="role"&&live.every(k=>g.ready[k])){g.ph="talk";onPush()}
   if(g.type==="imp"&&g.ph==="vote"&&live.every(k=>g.votes[k]!=null))impTally();
 }
 function qzStart(){
   const H=ON.H,st=H.set,ids=onlineIds();
+  if(st.lvl===4)return sdStart(ids);
   let pool=DATA.qz.map((q,i)=>i).filter(i=>DATA.qz[i].l===st.lvl+1&&(st.cat==="tout"||DATA.qz[i].c===st.cat));
   let order=fresh("qz",pool,FK.qz).slice(0,st.n);markSeen("qz",order,FK.qz);order=shuffle(order);
-  H.g={type:"qz",ids,order,opts:order.map(()=>shuffle([0,1,2,3])),pos:0,ans:{},hist:[],lvl:st.lvl,cat:st.cat,deadline:0,done:false};
+  H.g={type:"qz",id:Date.now(),ids,order,opts:order.map(()=>shuffle([0,1,2,3])),pos:0,ans:{},hist:[],lvl:st.lvl,cat:st.cat,deadline:0,done:false};
   qzArm();onPush();
 }
-function qzArm(){const g=ON.H.g,t=LV[g.lvl].t||0;g.deadline=t?Date.now()+t*1000+800:0}
+/* chrono de la question en cours (0 = pas de chrono) ; 800 ms de marge pour le temps de trajet des messages */
+const qzT=g=>g.sd?sdTime(sdLvl(g.pos)):LV[g.lvl].t||0;
+function qzArm(){const g=ON.H.g,t=qzT(g);g.deadline=t?Date.now()+t*1000+800:0}
 function qzNext(pos){
   const g=ON.H.g;if(!g||g.type!=="qz"||g.done||g.pos!==pos)return;
+  if(g.sd)return g.show?sdGo():sdEnd(pos);
   g.ids.forEach(k=>{if(g.ans[k]==null)g.ans[k]=-1});
   g.hist.push({i:g.order[g.pos],r:{...g.ans}});g.pos++;g.ans={};
   if(g.pos>=g.order.length){g.done=true;g.stamp=Date.now()}else qzArm();
   onPush();
+}
+/* ----- mort subite : même question pour tous, une erreur (ou pas de réponse) = éliminé ----- */
+function sdStart(ids){
+  const H=ON.H,cat=H.set.cat,pools=sdPools(DATA.qz.map((q,i)=>i).filter(i=>cat==="tout"||DATA.qz[i].c===cat));
+  H.g={type:"qz",sd:true,id:Date.now(),ids,alive:ids.slice(),pools,order:[],opts:[],pos:0,ans:{},hist:[],lvl:4,cat,deadline:0,done:false,show:false,fell:[]};
+  sdDeal();onPush();
+}
+function sdDeal(){
+  const g=ON.H.g,q=sdTake(g.pools,sdLvl(g.pos));if(q==null)return false;
+  g.order.push(q);g.opts.push(shuffle([0,1,2,3]));g.ans={};g.show=false;qzArm();return true;
+}
+const sdOver=g=>!g.alive.length||(g.ids.length>1&&g.alive.length<=1);
+/* fin d'une question : on montre la bonne réponse et les éliminés pendant quelques secondes */
+function sdEnd(pos){
+  const g=ON.H&&ON.H.g;if(!g||!g.sd||g.done||g.show||g.pos!==pos)return;
+  const q=DATA.qz[g.order[pos]];g.alive.forEach(k=>{if(g.ans[k]==null)g.ans[k]=-1});
+  g.hist.push({i:g.order[pos],r:{...g.ans}});
+  g.fell=g.alive.filter(k=>!right(q,g.ans[k]));g.alive=g.alive.filter(k=>!g.fell.includes(k));
+  g.show=true;g.deadline=Date.now()+5000;onPush();
+}
+function sdGo(){
+  const g=ON.H.g;
+  if(!sdOver(g)){g.pos++;if(sdDeal())return onPush()}
+  g.done=true;g.show=false;onPush();
 }
 function impStart2(){
   const H=ON.H,st=H.set,ids=onlineIds();if(ids.length<3)return;
@@ -160,12 +194,15 @@ function viewFor(i){
   if(g.type==="qz"){
     if(g.done){
       const rk=g.ids.map(k=>({k,n:nm(k),s:g.hist.filter(h=>right(DATA.qz[h.i],h.r[k])).length})).sort((a,b)=>b.s-a.s);
-      const mine=inG?g.hist.map(h=>{const q=DATA.qz[h.i];return {q:q.q,kind:q.t,ok:right(q,h.r[i]),a:txt(q,h.r[i]),sol:sol(q)}}):[];
-      return {...base,scr:"qzend",rk,mine,total:g.order.length,inG,lvl:g.lvl,cat:g.cat};
+      const mine=inG?g.hist.filter(h=>h.r[i]!=null).map(h=>{const q=DATA.qz[h.i];return {q:q.q,kind:q.t,ok:right(q,h.r[i]),a:txt(q,h.r[i]),sol:sol(q)}}):[];
+      return {...base,scr:"qzend",rk,mine,sd:!!g.sd,total:g.hist.length,inG,lvl:g.lvl,cat:g.cat};
     }
     const q=DATA.qz[g.order[g.pos]],perm=g.opts[g.pos],lab=[q.a].concat(q.w||[]);
+    const sd=g.sd?{sd:true,d:sdLvl(g.pos),out:inG&&!g.alive.includes(i),vies:g.ids.map(k=>({k,n:nm(k),al:g.alive.includes(k)}))}:{};
+    if(g.show)return {...base,...sd,scr:"sdshow",g:g.id,inG,kind:q.t,text:q.q,cat:q.c,lvl:g.lvl,n:g.pos+1,sol:sol(q),a:g.ans[i]!=null?txt(q,g.ans[i]):null,ok:g.ans[i]!=null&&right(q,g.ans[i]),fell:g.fell.map(nm),over:sdOver(g)};
+    const ms=g.deadline?Math.max(0,g.deadline-800-Date.now()):null;
     const opts=q.t==="vf"?null:q.t==="ordre"?perm.map(k=>q.items[k].n):perm.map(k=>lab[k]);
-    return {...base,scr:"qz",inG,kind:q.t,text:q.q,cat:q.c,opts,n:g.pos+1,total:g.order.length,done:g.ans[i]!=null,cnt:Object.keys(g.ans).length,need:g.ids.length,left:g.deadline?Math.max(0,Math.round((g.deadline-Date.now())/1000)):0,lvl:g.lvl};
+    return {...base,...sd,scr:"qz",g:g.id,ms,t:qzT(g),inG,kind:q.t,text:q.q,cat:q.c,opts,n:g.pos+1,total:g.order.length,done:g.ans[i]!=null,cnt:Object.keys(g.ans).length,need:(g.alive||g.ids).length,left:ms?Math.ceil(ms/1000):0,lvl:g.lvl};
   }
   const what=WHAT(g.kind);
   if(g.ph==="role")return {...base,scr:"imp-role",inG,word:!inG?null:i===g.bad?(g.hard?null:g.fake):g.word,evil:inG&&i===g.bad&&g.hard,what,ready:!!g.ready[i],cnt:Object.keys(g.ready).length,need:g.ids.length};
@@ -188,7 +225,7 @@ async function onJoin(code,name){
   cli.on("message",(t,buf)=>{
     let m;try{m=JSON.parse(buf.toString())}catch(e){return}
     ON.lastHost=Date.now();if(ON.away){ON.away=false;onRender()}
-    if(m.t==="view"){ON.seq=m.v.seq;ON.view=m.v;onRender()}
+    if(m.t==="view"){ON.seq=m.v.seq;onView(m.v);onRender()}
     else if(m.t==="who")gHello();
     else if(m.t==="closed"){onClose();ON.view={scr:"lost",closed:true};onRender()}
   });
@@ -244,16 +281,25 @@ function onRender0(){
       h+=v.ready?`<p class="lead">Les autres joueurs scannent ce QR code avec l'appareil photo de leur téléphone.</p><div class="qrbox">${onQR()}</div><p class="lead" style="margin-top:10px">Pas à côté de toi ? Envoie-leur le lien, ou donne-leur le code à taper dans « Rejoindre une partie » :<br><b class="code">${esc(v.code)}</b></p><div class="acts" style="margin-top:6px"><button data-a="share">📤 Partager</button><button data-a="copylink">🔗 Copier le lien</button><button data-a="copycode">Copier le code</button></div><p class="shared" id="shared"></p>`:wait("Création de la partie…");
       h+=`<h3 class="sec">Joueurs (${v.players.filter(p=>p.on).length})</h3>${plist}${chg}`;
       h+=`<div class="opts"><div><h3>Jeu</h3>${seg("game",[["qz","Quiz Disney"],["imp","L'Imposteur"]])}</div>`;
-      if(st.game==="qz")h+=`<div><h3>Niveau</h3>${seg("lvl",LV.slice(0,4).map((l,k)=>[k,l.n]))}</div><div><h3>Catégorie</h3>${seg("cat",[["tout","Toutes"]].concat(Object.entries(CATS.qz).map(([k,c])=>[k,c[0]])))}</div><div><h3>Questions</h3>${seg("n",[[10,"10"],[20,"20"],[50,"50"]])}</div>`;
+      if(st.game==="qz")h+=`<div><h3>Niveau</h3>${seg("lvl",LV.map((l,k)=>[k,l.n]))}</div><div><h3>Catégorie</h3>${seg("cat",[["tout","Toutes"]].concat(Object.entries(CATS.qz).map(([k,c])=>[k,c[0]])))}</div>${st.lvl===4?`<p class="lead" style="margin:0">Tout le monde a la même question. Une erreur et tu es éliminé·e : le dernier en vie gagne ! De plus en plus dur, avec un chrono à partir de la question 11.</p>`:`<div><h3>Questions</h3>${seg("n",[[10,"10"],[20,"20"],[50,"50"]])}</div>`}`;
       else h+=`<div><h3>Mots secrets</h3>${seg("kind",[["films","Films"],["persos","Personnages"],["mix","Mélange"]])}</div><div><h3>L'imposteur…</h3>${seg("hard",[["false","reçoit un mot proche"],["true","ne reçoit aucun mot"]])}</div>`;
       const n=v.players.filter(p=>p.on).length,okN=st.game==="qz"?n>=1:n>=3;
       h+=`</div><div class="acts"><button class="main" data-a="start" ${okN&&v.ready?"":"disabled"}>Lancer la partie ✦</button></div>${okN?"":`<p class="lead">Il faut au moins 3 joueurs connectés pour l'Imposteur.</p>`}`;
     }else h+=`<p class="lead">Tu es dans la partie <b>${esc(v.code)}</b> !</p>${plist}${chg}${wait("En attente que l'hôte lance la partie…")}`;
     b.innerHTML=h+board;return;
   }
-  if(v.scr==="qz"){
-    const hostBar=v.host?`<div class="acts"><button data-a="skip">Passer à la question suivante</button><button data-a="lobby">Arrêter la partie</button></div>`:"";
-    const top=`<div class="bar"><span>${esc(LV[v.lvl].n)} · ${esc(CATS.qz[v.cat][0])}</span><span>Question ${v.n} / ${v.total}</span></div><div class="prog"><i style="width:${(v.n-1)/v.total*100}%"></i></div>${v.left?`<div class="timer"><div><i id="ontb" style="width:${v.left/LV[v.lvl].t*100}%"></i></div><b id="ontt">${v.left} s</b></div>`:""}`;
+  if(v.scr==="qz"||v.scr==="sdshow"){
+    const show=v.scr==="sdshow",vies=v.sd&&v.vies.length>1?`<div class="alive" style="margin:0 0 14px">${v.vies.map(x=>`<span class="${x.al?"":"dead"}">${x.al?avatar(lk(x.k)):"☠️ "}${esc(x.n)}</span>`).join("")}</div>`:"";
+    const hostBar=v.host?`${v.sd&&!show?'<p class="lead" style="margin-bottom:0">Passer élimine ceux qui n\'ont pas encore répondu.</p>':""}<div class="acts"><button data-a="skip">${show?(v.over?"Voir les résultats":"Question suivante"):v.sd?"Passer":"Passer à la question suivante"}</button><button data-a="lobby">Arrêter la partie</button></div>`:"";
+    const top=`<div class="bar"><span>${esc(LV[v.lvl].n)}${v.sd?" · niveau "+esc(LVN[v.d-1]):""} · ${esc(CATS.qz[v.cat][0])}</span><span>Question ${v.n}${v.sd?"":" / "+v.total}</span></div><div class="prog"><i style="width:${v.sd?v.d/4*100:(v.n-1)/v.total*100}%"></i></div>${!show&&ON.end?`<div class="timer"><div><i id="ontb" style="width:${onLeft()/(v.t||LV[v.lvl].t)*100}%"></i></div><b id="ontt">${onLeft()} s</b></div>`:""}${vies}`;
+    if(show){
+      const moi2=!v.inG||v.a==null?"":v.ok?"Bien joué, tu restes en vie !":"Éliminé·e…",f=v.fell;
+      const t=moi2||(f.length?`${f.map(esc).join(", ")} ${f.length>1?"tombent":"tombe"} !`:"Tout le monde survit !");
+      b.innerHTML=top+`<h2>${t}</h2><div class="qcard" style="--c:${CATC[v.cat]}"><span class="kind">Bonne réponse</span><p class="${v.kind==="emoji"?"emo":""}">${esc(v.text)}</p></div><p class="lead"><b>${esc(v.sol)}</b></p>${v.a!=null&&!v.ok?`<p class="lead">Ta réponse : ${esc(v.a)}</p>`:""}${moi2&&v.vies.length>1?`<p class="lead">${f.length?(f.length>1?"Éliminés : ":"Éliminé·e : ")+f.map(esc).join(", "):"Personne n'est éliminé."}</p>`:""}<p class="lead">${v.over?"Place aux résultats…":"La suite arrive…"}</p>`+hostBar;
+      if(first){if(v.a!=null)play(v.ok?"good":"bad");scrollTo(0,0)}
+      return;
+    }
+    if(v.out){b.innerHTML=top+`<div class="qcard" style="--c:${CATC[v.cat]}"><span class="kind">${KIND[v.kind]}</span><p class="${v.kind==="emoji"?"emo":""}">${esc(v.text)}</p></div><p class="lead">Tu es éliminé·e, mais tu peux suivre la fin de la partie.<br>${v.cnt} / ${v.need} ont répondu</p>`+hostBar;onCount(v);return}
     if(!v.inG){b.innerHTML=top+wait("Partie en cours : tu joueras à la prochaine !")+hostBar;return}
     if(v.done){b.innerHTML=top+`<div class="qcard" style="--c:${CATC[v.cat]}"><span class="kind">Réponse envoyée ✓</span><p>On attend les autres…</p></div><p class="lead">${v.cnt} / ${v.need} ont répondu</p>`+hostBar;onCount(v);return}
     let ans="",cls="ans";
@@ -267,8 +313,8 @@ function onRender0(){
   if(v.scr==="qzend"){
     const best=v.rk.length?v.rk[0].s:0,top=v.rk.filter(x=>x.s===best),mineS=v.rk.find(x=>x.k===v.me);
     let h=`<h2>${top.length>1?"Égalité !":"Et le gagnant est…"}</h2><div class="gagne reveal">${top.map(x=>avatar(lk(x.k))).join("")}</div><div class="big reveal">${top.map(x=>esc(x.n)).join(" & ")}</div>`;
-    if(mineS)h+=`<p class="lead">Ton score : <b>${mineS.s} / ${v.total}</b></p>`;
-    h+=`<div class="podium">${v.rk.map(x=>{const r=v.rk.findIndex(y=>y.s===x.s)+1;return `<div class="pod${r===1?" first":""}"><span class="rk">${r}</span><div><div class="nm">${who(x.k,x.n)}</div><div class="bar2"><i style="width:${x.s/v.total*100}%;background:${COL[lk(x.k).c]}"></i></div></div><span class="pt">${x.s} / ${v.total}</span></div>`}).join("")}</div>`;
+    if(mineS)h+=`<p class="lead">${v.sd?`Tu as tenu <b>${mineS.s} question${mineS.s>1?"s":""}</b>`:`Ton score : <b>${mineS.s} / ${v.total}</b>`}</p>`;
+    h+=`<div class="podium">${v.rk.map(x=>{const r=v.rk.findIndex(y=>y.s===x.s)+1;return `<div class="pod${r===1?" first":""}"><span class="rk">${r}</span><div><div class="nm">${who(x.k,x.n)}</div><div class="bar2"><i style="width:${v.total?x.s/v.total*100:0}%;background:${COL[lk(x.k).c]}"></i></div></div><span class="pt">${x.s}${v.sd?"":" / "+v.total}</span></div>`}).join("")}</div>`;
     if(v.mine.length)h+=`<h3 class="sec">Tes réponses</h3><ol class="hist">${v.mine.map((x,k)=>`<li><div class="qn">${k+1}. ${esc(KIND[x.kind])} — ${esc(x.q)}</div><div class="ra">Réponse : ${esc(x.sol)}</div><div class="chips"><span class="chip ${x.ok?"ok":"ko"}">${x.ok?"✓ Bonne réponse":"✗ "+esc(x.a)}</span></div></li>`).join("")}</ol>`;
     h+=v.host?`<div class="acts"><button class="main" data-a="again">Rejouer</button><button data-a="lobby">Retour au salon</button></div>`:`<p class="lead">L'hôte peut relancer une partie.</p>`;
     b.innerHTML=h;
@@ -302,8 +348,8 @@ function onRender0(){
   }
 }
 function onCount(v){
-  if(!v.left)return;let l=v.left;const t=LV[v.lvl].t;
-  ON.cd=setInterval(()=>{l=Math.max(0,l-1);const bi=$("ontb"),bt=$("ontt");if(bi)bi.style.width=l/t*100+"%";if(bt)bt.textContent=l+" s";if(!l)clearInterval(ON.cd)},1000);
+  if(!ON.end)return;let old=onLeft();const t=v.t||LV[v.lvl].t;
+  ON.cd=setInterval(()=>{const l=onLeft();if(l===old)return;old=l;const bi=$("ontb"),bt=$("ontt");if(bi)bi.style.width=l/t*100+"%";if(bt)bt.textContent=l+" s";if(!l)clearInterval(ON.cd)},200);
 }
 /* marge blanche de 4 cases tout autour (4 × 6 = 24) : la norme des QR codes, sans elle certains téléphones ne le lisent pas */
 function onQR(){

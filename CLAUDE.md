@@ -44,7 +44,7 @@ js/                 Scripts classiques (PAS des modules ES), chargés dans cet o
   decor.js         décor de l'accueil : étoiles dorées et lanternes volantes autour du titre
   imposteur.js     L'Imposteur (même téléphone)
   devine-tete.js   Devine-tête (équipes, inclinaison du téléphone)
-  en-ligne.js      Partie en ligne : salon, QR code, chacun sur son téléphone (Quiz + Imposteur)
+  en-ligne.js      Partie en ligne : salon, QR code, chacun sur son téléphone (Quiz, Mort subite, Imposteur)
   appli.js         bouton « Installer l'appli » + enregistrement du service worker
   navigation.js    bouton ← Retour, fenêtre de confirmation, touche Échap
   evenements.js    écouteurs de clics et clavier
@@ -95,6 +95,9 @@ Ne fonctionne qu'en HTTPS (le site github.io) ; sur iPhone une autorisation est 
   et la lui envoie (`sendView`). Les invités envoient seulement des actions (`gSend` → `onAct`).
 - Robustesse : les invités envoient un `ping` toutes les 2,5 s avec le numéro de la dernière vue reçue ;
   l'hôte renvoie la vue si elle a changé. Reconnexion automatique (appli en arrière-plan, métro…).
+- Chrono : l'hôte envoie le temps restant (`ms`) ; chaque téléphone en déduit une heure de fin (`ON.end`, dans `onView`).
+  Ne jamais repartir de `v.left` en redessinant : le chrono se relancerait à chaque clic.
+- Mort subite : `g.sd` + `g.alive` ; question → `sdEnd` (écran `sdshow`, 5 s) → `sdGo` (question suivante ou résultats).
 - Les messages sont publics sur le relais : ne jamais y faire passer de donnée sensible (prénoms + réponses seulement).
 - Ne marche pas dans l'aperçu Claude (WebSocket bloqués), seulement sur le vrai site.
 - Pour tester sans les relais publics : un broker MQTT local en WebSocket, puis dans la console du navigateur

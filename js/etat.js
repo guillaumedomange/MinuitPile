@@ -21,8 +21,11 @@ function pickPair(kind){
 let S={scr:"splash",players:LS.get("dq-players",[""]),mode:"tp",lvl:0,len:0};
 const P=()=>S.players;
 const SD=()=>S.mode==="qz"&&S.lvl===4;
-const SDL=()=>Math.min(4,1+Math.floor((S.pos||0)/5));
-const T=()=>S.mode!=="qz"?0:SD()?(SDL()>=4?10:SDL()>=3?15:0):LV[S.lvl].t;
+/* mort subite : niveau (1 à 4) selon le nombre de questions passées, et chrono de ce niveau */
+const sdLvl=pos=>Math.min(4,1+Math.floor((pos||0)/5));
+const sdTime=d=>d>=4?10:d>=3?15:0;
+const SDL=()=>sdLvl(S.pos);
+const T=()=>S.mode!=="qz"?0:SD()?sdTime(SDL()):LV[S.lvl].t;
 const D=()=>DATA[S.mode];
 const SPLIT=()=>S.mode==="qz"&&P().length>1;
 const K=()=>SD()?S.k:SPLIT()?S.pos*P().length+S.turn:S.pos;

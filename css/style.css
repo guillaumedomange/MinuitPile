@@ -129,8 +129,8 @@ h1{font:700 clamp(32px,6.4vw,52px)/1.05 "Cinzel Decorative",serif;margin:0;color
 .lvl.sd.on{background:linear-gradient(160deg,#ff5d73,#a3173a);color:#fff;border-color:#ff5d73}
 .lvl.sd.on span{color:#ffe1e6}
 .alive{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:-6px 0 14px}
-.alive span{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;background:#ffffff14}
-.alive span.dead{opacity:.45;text-decoration:line-through}
+.alive>span{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;background:#ffffff14}
+.alive>span.dead{opacity:.45;text-decoration:line-through}
 .lvl{border:1px solid #ffffff2e;background:#ffffff0d;border-radius:16px;padding:14px 10px;text-align:center;min-height:44px}
 .lvl b{display:block;font-size:17px}
 .lvl span{display:block;font-size:13px;color:var(--mut);margin-top:2px}

@@ -65,7 +65,7 @@ et **l'ordre des balises `<script>` dans `index.html` compte**.
 
 Sur l'écran des modes, « Chacun sur son téléphone » → « Créer une partie » crée un salon avec un QR code.
 Les autres le scannent (ou tapent l'adresse avec `?salle=CODE`) et jouent depuis leur propre téléphone
-au **Quiz** ou à **l'Imposteur**.
+au **Quiz**, à la **Mort subite** (niveau « Mort subite » du salon) ou à **l'Imposteur**.
 
 - Le téléphone de l'hôte garde la partie : il doit rester allumé et sur la page du jeu.
 - Les messages passent par un relais public gratuit (MQTT sur WebSocket : broker.emqx.io, avec HiveMQ et Mosquitto en secours). Ça marche même si les joueurs sont sur des réseaux différents (4G, Wi-Fi…).
