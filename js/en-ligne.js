@@ -231,7 +231,7 @@ function onRender0(){
   if(v.scr==="error"){b.innerHTML=`<h2>Oups</h2><p class="lead">${esc(v.msg)}</p><div class="acts">${ON.role==="guest"?'<button class="main" data-a="retry">Réessayer avec un code</button>':""}<button${ON.role==="guest"?"":' class="main"'} data-a="leave">Retour</button></div>`;return}
   if(v.scr==="lost"){b.innerHTML=`<h2>${v.closed?"Partie terminée":"Connexion perdue"}</h2><p class="lead">${v.closed?"L'hôte a fermé la partie.":"L'hôte a quitté la partie ou la connexion a été coupée."}</p><div class="acts"><button class="main" data-a="rejoin">Se reconnecter</button><button data-a="leave">Quitter</button></div>`;return}
   if(v.scr==="lobby"){
-    const st=v.set,seg=(k,opts)=>`<div class="seg" data-o="${k}">${opts.map(([val,t])=>`<button data-v="${val}" class="${String(st[k])===String(val)?"on":""}">${t}</button>`).join("")}</div>`;
+    const st=v.set,seg=(k,opts)=>`<div class="seg" data-o="${k}">${opts.map(([val,t])=>`<button data-v="${val}" class="${String(st[k])===String(val)?"on":""}"${k==="cat"&&CATC[val]?` style="--c:${CATC[val]}"`:""}>${t}</button>`).join("")}</div>`;
     let h=`<h2>Salon de jeu</h2>`;
     if(v.host){
       h+=v.ready?`<p class="lead">Les autres joueurs scannent ce QR code avec l'appareil photo de leur téléphone.</p><div class="qrbox">${onQR()}</div><p class="lead" style="margin-top:10px">Pas à côté de toi ? Envoie-leur le lien, ou donne-leur le code à taper dans « Rejoindre une partie » :<br><b class="code">${esc(v.code)}</b></p><div class="acts" style="margin-top:6px"><button data-a="share">📤 Partager</button><button data-a="copylink">🔗 Copier le lien</button><button data-a="copycode">Copier le code</button></div><p class="shared" id="shared"></p>`:wait("Création de la partie…");
@@ -248,13 +248,13 @@ function onRender0(){
     const hostBar=v.host?`<div class="acts"><button data-a="skip">Passer à la question suivante</button><button data-a="lobby">Arrêter la partie</button></div>`:"";
     const top=`<div class="bar"><span>${esc(LV[v.lvl].n)} · ${esc(CATS.qz[v.cat][0])}</span><span>Question ${v.n} / ${v.total}</span></div><div class="prog"><i style="width:${(v.n-1)/v.total*100}%"></i></div>${v.left?`<div class="timer"><div><i id="ontb" style="width:${v.left/LV[v.lvl].t*100}%"></i></div><b id="ontt">${v.left} s</b></div>`:""}`;
     if(!v.inG){b.innerHTML=top+wait("Partie en cours : tu joueras à la prochaine !")+hostBar;return}
-    if(v.done){b.innerHTML=top+`<div class="qcard"><span class="kind">Réponse envoyée ✓</span><p>On attend les autres…</p></div><p class="lead">${v.cnt} / ${v.need} ont répondu</p>`+hostBar;onCount(v);return}
+    if(v.done){b.innerHTML=top+`<div class="qcard" style="--c:${CATC[v.cat]}"><span class="kind">Réponse envoyée ✓</span><p>On attend les autres…</p></div><p class="lead">${v.cnt} / ${v.need} ont répondu</p>`+hostBar;onCount(v);return}
     let ans="",cls="ans";
     if(v.kind==="vf"){cls+=" vf";ans=[true,false].map(x=>`<button class="an${onSel===x?" sel":""}" data-v="${x}">${x?"Vrai":"Faux"}</button>`).join("")}
     else if(v.kind==="ordre"){cls+=" ordre";const s=Array.isArray(onSel)?onSel:[];ans=v.opts.map((o,j)=>{const r=s.indexOf(j);return `<button class="an${r>=0?" rk":""}" data-v="${j}"><i>${r>=0?r+1:""}</i>${esc(o)}</button>`}).join("")}
     else ans=v.opts.map((o,j)=>`<button class="an${onSel===j?" sel":""}" data-v="${j}"><i>${"ABCD"[j]}</i>${esc(o)}</button>`).join("");
     const ok=v.kind==="ordre"?Array.isArray(onSel)&&onSel.length===4:onSel!=null;
-    b.innerHTML=top+`<div class="qcard"><span class="kind">${KIND[v.kind]}</span><p class="${v.kind==="emoji"?"emo":""}">${esc(v.text)}</p></div><div class="${cls}" id="onans">${ans}</div><div class="acts">${v.kind==="ordre"&&Array.isArray(onSel)&&onSel.length?'<button data-a="reset">Recommencer l\'ordre</button>':""}<button class="main" data-a="send" ${ok?"":"disabled"}>Valider ✓</button></div><p class="lead">${v.cnt} / ${v.need} ont répondu</p>`+hostBar;
+    b.innerHTML=top+`<div class="qcard" style="--c:${CATC[v.cat]}"><span class="kind">${KIND[v.kind]}</span><p class="${v.kind==="emoji"?"emo":""}">${esc(v.text)}</p></div><div class="${cls}" id="onans">${ans}</div><div class="acts">${v.kind==="ordre"&&Array.isArray(onSel)&&onSel.length?'<button data-a="reset">Recommencer l\'ordre</button>':""}<button class="main" data-a="send" ${ok?"":"disabled"}>Valider ✓</button></div><p class="lead">${v.cnt} / ${v.need} ont répondu</p>`+hostBar;
     onCount(v);return;
   }
   if(v.scr==="qzend"){

@@ -1,7 +1,7 @@
 // affichage.js — Affichage des écrans : accueil, joueurs, modes, menu, partie, résultats
 
 /* ---------- affichage ---------- */
-function show(s){for(const x of["splash","hello","modes","menu","game","recap","imp","dt","online"])$(x).hidden=x!==s;$("hdr").hidden=s==="splash";$("back").hidden=s==="splash"}
+function show(s){for(const x of["splash","hello","modes","menu","game","recap","imp","dt","online"])$(x).hidden=x!==s;$("hdr").hidden=s==="splash";$("back").hidden=$("topbar").hidden=s==="splash"}
 function names(){return P().map((n,i)=>`${dot(i)}<b>${esc(n)}</b>`).join(" · ")}
 function board(){
   const b=LS.get("dq-best",[]),d=LS.get("dq-sd",[]);
@@ -15,7 +15,8 @@ function drawHello(){
 }
 function draw(){
   $("tagline").textContent=S.scr==="play"||S.scr==="recap"?(S.mode==="tp"?"Tu préfères… · pas le droit de répondre « les deux » !":"Quiz · 1 point par bonne réponse"):"Es-tu un(e) vrai(e) fan de Disney ?";
-  if(S.scr==="splash")return show("splash");
+  if(S.scr==="splash"){show("splash");return deco()}
+  $("deco").innerHTML="";
   if(S.scr==="hello")return drawHello();
   const multi=P().length>1;
   if(S.scr==="modes"){
@@ -33,9 +34,9 @@ function draw(){
     const L=LENS[S.mode];if(!L.includes(S.len))S.len=L[0];$("len").hidden=qz&&S.lvl===4;
     $("len").innerHTML=(qz&&multi?"Questions par joueur : ":"Nombre de questions : ")+L.map(n=>`<button data-n="${n}" class="${n===S.len?"on":""}">${n||"Toutes"}</button>`).join("");
     $("cath").textContent=qz?"2. Choisis ta catégorie":"Choisis ta catégorie";
-    const cnt=c=>{const n=pool(c).length;if(qz&&S.lvl===4)return n;if(qz&&multi)return Math.min(S.len,Math.floor(n/P().length));return S.len?Math.min(n,S.len):n};
+    const cnt=c=>{const n=pool(c).length;if(qz&&S.lvl===4)return n;if(qz&&multi)return Math.min(S.len||1e9,Math.floor(n/P().length));return S.len?Math.min(n,S.len):n};
     $("cats").innerHTML=`<button class="cat all" data-c="tout"><b>Toutes les catégories</b><span>${cnt("tout")} questions ${qz&&multi?"par joueur":"mélangées"}</span></button>`+
-      Object.entries(CATS[S.mode]).map(([k,v])=>`<button class="cat" data-c="${k}"><b>${v[0]}</b><span>${v[1]} · ${cnt(k)} q.${qz&&multi?" / joueur":""}</span></button>`).join("");
+      Object.entries(CATS[S.mode]).map(([k,v])=>{const c=cnt(k);return `<button class="cat" data-c="${k}" style="--c:${CATC[k]}"><b>${v[0]}</b><span>${v[1]}</span>${qz&&multi&&S.lvl!==4&&c<S.len?`<span class="vu">${c} q. par joueur</span>`:""}</button>`}).join("");
     return;
   }
   if(S.scr==="recap")return drawRecap();
@@ -64,7 +65,7 @@ function drawGame(){
   const solo=S.shown?S.hist[S.hist.length-1].r:undefined;
   if(qz){
     const o=S.opts[K()];
-    $("qq").innerHTML=`<span class="kind">${KIND[q.t]}</span><p class="${q.t==="emoji"?"emo":""}">${esc(q.q)}</p>`;
+    $("qq").style.setProperty("--c",CATC[q.c]);$("qq").innerHTML=`<span class="kind">${KIND[q.t]}</span><p class="${q.t==="emoji"?"emo":""}">${esc(q.q)}</p>`;
     const box=$("ans");box.className="ans"+(q.t==="vf"?" vf":q.t==="ordre"?" ordre":"");
     if(q.t==="vf"){
       box.innerHTML=[true,false].map(v=>{let c="";if(S.shown)c=v===q.a?" good":v===solo?" bad":" dim";else if(S.sel===v)c=" sel";return `<button class="an${c}" data-v="${v}">${v?"Vrai":"Faux"}</button>`}).join("");
@@ -126,7 +127,7 @@ function drawRecap(){
       if(!S.revealed){$("rbody").innerHTML='<div class="drum" aria-label="Suspense…"><i></i><i></i><i></i></div>';
         setTimeout(()=>{S.revealed=true;fx="win";if(S.scr==="recap")draw()},calm?0:2200);return}
       h+=`<div class="big reveal">${top.map(x=>esc(x.n)).join(" & ")}</div>`;
-      h+=`<div class="podium">${sc.map((x,k)=>{const rk=sc.findIndex(y=>y.s===x.s)+1;return `<div class="pod${rk===1?" first":""}"><span class="rk">${rk}</span><div><div class="nm">${dot(x.i)}${esc(x.n)}</div><div class="bar2"><i style="width:${x.t?x.s/x.t*100:0}%;background:${COL[x.i%6]}"></i></div></div><span class="pt">${x.s} / ${x.t}</span></div>`}).join("")}</div>`;
+      h+=`<div class="podium">${sc.map((x,k)=>{const rk=sc.findIndex(y=>y.s===x.s)+1;return `<div class="pod${rk===1?" first":""}"><span class="rk">${rk}</span><div><div class="nm">${dot(x.i)}${esc(x.n)}</div><div class="bar2"><i style="width:${x.t?x.s/x.t*100:0}%;background:${COL[x.i%10]}"></i></div></div><span class="pt">${x.s} / ${x.t}</span></div>`}).join("")}</div>`;
     }else{
       const s=sc[0].s,p=s/n,nm=P()[0];if(!S.revealed){S.revealed=true;if(p===1)fx="big";else if(p>=.75)fx="win"}
       $("rtitle").textContent="Ton score";

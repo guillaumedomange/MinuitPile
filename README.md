@@ -63,7 +63,7 @@ et **l'ordre des balises `<script>` dans `index.html` compte**.
 
 ## Partie en ligne (QR code)
 
-Sur l'écran des modes, « Jouer chacun sur son téléphone » crée un salon avec un QR code.
+Sur l'écran des modes, « Chacun sur son téléphone » → « Créer une partie » crée un salon avec un QR code.
 Les autres le scannent (ou tapent l'adresse avec `?salle=CODE`) et jouent depuis leur propre téléphone
 au **Quiz** ou à **l'Imposteur**.
 
@@ -72,7 +72,7 @@ au **Quiz** ou à **l'Imposteur**.
 - Si un téléphone perd la connexion quelques secondes (appli en arrière-plan, métro…), il se reconnecte tout seul et retrouve la partie.
 - Les messages passent par un serveur public : n'y mets rien de secret (ce ne sont que des prénoms et des réponses de jeu).
 - Ça marche sur le site en ligne (github.io) ; pas dans l'aperçu de Claude.
-- L'hôte peut partager le lien (📤 Partager / 🔗 Copier le lien) ou dicter le code à 5 lettres (« Rejoindre une partie avec un code »).
+- L'hôte peut partager le lien (📤 Partager / 🔗 Copier le lien) ou dicter le code à 5 lettres (« Rejoindre une partie avec un code » sur l'accueil, ou « J'ai un code » sur l'écran des modes).
 
 ## Appli installable (PWA)
 

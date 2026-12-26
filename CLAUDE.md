@@ -31,12 +31,13 @@ js/                 Scripts classiques (PAS des modules ES), chargés dans cet o
   vendor/confetti.js   canvas-confetti
   vendor/mqtt.min.js   client MQTT (relais de la partie en ligne)
   vendor/qrcode.js     qrcode-generator (QR code du salon)
-  config.js        LV (niveaux), CATS (catégories), KIND, COL (couleurs joueurs), $, esc, shuffle
+  config.js        LV (niveaux), CATS (catégories), CATC (couleurs des catégories), KIND, COL (couleurs joueurs), $, esc, shuffle
   effets.js        confettis (boom), paillettes (sparkle), anim()
   audio.js         musique de fond + bruitages, boutons 🎵 / 🔊
   etat.js          LS (localStorage), DATA, S (état global), variété (fresh/markSeen/pickPair)
   quiz-logique.js  Quiz, Tu préfères, Mort subite : tirage (deal, sdPick), chrono, réponses
   affichage.js     draw() + écrans : accueil, joueurs, modes, menu, partie, résultats
+  decor.js         décor de l'accueil : objets originaux (assets/images/objets.svg) autour du titre
   imposteur.js     L'Imposteur (même téléphone)
   devine-tete.js   Devine-tête (équipes, inclinaison du téléphone)
   en-ligne.js      Partie en ligne : salon, QR code, chacun sur son téléphone (Quiz + Imposteur)
@@ -45,7 +46,7 @@ js/                 Scripts classiques (PAS des modules ES), chargés dans cet o
   evenements.js    écouteurs de clics et clavier
   main.js          démarrage : charge questions.json puis premier affichage (gère ?salle=CODE)
 data/questions.json Toutes les questions et listes de mots (format dans README.md)
-assets/             audio/ (bonne, mauvaise, musique .mp3), icons/ (logo DQ), images/chateau.svg
+assets/             audio/ (bonne, mauvaise, musique .mp3), icons/ (logo DQ), images/ (chateau.svg, objets.svg)
 manifest.webmanifest, sw.js   appli installable (PWA)
 lancer.bat          lancement local sous Windows
 ```
@@ -65,7 +66,7 @@ Règles importantes :
 
 ## Données (data/questions.json)
 - `qz` : quiz `{c, l, t, q, a, w}` ; `t` = `qcm | emoji | perso | vf | ordre` (détails dans README.md).
-  Garder au moins ~15 questions par catégorie et par niveau. Vérifier chaque fait avant d'ajouter une question.
+  Garder au moins 40 questions par catégorie et par niveau. Vérifier chaque fait avant d'ajouter une question.
 - `tp` : Tu préfères `{c, a, b}`.
 - `imp` : paires de l'Imposteur `films` et `persos` (deux éléments proches mais différents).
 - `dt` : mots du Devine-tête (`films` = tous les films des paires de l'Imposteur, `persos`).
@@ -99,7 +100,7 @@ Ne fonctionne qu'en HTTPS (le site github.io) ; sur iPhone une autorisation est 
 - `sw.js` met le jeu en cache (réponse immédiate depuis le cache, mise à jour en arrière-plan).
   Les `.mp3` ne passent pas par le cache.
 - Tout nouveau fichier du jeu → l'ajouter à `FILES` dans `sw.js`.
-- Pour une grosse mise à jour, incrémenter `CACHE` (`"dq-v3"` → `"dq-v4"`) pour forcer le rechargement de tout.
+- Pour une grosse mise à jour, incrémenter `CACHE` (`"dq-v4"` → `"dq-v5"`) pour forcer le rechargement de tout.
 
 ## Avant de dire « c'est fait »
 - Ouvrir le jeu en local et essayer le parcours modifié (au moins : accueil → joueurs → mode → partie → résultats).

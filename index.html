@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div id="deco" aria-hidden="true"></div>
+<div id="topbar" hidden aria-hidden="true">DisneyQuiz</div>
 <button id="back" hidden>← Retour</button>
 <div id="conf" hidden role="dialog" aria-modal="true"><div><p id="conft"></p><small>La partie en cours sera perdue.</small><div class="acts"><button id="confn" class="main">Continuer à jouer</button><button id="confy">Quitter</button></div></div></div>
 <div id="aud"><button id="mus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button><button id="sfx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
@@ -60,8 +62,10 @@
 <button class="mode im" data-m="im" id="immode"><b>L'Imposteur</b><span id="imdesc"></span></button>
 <button class="mode dt" data-m="dt" id="dtmode"><b>Devine-tête</b><span id="dtdesc"></span></button>
 </div>
-<button class="online-cta" id="onhost"><span>📱</span><span>Jouer chacun sur son téléphone<small>Quiz et Imposteur · les autres rejoignent avec un QR code ou un code</small></span></button>
-<button class="online-cta" id="onjoin2" style="border-style:solid;border-color:#ffffff33;background:#ffffff0a"><span>🔑</span><span>Rejoindre une partie avec un code<small>un ami a créé la partie sur son téléphone</small></span></button>
+<div class="enligne" role="group" aria-labelledby="enlt">
+<p id="enlt">📱 Chacun sur son téléphone <small>Quiz et Imposteur</small></p>
+<div><button class="btn" id="onhost">Créer une partie</button><button class="btn" id="onjoin2">J'ai un code</button></div>
+</div>
 </section>
 
 <section id="menu" class="panel" hidden>
@@ -118,6 +122,7 @@
 <script src="js/etat.js"></script>
 <script src="js/quiz-logique.js"></script>
 <script src="js/affichage.js"></script>
+<script src="js/decor.js"></script>
 <script src="js/imposteur.js"></script>
 <script src="js/devine-tete.js"></script>
 <script src="js/en-ligne.js"></script>
