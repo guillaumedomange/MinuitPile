@@ -2,9 +2,11 @@
 
 /* ---------- événements ---------- */
 $("plist").addEventListener("input",e=>{const i=e.target.dataset.i;if(i!=null){S.players[+i]=e.target.value;LS.set("dq-players",S.players)}});
-$("plist").addEventListener("click",e=>{const x=e.target.closest("button")?.dataset.x;if(x!=null){S.players.splice(+x,1);LS.set("dq-players",S.players);drawHello()}});
+$("plist").addEventListener("click",e=>{const {x,look:k}=e.target.closest("button")?.dataset||{};
+  if(x!=null){S.players.splice(+x,1);S.looks.splice(+x,1);LS.set("dq-players",S.players);saveLooks();drawHello()}
+  if(k!=null)openLook(P()[k].trim(),look(+k),P().map((_,i)=>look(i)).filter((_,i)=>i!==+k),l=>{S.looks[k]=l;saveLooks();drawHello();$("plist").querySelector(`[data-look="${k}"]`).focus()})});
 $("addp").addEventListener("click",()=>{if(P().length<10){S.players.push("");drawHello();$("p"+(P().length-1)).focus()}});
-$("hf").addEventListener("submit",e=>{e.preventDefault();const ps=P().map(n=>n.trim()).filter(Boolean);$("herr").hidden=!!ps.length;if(!ps.length)return;S.players=ps;S.isc=null;LS.set("dq-players",ps);go("modes")});
+$("hf").addEventListener("submit",e=>{e.preventDefault();const ps=P().map(n=>n.trim()).filter(Boolean);$("herr").hidden=!!ps.length;if(!ps.length)return;S.looks=P().map((_,i)=>look(i)).filter((_,i)=>P()[i].trim());saveLooks();S.players=ps;S.isc=null;LS.set("dq-players",ps);go("modes")});
 $("chg").addEventListener("click",()=>go("hello"));
 $("play").addEventListener("click",()=>go("hello"));
 $("scbtn").addEventListener("click",()=>go("scores"));

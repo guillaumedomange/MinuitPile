@@ -35,6 +35,7 @@ js/                 Scripts classiques (PAS des modules ES), chargés dans cet o
   effets.js        confettis (boom), paillettes (sparkle), anim()
   audio.js         musique de fond + bruitages, boutons 🎵 / 🔊
   etat.js          LS (localStorage), DATA, S (état global), variété (fresh/markSeen/pickPair)
+  avatars.js       dessins des avatars (AVA), avatar + couleur de chaque joueur (S.looks), fenêtre de choix
   quiz-logique.js  Quiz, Tu préfères, Mort subite : tirage (deal, sdPick), chrono, réponses
   affichage.js     draw() + écrans : accueil, joueurs, modes, menu, partie, résultats
   decor.js         décor de l'accueil : étoiles dorées et lanternes volantes autour du titre
@@ -100,7 +101,7 @@ Ne fonctionne qu'en HTTPS (le site github.io) ; sur iPhone une autorisation est 
 - `sw.js` met le jeu en cache (réponse immédiate depuis le cache, mise à jour en arrière-plan).
   Les `.mp3` ne passent pas par le cache.
 - Tout nouveau fichier du jeu → l'ajouter à `FILES` dans `sw.js`.
-- **À chaque publication, incrémenter `CACHE`** (`"dq-v7"` → `"dq-v8"`…) : le nouveau service worker télécharge tout,
+- **À chaque publication, incrémenter `CACHE`** (`"dq-v8"` → `"dq-v9"`…) : le nouveau service worker télécharge tout,
   puis la page se recharge seule si elle est sur l'accueil (js/appli.js), sinon au retour sur l'accueil.
 
 ## Avant de dire « c'est fait »

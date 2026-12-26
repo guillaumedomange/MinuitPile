@@ -2,7 +2,7 @@
 
 /* ---------- affichage ---------- */
 function show(s){for(const x of["splash","hello","modes","menu","game","recap","imp","dt","online","scores"])$(x).hidden=x!==s;$("hdr").hidden=s==="splash";$("back").hidden=$("topbar").hidden=s==="splash"}
-function names(){return P().map((n,i)=>`${dot(i)}<b>${esc(n)}</b>`).join(" · ")}
+function names(){return P().map((n,i)=>`${ava(i)}<b>${esc(n)}</b>`).join(" · ")}
 function drawScores(){
   show("scores");
   const b=LS.get("dq-best",[]).slice(0,10),d=LS.get("dq-sd",[]).slice(0,10);
@@ -14,7 +14,7 @@ function drawScores(){
 }
 function drawHello(){
   show("hello");
-  $("plist").innerHTML=P().map((n,i)=>`<div class="pl">${dot(i)}<input id="p${i}" data-i="${i}" maxlength="20" placeholder="Prénom du joueur ${i+1}" value="${esc(n)}" aria-label="Prénom du joueur ${i+1}">${P().length>1?`<button type="button" data-x="${i}" aria-label="Retirer ce joueur">×</button>`:""}</div>`).join("");
+  $("plist").innerHTML=P().map((n,i)=>`<div class="pl"><button type="button" class="avb" data-look="${i}" aria-label="Changer l'avatar du joueur ${i+1}">${ava(i)}</button><input id="p${i}" data-i="${i}" maxlength="20" placeholder="Prénom du joueur ${i+1}" value="${esc(n)}" aria-label="Prénom du joueur ${i+1}">${P().length>1?`<button type="button" data-x="${i}" aria-label="Retirer ce joueur">×</button>`:""}</div>`).join("");
   $("addp").hidden=P().length>=10;
 }
 function draw(){
@@ -61,9 +61,9 @@ function drawGame(){
   $("score").hidden=!qz||multi;$("score").textContent=`${pts} pt${pts>1?"s":""}`;
   $("pg").style.width=sd?(SDL()/4*100)+"%":(S.pos/ROUNDS()*100)+"%";
   $("turn").hidden=!multi;
-  if(multi)$("turn").innerHTML=`${dot(S.turn)}Au tour de ${esc(P()[S.turn])} <small>${sd?`(${S.alive.filter(Boolean).length} en vie)`:`(${S.turn+1}/${P().length})`}</small>`;
+  if(multi)$("turn").innerHTML=`${ava(S.turn)}Au tour de ${esc(P()[S.turn])} <small>${sd?`(${S.alive.filter(Boolean).length} en vie)`:`(${S.turn+1}/${P().length})`}</small>`;
   let al=$("alive");if(!al){al=document.createElement("div");al.id="alive";al.className="alive";$("turn").after(al)}
-  al.hidden=!(sd&&multi);if(sd&&multi)al.innerHTML=P().map((p,i)=>`<span class="${S.alive[i]?"":"dead"}">${S.alive[i]?"":"☠️ "}${esc(p)}</span>`).join("");
+  al.hidden=!(sd&&multi);if(sd&&multi)al.innerHTML=P().map((p,i)=>`<span class="${S.alive[i]?"":"dead"}">${S.alive[i]?ava(i):"☠️ "}${esc(p)}</span>`).join("");
   drawTimer();
   $("tpbox").hidden=qz;$("qzbox").hidden=!qz;
   const fb=$("fb");fb.hidden=true;
@@ -120,8 +120,8 @@ function drawRecap(){
       $("rtitle").textContent=!S.revealed?"Le dernier survivant est…":top.length>1?"Égalité !":"Le dernier survivant est…";
       if(!S.revealed){$("rbody").innerHTML='<div class="drum" aria-label="Suspense…"><i></i><i></i><i></i></div>';
         setTimeout(()=>{S.revealed=true;fx="win";if(S.scr==="recap")draw()},calm?0:2200);return}
-      h+=`<div class="big reveal">${top.map(x=>esc(x.n)).join(" & ")}</div>`;
-      h+=`<div class="podium">${sc.map((x,k)=>`<div class="pod${top.includes(x)?" first":""}"><span class="rk">${k+1}</span><div><div class="nm">${dot(x.i)}${esc(x.n)}</div><div class="sub" style="margin:2px 0 0;font-size:14px">${x.al?"Survivant·e":"☠️ Éliminé(e) à sa question "+x.t}</div></div><span class="pt">${x.s} ✓</span></div>`).join("")}</div>`;
+      h+=`<div class="gagne reveal">${top.map(x=>ava(x.i)).join("")}</div><div class="big reveal">${top.map(x=>esc(x.n)).join(" & ")}</div>`;
+      h+=`<div class="podium">${sc.map((x,k)=>`<div class="pod${top.includes(x)?" first":""}"><span class="rk">${k+1}</span><div><div class="nm">${ava(x.i)}${esc(x.n)}</div><div class="sub" style="margin:2px 0 0;font-size:14px">${x.al?"Survivant·e":"☠️ Éliminé(e) à sa question "+x.t}</div></div><span class="pt">${x.s} ✓</span></div>`).join("")}</div>`;
     }else if(sd){
       const s=sc[0].s,nm=P()[0];if(!S.revealed){S.revealed=true;if(s>=20)fx="big";else if(s>=10)fx="win"}
       $("rtitle").textContent="☠️ Mort subite";
@@ -131,14 +131,14 @@ function drawRecap(){
       $("rtitle").textContent=!S.revealed?"Et le gagnant est…":top.length>1?"Égalité !":"Et le gagnant est…";
       if(!S.revealed){$("rbody").innerHTML='<div class="drum" aria-label="Suspense…"><i></i><i></i><i></i></div>';
         setTimeout(()=>{S.revealed=true;fx="win";if(S.scr==="recap")draw()},calm?0:2200);return}
-      h+=`<div class="big reveal">${top.map(x=>esc(x.n)).join(" & ")}</div>`;
-      h+=`<div class="podium">${sc.map((x,k)=>{const rk=sc.findIndex(y=>y.s===x.s)+1;return `<div class="pod${rk===1?" first":""}"><span class="rk">${rk}</span><div><div class="nm">${dot(x.i)}${esc(x.n)}</div><div class="bar2"><i style="width:${x.t?x.s/x.t*100:0}%;background:${COL[x.i%10]}"></i></div></div><span class="pt">${x.s} / ${x.t}</span></div>`}).join("")}</div>`;
+      h+=`<div class="gagne reveal">${top.map(x=>ava(x.i)).join("")}</div><div class="big reveal">${top.map(x=>esc(x.n)).join(" & ")}</div>`;
+      h+=`<div class="podium">${sc.map((x,k)=>{const rk=sc.findIndex(y=>y.s===x.s)+1;return `<div class="pod${rk===1?" first":""}"><span class="rk">${rk}</span><div><div class="nm">${ava(x.i)}${esc(x.n)}</div><div class="bar2"><i style="width:${x.t?x.s/x.t*100:0}%;background:${colOf(x.i)}"></i></div></div><span class="pt">${x.s} / ${x.t}</span></div>`}).join("")}</div>`;
     }else{
       const s=sc[0].s,p=s/n,nm=P()[0];if(!S.revealed){S.revealed=true;if(p===1)fx="big";else if(p>=.75)fx="win"}
       $("rtitle").textContent="Ton score";
       h+=`<div class="big reveal">${s} / ${n}</div><p style="font-weight:800;margin:0">${esc(p===1?`Sans faute, ${nm} ! Tu es une vraie légende Disney.`:p>=.75?`Bravo ${nm}, tu connais tes classiques !`:p>=.5?`Pas mal ${nm}, encore un petit marathon Disney et c'est gagné.`:`Aïe ${nm}… il est temps de revoir quelques films !`)}</p>`;
     }
-    h+=`<h3 class="sec">Historique des réponses</h3><ol class="hist">${S.hist.map((x,k)=>{const q=DATA.qz[x.i];return `<li><div class="qn">${k+1}. ${esc(KIND[q.t])} — ${esc(q.q)}</div><div class="ra">Réponse : ${esc(sol(q))}</div><div class="chips">${(()=>{const ok=right(q,x.r);return `<span class="chip ${ok?"ok":"ko"}">${dot(x.who)}${ok?"✓":"✗"} ${esc(P()[x.who])}${ok?"":" — "+esc(txt(q,x.r))}</span>`})()}</div></li>`}).join("")}</ol>`;
+    h+=`<h3 class="sec">Historique des réponses</h3><ol class="hist">${S.hist.map((x,k)=>{const q=DATA.qz[x.i];return `<li><div class="qn">${k+1}. ${esc(KIND[q.t])} — ${esc(q.q)}</div><div class="ra">Réponse : ${esc(sol(q))}</div><div class="chips">${(()=>{const ok=right(q,x.r);return `<span class="chip ${ok?"ok":"ko"}">${ava(x.who)}${ok?"✓":"✗"} ${esc(P()[x.who])}${ok?"":" — "+esc(txt(q,x.r))}</span>`})()}</div></li>`}).join("")}</ol>`;
     if(!S.saved&&sd){S.saved=true;const b=LS.get("dq-sd",[]);sc.forEach(x=>b.push({n:x.n,s:x.s,c:cn}));b.sort((a,c)=>c.s-a.s);LS.set("dq-sd",b.slice(0,20))}
     if(!S.saved){S.saved=true;const b=LS.get("dq-best",[]);sc.forEach(x=>x.t&&b.push({n:x.n,s:x.s,t:x.t,l:LV[S.lvl].n,c:cn,r:x.s/x.t}));b.sort((a,c)=>c.r-a.r||c.s-a.s);LS.set("dq-best",b.slice(0,20))}
   }else{
@@ -148,13 +148,13 @@ function drawRecap(){
       $("rtitle").textContent="Compatibilité Disney";
       if(!S.revealed){S.revealed=true;if(pairs[0].p>=80)fx="win"}
       if(pairs.length===1){const x=pairs[0];h+=`<div class="big reveal">${x.p} %</div><p style="font-weight:800;margin:0">${esc(P()[x.a])} & ${esc(P()[x.b])} : ${x.p>=80?"âmes sœurs Disney !":x.p>=60?"une belle équipe.":x.p>=40?"vous vous complétez.":"le jour et la nuit !"}</p>`}
-      else h+=`<div class="podium">${pairs.map((x,k)=>`<div class="pod${k===0?" first":""}"><span class="rk">${k+1}</span><div><div class="nm">${dot(x.a)}${esc(P()[x.a])} & ${dot(x.b)}${esc(P()[x.b])}</div><div class="bar2"><i style="width:${x.p}%;background:var(--gold)"></i></div></div><span class="pt">${x.p} %</span></div>`).join("")}</div>`;
+      else h+=`<div class="podium">${pairs.map((x,k)=>`<div class="pod${k===0?" first":""}"><span class="rk">${k+1}</span><div><div class="nm">${ava(x.a)}${esc(P()[x.a])} & ${ava(x.b)}${esc(P()[x.b])}</div><div class="bar2"><i style="width:${x.p}%;background:var(--gold)"></i></div></div><span class="pt">${x.p} %</span></div>`).join("")}</div>`;
     }else{
       $("rtitle").textContent="Tes choix";
       const a=S.hist.filter(x=>x.r[0]===1).length,b=S.hist.filter(x=>x.r[0]===2).length;
       h+=`<div class="stats">${[[a+b,"choix faits"],[a,"à gauche"],[b,"à droite"]].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join("")}</div>`;
     }
-    h+=`<h3 class="sec">Tous les choix</h3><ol class="hist">${S.hist.map((x,k)=>{const q=DATA.tp[x.i],w=v=>P().map((p,i)=>x.r[i]===v?`<span class="chip">${dot(i)}${esc(p)}</span>`:"").join("")||'<span class="chip">personne</span>';return `<li><div class="qn">${k+1}. Tu préfères…</div><div class="cmp"><div class="ca"><b>${esc(q.a)}</b><div class="chips">${w(1)}</div></div><div class="cb"><b>${esc(q.b)}</b><div class="chips">${w(2)}</div></div></div></li>`}).join("")}</ol>`;
+    h+=`<h3 class="sec">Tous les choix</h3><ol class="hist">${S.hist.map((x,k)=>{const q=DATA.tp[x.i],w=v=>P().map((p,i)=>x.r[i]===v?`<span class="chip">${ava(i)}${esc(p)}</span>`:"").join("")||'<span class="chip">personne</span>';return `<li><div class="qn">${k+1}. Tu préfères…</div><div class="cmp"><div class="ca"><b>${esc(q.a)}</b><div class="chips">${w(1)}</div></div><div class="cb"><b>${esc(q.b)}</b><div class="chips">${w(2)}</div></div></div></li>`}).join("")}</ol>`;
   }
   $("rbody").innerHTML=h;
   $("rbody").querySelectorAll(".pod").forEach((e,k)=>e.style.animationDelay=k*.12+"s");

@@ -40,7 +40,7 @@ const mqPub=(pid,o)=>{try{ON.cli&&ON.cli.publish(TOP(ON.code)+"/p/"+pid,JSON.str
 async function onHost(){
   if(!onOK())return onErr("Le jeu en ligne ne marche pas ici. Ouvre DisneyQuiz depuis ton site (adresse en github.io).");
   onClose();ON.role="host";ON.code=null;
-  ON.H={ready:false,seq:0,players:[{pid:onPid(),name:P()[0]||"Hôte",on:true}],g:null,sc:{},set:{game:"qz",lvl:0,cat:"tout",n:10,kind:"films",hard:false}};
+  ON.H={ready:false,seq:0,players:[{pid:onPid(),name:P()[0]||"Hôte",on:true,...look(0)}],g:null,sc:{},set:{game:"qz",lvl:0,cat:"tout",n:10,kind:"films",hard:false}};
   S.scr="online";onPush();onWake();
   let cli=null,b=-1;
   for(let k=0;k<BROKERS.length&&!cli;k++){try{cli=await mqConnect(BROKERS[k]);b=k}catch(e){}}
@@ -66,7 +66,9 @@ function onHostMsg(m){
   if(m.t==="hello"){
     const name=String(m.name||"").trim().slice(0,20)||"Joueur";
     if(i<0){if(H.players.length>=12){mqPub(pid,{t:"view",v:{scr:"error",msg:"La partie est pleine (12 joueurs maximum).",seq:-1}});return}H.players.push({pid,name,on:true,seen:Date.now()});i=H.players.length-1}
-    const p=H.players[i];p.name=name;p.on=true;p.seen=Date.now();onPush();return;
+    const p=H.players[i];p.name=name;p.on=true;p.seen=Date.now();
+    /* avatar demandé par le joueur ; déjà pris (ou ancien jeu sans avatar) : on lui en donne un libre */
+    Object.assign(p,lookOu(m.look||(AVA[p.a]?p:null),H.players.filter(x=>x!==p&&AVA[x.a])));onPush();return;
   }
   if(i<0){mqPub(pid,{t:"who"});return}
   const p=H.players[i];p.seen=Date.now();
@@ -152,7 +154,7 @@ function impScore2(){
 }
 function viewFor(i){
   const H=ON.H,g=H.g,ps=H.players,nm=k=>ps[k].name;
-  const base={code:ON.code,ready:H.ready,me:i,host:i===0,set:H.set,players:ps.map((p,k)=>({k,n:p.name,on:p.on,sc:H.sc[p.pid]||0}))};
+  const base={code:ON.code,ready:H.ready,me:i,host:i===0,set:H.set,players:ps.map((p,k)=>({k,n:p.name,a:p.a,c:p.c,on:p.on,sc:H.sc[p.pid]||0}))};
   if(!g)return {...base,scr:"lobby"};
   const inG=g.ids.includes(i);
   if(g.type==="qz"){
@@ -174,6 +176,7 @@ function viewFor(i){
 }
 /* ----- côté invité ----- */
 function gSend(m){try{ON.cli&&ON.cli.publish(TOP(ON.code)+"/h",JSON.stringify({...m,from:onPid()}),{qos:1})}catch(e){}}
+const gHello=()=>gSend({t:"hello",name:ON.myName,look:look(0)});
 async function onJoin(code,name){
   if(!onOK())return onErr("Le jeu en ligne ne marche pas sur ce navigateur.");
   code=code.toUpperCase();if(CODEA.indexOf(code[0])<0)return onErr("Ce code n'existe pas. Vérifie les 5 lettres.");
@@ -186,15 +189,15 @@ async function onJoin(code,name){
     let m;try{m=JSON.parse(buf.toString())}catch(e){return}
     ON.lastHost=Date.now();if(ON.away){ON.away=false;onRender()}
     if(m.t==="view"){ON.seq=m.v.seq;ON.view=m.v;onRender()}
-    else if(m.t==="who")gSend({t:"hello",name});
+    else if(m.t==="who")gHello();
     else if(m.t==="closed"){onClose();ON.view={scr:"lost",closed:true};onRender()}
   });
   cli.on("connect",()=>{if(ON.seq)gSend({t:"ping",seq:-1})}); /* reconnexion : on redemande l'état */
-  const t0=Date.now();gSend({t:"hello",name});
+  const t0=Date.now();gHello();
   clearInterval(ON.tick);ON.tick=setInterval(()=>{
     if(!ON.seq){
       if(Date.now()-t0>15000){onClose();onErr("Partie introuvable. Vérifie le code (5 lettres) et que l'hôte a bien laissé son salon ouvert.")}
-      else gSend({t:"hello",name});
+      else gHello();
       return;
     }
     gSend({t:"ping",seq:ON.seq});
@@ -214,17 +217,21 @@ function onRender0(){
   show("online");const v=ON.view||{scr:"connecting"},b=$("onb");
   const key=v.scr+"|"+(v.n||"");if(key!==onKey){onKey=key;onSel=null}
   clearInterval(ON.cd);
-  const who=(k,n)=>`${dot(k)}${esc(n)}`;
+  const lk=k=>{const p=v.players&&v.players[k];return p&&AVA[p.a]&&COL[p.c]?p:{a:k%AVA.length,c:k%COL.length}};
+  const who=(k,n)=>`${avatar(lk(k))}${esc(n)}`;
+  const moi=`<button type="button" class="avb" data-look aria-label="Changer mon avatar">${ava(0)}</button>`;
+  const chg='<div class="acts" style="margin:6px 0 14px"><button data-a="look">Changer mon avatar</button></div>';
+  if(LK&&!["join","joincode","lobby"].includes(v.scr))closeLook();
   const plist=v.players?`<div class="chips" style="justify-content:center;margin:10px 0">${v.players.map(p=>`<span class="chip"${p.on?"":' style="opacity:.45"'}>${who(p.k,p.n)}${p.k===0?" 👑":""}</span>`).join("")}</div>`:"";
   const board=v.players&&v.players.some(p=>p.sc)?`<h3 class="sec">Scores de l'Imposteur</h3><ol class="isc">${v.players.slice().sort((a,c)=>c.sc-a.sc).map(p=>`<li><span>${who(p.k,p.n)}</span><span>${p.sc} pt${p.sc>1?"s":""}</span></li>`).join("")}</ol>`:"";
   const wait=t=>`<p class="lead">${t}</p><div class="drum"><i></i><i></i><i></i></div>`;
   const first=v.scr!==ON.lastScr;ON.lastScr=v.scr;
   if(v.scr==="joincode"){
-    b.innerHTML=`<h2>Rejoindre une partie</h2><p class="lead">Demande le code à 5 lettres à la personne qui a créé la partie (il s'affiche dans son salon).</p><form id="onjf"><label class="lbl" for="oncode">Code de la partie</label><div class="pl"><input id="oncode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" value="${esc(ON.joinCode||"")}"></div><label class="lbl" for="onname">Ton prénom</label><div class="pl"><input id="onname" maxlength="20" placeholder="Ton prénom" value="${esc(P()[0]||"")}"></div><p class="err" id="onerr" hidden></p><div class="acts"><button class="main" type="submit">Rejoindre ✦</button></div></form>`;
+    b.innerHTML=`<h2>Rejoindre une partie</h2><p class="lead">Demande le code à 5 lettres à la personne qui a créé la partie (il s'affiche dans son salon).</p><form id="onjf"><label class="lbl" for="oncode">Code de la partie</label><div class="pl"><input id="oncode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" value="${esc(ON.joinCode||"")}"></div><label class="lbl" for="onname">Ton prénom</label><div class="pl">${moi}<input id="onname" maxlength="20" placeholder="Ton prénom" value="${esc(P()[0]||"")}"></div><p class="err" id="onerr" hidden></p><div class="acts"><button class="main" type="submit">Rejoindre ✦</button></div></form>`;
     return;
   }
   if(v.scr==="join"){
-    b.innerHTML=`<h2>Rejoindre la partie</h2><p class="lead">Code de la partie : <b>${esc(ON.joinCode||"")}</b></p><form id="onjf"><div class="pl"><input id="onname" maxlength="20" placeholder="Ton prénom" value="${esc(P()[0]||"")}" aria-label="Ton prénom"></div><div class="acts"><button class="main" type="submit">Rejoindre ✦</button></div></form>`;
+    b.innerHTML=`<h2>Rejoindre la partie</h2><p class="lead">Code de la partie : <b>${esc(ON.joinCode||"")}</b></p><form id="onjf"><div class="pl">${moi}<input id="onname" maxlength="20" placeholder="Ton prénom" value="${esc(P()[0]||"")}" aria-label="Ton prénom"></div><div class="acts"><button class="main" type="submit">Rejoindre ✦</button></div></form>`;
     return;
   }
   if(v.scr==="connecting"){b.innerHTML=`<h2>Connexion…</h2>${wait("Connexion à la partie en cours.")}`;return}
@@ -235,13 +242,13 @@ function onRender0(){
     let h=`<h2>Salon de jeu</h2>`;
     if(v.host){
       h+=v.ready?`<p class="lead">Les autres joueurs scannent ce QR code avec l'appareil photo de leur téléphone.</p><div class="qrbox">${onQR()}</div><p class="lead" style="margin-top:10px">Pas à côté de toi ? Envoie-leur le lien, ou donne-leur le code à taper dans « Rejoindre une partie » :<br><b class="code">${esc(v.code)}</b></p><div class="acts" style="margin-top:6px"><button data-a="share">📤 Partager</button><button data-a="copylink">🔗 Copier le lien</button><button data-a="copycode">Copier le code</button></div><p class="shared" id="shared"></p>`:wait("Création de la partie…");
-      h+=`<h3 class="sec">Joueurs (${v.players.filter(p=>p.on).length})</h3>${plist}`;
+      h+=`<h3 class="sec">Joueurs (${v.players.filter(p=>p.on).length})</h3>${plist}${chg}`;
       h+=`<div class="opts"><div><h3>Jeu</h3>${seg("game",[["qz","Quiz Disney"],["imp","L'Imposteur"]])}</div>`;
       if(st.game==="qz")h+=`<div><h3>Niveau</h3>${seg("lvl",LV.slice(0,4).map((l,k)=>[k,l.n]))}</div><div><h3>Catégorie</h3>${seg("cat",[["tout","Toutes"]].concat(Object.entries(CATS.qz).map(([k,c])=>[k,c[0]])))}</div><div><h3>Questions</h3>${seg("n",[[10,"10"],[20,"20"],[50,"50"]])}</div>`;
       else h+=`<div><h3>Mots secrets</h3>${seg("kind",[["films","Films"],["persos","Personnages"],["mix","Mélange"]])}</div><div><h3>L'imposteur…</h3>${seg("hard",[["false","reçoit un mot proche"],["true","ne reçoit aucun mot"]])}</div>`;
       const n=v.players.filter(p=>p.on).length,okN=st.game==="qz"?n>=1:n>=3;
       h+=`</div><div class="acts"><button class="main" data-a="start" ${okN&&v.ready?"":"disabled"}>Lancer la partie ✦</button></div>${okN?"":`<p class="lead">Il faut au moins 3 joueurs connectés pour l'Imposteur.</p>`}`;
-    }else h+=`<p class="lead">Tu es dans la partie <b>${esc(v.code)}</b> !</p>${plist}${wait("En attente que l'hôte lance la partie…")}`;
+    }else h+=`<p class="lead">Tu es dans la partie <b>${esc(v.code)}</b> !</p>${plist}${chg}${wait("En attente que l'hôte lance la partie…")}`;
     b.innerHTML=h+board;return;
   }
   if(v.scr==="qz"){
@@ -259,9 +266,9 @@ function onRender0(){
   }
   if(v.scr==="qzend"){
     const best=v.rk.length?v.rk[0].s:0,top=v.rk.filter(x=>x.s===best),mineS=v.rk.find(x=>x.k===v.me);
-    let h=`<h2>${top.length>1?"Égalité !":"Et le gagnant est…"}</h2><div class="big reveal">${top.map(x=>esc(x.n)).join(" & ")}</div>`;
+    let h=`<h2>${top.length>1?"Égalité !":"Et le gagnant est…"}</h2><div class="gagne reveal">${top.map(x=>avatar(lk(x.k))).join("")}</div><div class="big reveal">${top.map(x=>esc(x.n)).join(" & ")}</div>`;
     if(mineS)h+=`<p class="lead">Ton score : <b>${mineS.s} / ${v.total}</b></p>`;
-    h+=`<div class="podium">${v.rk.map(x=>{const r=v.rk.findIndex(y=>y.s===x.s)+1;return `<div class="pod${r===1?" first":""}"><span class="rk">${r}</span><div><div class="nm">${who(x.k,x.n)}</div><div class="bar2"><i style="width:${x.s/v.total*100}%;background:${COL[x.k%10]}"></i></div></div><span class="pt">${x.s} / ${v.total}</span></div>`}).join("")}</div>`;
+    h+=`<div class="podium">${v.rk.map(x=>{const r=v.rk.findIndex(y=>y.s===x.s)+1;return `<div class="pod${r===1?" first":""}"><span class="rk">${r}</span><div><div class="nm">${who(x.k,x.n)}</div><div class="bar2"><i style="width:${x.s/v.total*100}%;background:${COL[lk(x.k).c]}"></i></div></div><span class="pt">${x.s} / ${v.total}</span></div>`}).join("")}</div>`;
     if(v.mine.length)h+=`<h3 class="sec">Tes réponses</h3><ol class="hist">${v.mine.map((x,k)=>`<li><div class="qn">${k+1}. ${esc(KIND[x.kind])} — ${esc(x.q)}</div><div class="ra">Réponse : ${esc(x.sol)}</div><div class="chips"><span class="chip ${x.ok?"ok":"ko"}">${x.ok?"✓ Bonne réponse":"✗ "+esc(x.a)}</span></div></li>`).join("")}</ol>`;
     h+=v.host?`<div class="acts"><button class="main" data-a="again">Rejouer</button><button data-a="lobby">Retour au salon</button></div>`:`<p class="lead">L'hôte peut relancer une partie.</p>`;
     b.innerHTML=h;
@@ -311,7 +318,10 @@ $("onb").addEventListener("input",e=>{if(e.target.id==="oncode"){const v=e.targe
 function onShared(t){const el=$("shared");if(el){el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent="",3000)}}
 async function onCopy(txt,msg){try{await navigator.clipboard.writeText(txt);onShared(msg)}catch(e){onShared("À copier : "+txt)}}
 $("onb").addEventListener("click",e=>{
-  const bt=e.target.closest("button");if(!bt||bt.disabled||bt.closest("form"))return;
+  const bt=e.target.closest("button");if(!bt||bt.disabled)return;
+  /* avant de rejoindre : on change juste le bouton, pour garder ce qui est déjà tapé */
+  if(bt.dataset.look!=null)return openLook("",look(0),[],l=>{S.looks[0]=l;saveLooks();if(bt.isConnected)bt.innerHTML=ava(0)});
+  if(bt.closest("form"))return;
   const v=ON.view||{};
   const seg=bt.closest(".seg");if(seg){onSend({t:"set",k:seg.dataset.o,v:seg.dataset.o==="hard"?bt.dataset.v==="true":bt.dataset.v});return}
   if(bt.dataset.p!=null){onSend({t:"vote",v:+bt.dataset.p});return}
@@ -333,6 +343,9 @@ $("onb").addEventListener("click",e=>{
   else if(a==="copycode")onCopy(ON.code,"Code copié !");
   else if(a==="copylink")onCopy(onURL(),"Lien copié ! Colle-le dans ta conversation.");
   else if(a==="retry"){onClose();ON.role=null;onJoinScreen()}
+  else if(a==="look"){const p=v.players[v.me];
+    openLook("",{a:p.a,c:p.c},v.players.filter(x=>x!==p),l=>{S.looks[0]=l;saveLooks();
+      if(ON.role==="host"&&ON.H){Object.assign(ON.H.players[0],lookOu(l,ON.H.players.slice(1)));onPush()}else if(ON.role==="guest")gHello()})}
   else if(a==="leave")onLeave();
   else if(a==="rejoin"){const n=ON.myName||P()[0]||"Joueur";onJoin(ON.code,n)}
   else if(a)onSend({t:a});

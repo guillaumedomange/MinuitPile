@@ -22,6 +22,7 @@
 <div id="topbar" hidden aria-hidden="true">DisneyQuiz</div>
 <button id="back" hidden>← Retour</button>
 <div id="conf" hidden role="dialog" aria-modal="true"><div><p id="conft"></p><small>La partie en cours sera perdue.</small><div class="acts"><button id="confn" class="main">Continuer à jouer</button><button id="confy">Quitter</button></div></div></div>
+<div id="look" hidden role="dialog" aria-modal="true" aria-labelledby="lookt"><div><h2 id="lookt"></h2><div id="lookp"></div><h3>Avatar</h3><div id="looka"></div><h3>Couleur</h3><div id="lookc"></div><div class="acts"><button id="lookok" class="main">C'est bon ✓</button></div></div></div>
 <div id="aud"><button id="mus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button><button id="sfx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
 <div id="sky"></div>
 <img id="castle" src="assets/images/chateau.svg" alt="" aria-hidden="true">
@@ -47,6 +48,7 @@
 <form id="hf">
 <div id="plist"></div>
 <button type="button" id="addp">+ Ajouter un joueur</button>
+<p class="hint">Touche ton avatar pour changer de dessin ou de couleur.</p>
 <p class="hint">Jusqu'à 10 joueurs. À plusieurs, vous jouez chacun votre tour et on découvre le gagnant à la fin. L'Imposteur se joue à partir de 3.</p>
 <p class="err" id="herr" hidden>Écris au moins un prénom pour commencer.</p>
 <div class="acts"><button class="main" type="submit">C'est parti ✦</button></div>
@@ -125,6 +127,7 @@
 <script src="js/effets.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/etat.js"></script>
+<script src="js/avatars.js"></script>
 <script src="js/quiz-logique.js"></script>
 <script src="js/affichage.js"></script>
 <script src="js/decor.js"></script>

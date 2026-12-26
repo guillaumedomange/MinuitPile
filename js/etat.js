@@ -24,7 +24,6 @@ const SD=()=>S.mode==="qz"&&S.lvl===4;
 const SDL=()=>Math.min(4,1+Math.floor((S.pos||0)/5));
 const T=()=>S.mode!=="qz"?0:SD()?(SDL()>=4?10:SDL()>=3?15:0):LV[S.lvl].t;
 const D=()=>DATA[S.mode];
-const dot=i=>`<span class="dot" style="background:${COL[i%10]}"></span>`;
 const SPLIT=()=>S.mode==="qz"&&P().length>1;
 const K=()=>SD()?S.k:SPLIT()?S.pos*P().length+S.turn:S.pos;
 const ROUNDS=()=>SD()?Infinity:SPLIT()?S.order.length/P().length:S.order.length;

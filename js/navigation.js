@@ -23,4 +23,4 @@ function back(){
 $("back").addEventListener("click",back);
 $("confn").addEventListener("click",closeAsk);
 $("confy").addEventListener("click",()=>{const f=confYes;closeAsk();f&&f()});
-addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("conf").hidden)closeAsk();else if(S.scr!=="splash"&&!(e.target&&e.target.tagName==="INPUT"))back()});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(LK)closeLook();else if(!$("conf").hidden)closeAsk();else if(S.scr!=="splash"&&!(e.target&&e.target.tagName==="INPUT"))back()});

@@ -58,7 +58,7 @@ async function dtAskMotion(){
 function drawDt(){
   show("dt");const T2=S.dt,b=$("dtb"),el=$("dt");
   el.classList.toggle("full",T2.ph==="count"||T2.ph==="play");
-  const tn=k=>T2.teams[k].map(i=>`${dot(i)}${esc(P()[i])}`).join(" & ");
+  const tn=k=>T2.teams[k].map(i=>`${ava(i)}${esc(P()[i])}`).join(" & ");
   const board=T2.sc?`<ol class="isc">${T2.teams.map((_,k)=>({k,s:T2.sc[k]})).sort((a,c)=>c.s-a.s).map(x=>`<li><span>Équipe ${x.k+1} · ${tn(x.k)}</span><span>${x.s}</span></li>`).join("")}</ol>`:"";
   if(T2.ph==="setup"){
     b.innerHTML=`<h2>Devine-tête</h2><p class="lead">Un joueur met le téléphone sur son front, à l'horizontale, écran vers les autres. Son partenaire lui fait deviner le mot affiché, sans le dire ni le mimer avec les lèvres. Un maximum de mots avant la fin du temps !</p>
@@ -73,7 +73,7 @@ function drawDt(){
   }
   if(T2.ph==="ready"){
     const {g,others}=dtTurn();
-    b.innerHTML=`<p class="lead">Passage ${T2.r+1} / ${T2.laps}</p><h2>Équipe ${T2.t+1}</h2><div class="role">${dot(g)}<b>${esc(P()[g])}</b> met le téléphone sur son front.<br>${others.map(i=>`${dot(i)}<b>${esc(P()[i])}</b>`).join(" & ")} fait deviner.</div>
+    b.innerHTML=`<p class="lead">Passage ${T2.r+1} / ${T2.laps}</p><h2>Équipe ${T2.t+1}</h2><div class="role">${ava(g)}<b>${esc(P()[g])}</b> met le téléphone sur son front.<br>${others.map(i=>`${ava(i)}<b>${esc(P()[i])}</b>`).join(" & ")} fait deviner.</div>
 <p class="lead">Tourne le téléphone à l'horizontale, écran vers ton équipe. ⬇️ vers le bas = trouvé · ⬆️ vers le haut = je passe. Les autres joueurs peuvent aussi toucher les boutons.</p>
 <div class="acts"><button class="main" data-a="go">C'est parti ! (${T2.dur} s)</button></div>${board}`;
     return;
@@ -85,7 +85,7 @@ function drawDt(){
   }
   if(T2.ph==="turnEnd"){
     const {g}=dtTurn();
-    b.innerHTML=`<h2>Temps écoulé !</h2><div class="big reveal">${T2.found.length} trouvé${T2.found.length>1?"s":""}</div><p class="lead">pour ${dot(g)}${esc(P()[g])} et l'équipe ${T2.t+1}</p><div class="got"><div><b>✓ Trouvés</b><ul>${T2.found.map(w=>`<li>${esc(w)}</li>`).join("")||"<li>aucun</li>"}</ul></div><div><b>⬆️ Passés</b><ul>${T2.passed.map(w=>`<li>${esc(w)}</li>`).join("")||"<li>aucun</li>"}</ul></div></div><div class="acts"><button class="main" data-a="next">Équipe suivante ✦</button></div>${board}`;
+    b.innerHTML=`<h2>Temps écoulé !</h2><div class="big reveal">${T2.found.length} trouvé${T2.found.length>1?"s":""}</div><p class="lead">pour ${ava(g)}${esc(P()[g])} et l'équipe ${T2.t+1}</p><div class="got"><div><b>✓ Trouvés</b><ul>${T2.found.map(w=>`<li>${esc(w)}</li>`).join("")||"<li>aucun</li>"}</ul></div><div><b>⬆️ Passés</b><ul>${T2.passed.map(w=>`<li>${esc(w)}</li>`).join("")||"<li>aucun</li>"}</ul></div></div><div class="acts"><button class="main" data-a="next">Équipe suivante ✦</button></div>${board}`;
     return;
   }
   if(T2.ph==="end"){
