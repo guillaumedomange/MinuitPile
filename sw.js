@@ -1,6 +1,6 @@
 // sw.js — Service worker : garde le jeu en mémoire pour qu'il s'ouvre vite et marche sans connexion.
 // À CHAQUE publication, change CACHE (dq-v7 → dq-v8…) : les téléphones passent alors tout de suite à la nouvelle version.
-const CACHE = "dq-v9";
+const CACHE = "dq-v10";
 const FILES = [
   "./",
   "assets/icons/apple-touch-icon.png",

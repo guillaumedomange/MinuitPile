@@ -1,8 +1,8 @@
 @echo off
 cd /d "%~dp0"
-title DisneyQuiz - serveur local
+title Minuit Pile - serveur local
 echo.
-echo   DisneyQuiz tourne sur http://localhost:8000
+echo   Minuit Pile tourne sur http://localhost:8000
 echo   Laisse cette fenetre ouverte pendant que tu joues.
 echo   Pour arreter : ferme cette fenetre (ou Ctrl+C).
 echo.

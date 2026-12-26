@@ -1,4 +1,4 @@
-# DisneyQuiz ✨
+# Minuit Pile ✨
 
 Jeu Disney & Pixar à jouer seul ou entre amis : **Quiz**, **Tu préfères**, **Mort subite**, **L'Imposteur** et **Devine-tête**.
 

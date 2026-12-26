@@ -1,4 +1,7 @@
-# DisneyQuiz — notes pour Claude Code
+# Minuit Pile (ex-DisneyQuiz) — notes pour Claude Code
+
+Le jeu s'appelle « Minuit Pile » à l'écran. Le dépôt, l'adresse du site, le sujet MQTT `disneyquiz/…` et les clés `dq-*`
+gardent l'ancien nom : les changer casserait les liens, les parties en ligne et les scores déjà enregistrés.
 
 Jeu de fans Disney & Pixar (non officiel, non affilié à Disney), en français, à jouer seul ou entre amis.
 Site en ligne : https://guillaumedomange.github.io/DisneyQuiz/ (GitHub Pages, branche `main`, dossier racine).
@@ -47,7 +50,7 @@ js/                 Scripts classiques (PAS des modules ES), chargés dans cet o
   evenements.js    écouteurs de clics et clavier
   main.js          démarrage : charge questions.json puis premier affichage (gère ?salle=CODE)
 data/questions.json Toutes les questions et listes de mots (format dans README.md)
-assets/             audio/ (bonne, mauvaise, musique .mp3), icons/ (logo DQ), images/chateau.svg
+assets/             audio/ (bonne, mauvaise, musique .mp3), icons/ (logo château + pleine lune : logo.svg est la source, les .png en sont tirés), images/chateau.svg
 manifest.webmanifest, sw.js   appli installable (PWA)
 lancer.bat          lancement local sous Windows
 ```
@@ -63,7 +66,7 @@ Règles importantes :
 - Textes d'interface en français, écriture inclusive légère déjà utilisée (« trop lent·e », « Expert(e) »).
 - Respecte `prefers-reduced-motion` (déjà géré par `calm` et le CSS) pour toute nouvelle animation.
 - Pas d'images, logos, musiques ou personnages dessinés appartenant à Disney (droits d'auteur / marque) :
-  uniquement des dessins originaux (comme le château et le logo DQ) et des sons libres de droits.
+  uniquement des dessins originaux (comme le château et le logo) et des sons libres de droits.
 
 ## Données (data/questions.json)
 - `qz` : quiz `{c, l, t, q, a, w}` ; `t` = `qcm | emoji | perso | vf | ordre` (détails dans README.md).
@@ -101,7 +104,7 @@ Ne fonctionne qu'en HTTPS (le site github.io) ; sur iPhone une autorisation est 
 - `sw.js` met le jeu en cache (réponse immédiate depuis le cache, mise à jour en arrière-plan).
   Les `.mp3` ne passent pas par le cache.
 - Tout nouveau fichier du jeu → l'ajouter à `FILES` dans `sw.js`.
-- **À chaque publication, incrémenter `CACHE`** (`"dq-v9"` → `"dq-v10"`…) : le nouveau service worker télécharge tout,
+- **À chaque publication, incrémenter `CACHE`** (`"dq-v10"` → `"dq-v11"`…) : le nouveau service worker télécharge tout,
   puis la page se recharge seule si elle est sur l'accueil (js/appli.js), sinon au retour sur l'accueil.
 
 ## Avant de dire « c'est fait »

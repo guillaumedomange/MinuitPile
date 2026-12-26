@@ -38,7 +38,7 @@ function onLeave(){
 const mqPub=(pid,o)=>{try{ON.cli&&ON.cli.publish(TOP(ON.code)+"/p/"+pid,JSON.stringify(o),{qos:1})}catch(e){}};
 /* ----- côté hôte ----- */
 async function onHost(){
-  if(!onOK())return onErr("Le jeu en ligne ne marche pas ici. Ouvre DisneyQuiz depuis ton site (adresse en github.io).");
+  if(!onOK())return onErr("Le jeu en ligne ne marche pas ici. Ouvre Minuit Pile depuis ton site (adresse en github.io).");
   onClose();ON.role="host";ON.code=null;
   ON.H={ready:false,seq:0,players:[{pid:onPid(),name:P()[0]||"Hôte",on:true,...look(0)}],g:null,sc:{},set:{game:"qz",lvl:0,cat:"tout",n:10,kind:"films",hard:false}};
   S.scr="online";onPush();onWake();
@@ -338,8 +338,8 @@ $("onb").addEventListener("click",e=>{
   else if(a==="reveal"){onSel="show";onRender()}
   else if(a==="ready")onSend({t:"ready"});
   else if(a==="g1"||a==="g0")onSend({t:"guess",v:a==="g1"});
-  else if(a==="share"){const url=onURL(),text=`Rejoins ma partie DisneyQuiz ! Code : ${ON.code}`;
-    if(navigator.share){navigator.share({title:"DisneyQuiz",text,url}).catch(()=>{})}else onCopy(text+"\n"+url,"Lien copié ! Colle-le dans ta conversation.")}
+  else if(a==="share"){const url=onURL(),text=`Rejoins ma partie Minuit Pile ! Code : ${ON.code}`;
+    if(navigator.share){navigator.share({title:"Minuit Pile",text,url}).catch(()=>{})}else onCopy(text+"\n"+url,"Lien copié ! Colle-le dans ta conversation.")}
   else if(a==="copycode")onCopy(ON.code,"Code copié !");
   else if(a==="copylink")onCopy(onURL(),"Lien copié ! Colle-le dans ta conversation.");
   else if(a==="retry"){onClose();ON.role=null;onJoinScreen()}
