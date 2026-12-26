@@ -1,6 +1,6 @@
 // sw.js — Service worker : garde le jeu en mémoire pour qu'il s'ouvre vite et marche sans connexion.
 // Change CACHE (dq-v2, dq-v3…) si tu veux forcer tout le monde à recharger tous les fichiers.
-const CACHE = "dq-v5";
+const CACHE = "dq-v6";
 const FILES = [
   "./",
   "assets/icons/apple-touch-icon.png",
@@ -10,7 +10,6 @@ const FILES = [
   "assets/icons/icon-maskable-192.png",
   "assets/icons/icon-maskable-512.png",
   "assets/images/chateau.svg",
-  "assets/images/objets.svg",
   "css/style.css",
   "data/questions.json",
   "index.html",

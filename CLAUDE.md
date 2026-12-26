@@ -37,7 +37,7 @@ js/                 Scripts classiques (PAS des modules ES), chargés dans cet o
   etat.js          LS (localStorage), DATA, S (état global), variété (fresh/markSeen/pickPair)
   quiz-logique.js  Quiz, Tu préfères, Mort subite : tirage (deal, sdPick), chrono, réponses
   affichage.js     draw() + écrans : accueil, joueurs, modes, menu, partie, résultats
-  decor.js         décor de l'accueil : objets originaux (assets/images/objets.svg) autour du titre
+  decor.js         décor de l'accueil : étoiles dorées et lanternes volantes autour du titre
   imposteur.js     L'Imposteur (même téléphone)
   devine-tete.js   Devine-tête (équipes, inclinaison du téléphone)
   en-ligne.js      Partie en ligne : salon, QR code, chacun sur son téléphone (Quiz + Imposteur)
@@ -46,7 +46,7 @@ js/                 Scripts classiques (PAS des modules ES), chargés dans cet o
   evenements.js    écouteurs de clics et clavier
   main.js          démarrage : charge questions.json puis premier affichage (gère ?salle=CODE)
 data/questions.json Toutes les questions et listes de mots (format dans README.md)
-assets/             audio/ (bonne, mauvaise, musique .mp3), icons/ (logo DQ), images/ (chateau.svg, objets.svg)
+assets/             audio/ (bonne, mauvaise, musique .mp3), icons/ (logo DQ), images/chateau.svg
 manifest.webmanifest, sw.js   appli installable (PWA)
 lancer.bat          lancement local sous Windows
 ```
@@ -100,7 +100,7 @@ Ne fonctionne qu'en HTTPS (le site github.io) ; sur iPhone une autorisation est 
 - `sw.js` met le jeu en cache (réponse immédiate depuis le cache, mise à jour en arrière-plan).
   Les `.mp3` ne passent pas par le cache.
 - Tout nouveau fichier du jeu → l'ajouter à `FILES` dans `sw.js`.
-- Pour une grosse mise à jour, incrémenter `CACHE` (`"dq-v5"` → `"dq-v6"`) pour forcer le rechargement de tout.
+- Pour une grosse mise à jour, incrémenter `CACHE` (`"dq-v6"` → `"dq-v7"`) pour forcer le rechargement de tout.
 
 ## Avant de dire « c'est fait »
 - Ouvrir le jeu en local et essayer le parcours modifié (au moins : accueil → joueurs → mode → partie → résultats).
